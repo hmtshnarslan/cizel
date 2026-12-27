@@ -1,0 +1,137 @@
+name: Auto-publish approved sticker pack
+
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  publish:
+    if: github.event.label.name == 'approved'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Extract, sanitize and add sticker pack
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          node <<'EOF'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const body = process.env.ISSUE_BODY || '';
+          const start = body.indexOf('{');
+          const end = body.lastIndexOf('}');
+          if (start === -1 || end <= start) {
+            throw new Error('Could not find JSON block in issue body.');
+          }
+
+          const rawPack = JSON.parse(body.slice(start, end + 1));
+          if (!Array.isArray(rawPack.stickers) || rawPack.stickers.length === 0) {
+            throw new Error('Pack must contain at least 1 sticker.');
+          }
+
+          const slugify = (raw) => {
+            const map = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u' };
+            return String(raw || '')
+              .toLowerCase()
+              .replace(/[çğıİöşü]/g, (c) => map[c] || c)
+              .replace(/[^a-z0-9]+/g, '_')
+              .replace(/^_+|_+$/g, '')
+              .slice(0, 40) || 'sticker_pack';
+          };
+
+          const sanitizeSvg = (svg) => String(svg || '').trim()
+            .replace(/<script[\s\S]*?<\/script>/gi, '')
+            .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+            .replace(/javascript:/gi, '');
+
+          const stickers = rawPack.stickers.slice(0, 60).map((st, idx) => {
+            const id = slugify(st.id || `stk_${idx + 1}`);
+            const label = String(st.label || id).trim().slice(0, 40);
+            if (typeof st.svg === 'string' && st.svg.trim().startsWith('<svg')) {
+              return { id, label, svg: sanitizeSvg(st.svg) };
+            }
+            if (typeof st.imageBase64 === 'string' && st.imageBase64.trim().length > 0) {
+              const mime = /^image\/(png|webp|jpeg|svg\+xml)$/i.test(String(st.mimeType || '').trim())
+                ? String(st.mimeType).trim().toLowerCase()
+                : 'image/png';
+              const b64 = st.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
+              return { id, label, mimeType: mime, imageBase64: b64 };
+            }
+            return null;
+          }).filter(Boolean);
+
+          if (stickers.length === 0) {
+            throw new Error('No valid stickers found.');
+          }
+
+          const titleClean = String(process.env.ISSUE_TITLE || '').replace(/^\[Sticker Pack\]\s*/i, '').trim();
+          const packName = (titleClean || String(rawPack.packName || 'Sticker Pack')).trim().slice(0, 28);
+          const desc = String(rawPack.description || `${packName} — ${stickers.length} çıkartma`).trim().slice(0, 120);
+
+          const packsDir = path.join(process.cwd(), 'packs');
+          fs.mkdirSync(packsDir, { recursive: true });
+          const indexPath = path.join(packsDir, 'index.json');
+          const indexData = fs.existsSync(indexPath)
+            ? JSON.parse(fs.readFileSync(indexPath, 'utf8'))
+            : { schemaVersion: 1, packs: [] };
+
+          const existingIds = new Set((indexData.packs || []).map((p) => p.id));
+          let slug = slugify(packName);
+          if (existingIds.has(slug)) {
+            slug = `${slug}_${process.env.ISSUE_NUMBER || Date.now().toString(36).slice(-4)}`;
+          }
+
+          const packDoc = { schemaVersion: 1, packName, description: desc, stickers };
+          fs.writeFileSync(path.join(packsDir, `${slug}.json`), JSON.stringify(packDoc, null, 2) + '\n', 'utf8');
+
+          const author = `@${process.env.ISSUE_AUTHOR || 'community'}`;
+          indexData.packs = [
+            {
+              id: slug,
+              nameTr: packName,
+              nameEn: packName,
+              author,
+              descTr: desc,
+              descEn: desc,
+              stickerCount: stickers.length,
+              file: `./packs/${slug}.json`,
+              previewStickers: stickers.slice(0, 6),
+            },
+            ...(indexData.packs || []),
+          ];
+          fs.writeFileSync(indexPath, JSON.stringify(indexData, null, 2) + '\n', 'utf8');
+          EOF
+
+      - name: Commit and push updated catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packs/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(stickers): auto-publish approved pack from #${{ github.event.issue.number }}"
+          git push
+
+      - name: Comment and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --repo "${{ github.repository }}" --body "Onaylandı! Paket mağazaya otomatik olarak eklendi: https://hmtshnarslan.github.io/cizel/stickers.html"
+          gh issue close "${{ github.event.issue.number }}" --repo "${{ github.repository }}"

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "packName": "Haftalık Plan",
+  "description": "Hedef, öncelik ve tekrar takibi için temiz çıkartmalar.",
+  "stickers": [
+    {
+      "id": "priority_high",
+      "label": "Öncelik",
+      "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"6\"/><text x=\"60\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#991B1B\">!</text></svg>"
+    },
+    {
+      "id": "done_check",
+      "label": "Tamam",
+      "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#F0FDF4\" stroke=\"#16A34A\" stroke-width=\"6\"/><path d=\"M36 62 L52 78 L86 42\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "target_star",
+      "label": "Hedef",
+      "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#FEFCE8\" stroke=\"#CA8A04\" stroke-width=\"6\"/><polygon points=\"60,26 70,48 94,51 76,67 81,90 60,78 39,90 44,67 26,51 50,48\" fill=\"#FACC15\" stroke=\"#A16207\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>"
+    }
+  ]
+}

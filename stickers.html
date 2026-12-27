@@ -36,7 +36,7 @@
     }
     h1 { font-size: 1.35rem; margin: 0; }
     .sub { color: var(--muted); font-size: 0.9rem; margin: 2px 0 0; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 0.88rem;
@@ -63,11 +63,28 @@
       max-height: 170px; overflow-y: auto; margin-top: 8px;
     }
     .mini-preview svg, .mini-preview img { width: 100%; height: 48px; object-fit: contain; display: block; }
+    .preview-banner {
+      margin-top: 16px; padding: 16px 18px; border-radius: 18px;
+      background: #fffbeb; border: 1px solid #f59e0b;
+    }
+    .preview-banner-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px;
+      margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .preview-banner-grid svg, .preview-banner-grid img {
+      width: 100%; height: 64px; object-fit: contain; display: block;
+    }
     .meta { font-size: 0.82rem; color: var(--muted); }
     .notice {
       margin-top: 16px; padding: 12px 16px; border-radius: 14px;
       background: rgba(59, 91, 219, 0.08); border: 1px solid rgba(59, 91, 219, 0.22);
       font-size: 0.88rem;
+    }
+    .mod-note {
+      margin-top: 12px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border);
+      font-size: 0.82rem; color: var(--muted);
     }
     dialog {
       max-width: 540px; width: calc(100% - 24px); border: 1px solid var(--border);
@@ -98,6 +115,10 @@
       margin-top: 12px; padding: 12px; border-radius: 12px; font-size: 0.84rem;
       background: rgba(21, 128, 61, 0.08); border: 1px solid rgba(21, 128, 61, 0.25);
     }
+    .fallback-details {
+      margin-top: 12px; font-size: 0.82rem; color: var(--muted);
+    }
+    .fallback-details summary { cursor: pointer; font-weight: 600; }
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
       background: #1e2430; color: #fff; padding: 10px 16px; border-radius: 999px;
@@ -122,6 +143,8 @@
       </div>
     </header>
 
+    <div id="preview-banner" class="preview-banner" style="display:none;"></div>
+
     <div class="notice" id="howto">
       <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
     </div>
@@ -132,6 +155,8 @@
   <dialog id="submit-dialog">
     <h2 id="dlg-title" style="margin:0 0 4px;font-size:1.15rem;">Çıkartma Paketi Paylaş</h2>
     <p class="sub" id="dlg-note">Dosyanı seç veya yapıştır; önizleme otomatik oluşur. Paket kodu hiçbir zaman adres çubuğuna konmaz.</p>
+
+    <input id="hp-website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
 
     <div id="dropzone" class="dropzone" role="button" tabindex="0">
       <div class="dropzone-title" id="dz-title">Dosya Seç (.json) veya Buraya Sürükle</div>
@@ -167,6 +192,10 @@
     <label id="lbl-packname">Paket Adı</label>
     <input id="pack-name" type="text" maxlength="28" placeholder="ör. Fizik Sembolleri" />
 
+    <div class="mod-note" id="mod-note">
+      Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.
+    </div>
+
     <div id="submit-err" class="err"></div>
     <div id="submit-steps" class="step-box" style="display:none;"></div>
 
@@ -175,17 +204,28 @@
       <button type="button" id="download-validated-btn" style="display:none;">JSON İndir</button>
       <button type="button" id="send-mail-btn">E-posta ile Gönder</button>
       <button type="button" class="btn-primary" id="send-gh-btn">GitHub ile Gönder</button>
+      <button type="button" class="btn-primary" id="send-direct-btn" style="display:none;">Mağazaya Gönder</button>
     </div>
+
+    <details id="fallback-methods" class="fallback-details" style="display:none;">
+      <summary id="fallback-summary">Diğer gönderim seçenekleri</summary>
+      <div class="actions" style="margin-top:8px;">
+        <button type="button" id="fb-mail-btn">E-posta ile Gönder</button>
+        <button type="button" id="fb-gh-btn">GitHub ile Gönder</button>
+      </div>
+    </details>
   </dialog>
 
   <div class="toast" id="toast"></div>
 
   <script>
+    // Set to your deployed Cloudflare Worker URL to enable 1-click account-free submissions.
+    const SUBMIT_ENDPOINT = '';
     const MAX_PACK_BYTES = 5 * 1024 * 1024;
     const MAX_CLIPBOARD_BYTES = 250 * 1024;
     const BLOCKED_WORDS = ['admin', 'official', 'fuck', 'shit', 'amk', 'aq', 'orospu', 'piç', 'sik'];
 
-    const PACKS = [
+    const FALLBACK_PACKS = [
       {
         id: 'stem_badges',
         nameTr: 'Bilim & Formül',
@@ -345,14 +385,53 @@
       const packName = typeof parsed.packName === 'string'
         ? parsed.packName.trim().slice(0, 28)
         : '';
+      const description = typeof parsed.description === 'string'
+        ? parsed.description.trim().slice(0, 120)
+        : '';
       return {
         ok: true,
         packName,
+        description,
         stickers: parsed.stickers,
         stickerCount: parsed.stickers.length,
         sizeKb: Math.max(1, Math.round(bytes / 1024)),
         bytes,
         normalizedJson: trimmed
+      };
+    }
+
+    /**
+     * Strictly validates PR preview query params to prevent arbitrary fetches.
+     */
+    function validatePreviewParams(branch, file) {
+      const b = String(branch ?? '').trim();
+      const f = String(file ?? '').trim();
+      const validBranch = /^submit\/[a-z0-9_-]{3,80}$/.test(b);
+      const validFile = /^packs\/[a-z0-9_-]{2,64}\.json$/.test(f);
+      if (!validBranch || !validFile) return null;
+      return {
+        branch: b,
+        file: f,
+        rawUrl: `https://raw.githubusercontent.com/hmtshnarslan/cizel/${b}/${f}`
+      };
+    }
+
+    /**
+     * Builds the JSON body sent to the 1-click Cloudflare Worker endpoint.
+     */
+    function buildDirectSubmitPayload({ packName, author, description, normalizedJson, honeypot }) {
+      let pack = {};
+      try {
+        pack = JSON.parse(String(normalizedJson ?? '{}'));
+      } catch {
+        pack = {};
+      }
+      return {
+        packName: String(packName ?? '').trim().slice(0, 28),
+        author: String(author ?? '').trim().slice(0, 32),
+        description: String(description ?? pack.description ?? '').trim().slice(0, 120),
+        website: String(honeypot ?? ''),
+        pack
       };
     }
 
@@ -397,6 +476,8 @@
     }
 
     let isEn = false;
+    let packs = FALLBACK_PACKS.slice();
+    const fullPackCache = new Map();
     let currentValidated = null;
     let loadedFromFile = false;
 
@@ -404,16 +485,29 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.style.display = 'block';
-      setTimeout(() => { t.style.display = 'none'; }, 2600);
+      setTimeout(() => { t.style.display = 'none'; }, 2800);
     }
 
     function packToJson(p) {
       return JSON.stringify({
         schemaVersion: 1,
-        packName: isEn ? p.nameEn : p.nameTr,
-        description: isEn ? p.descEn : p.descTr,
-        stickers: p.stickers
+        packName: isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn),
+        description: isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn),
+        stickers: p.stickers || p.previewStickers || []
       }, null, 2);
+    }
+
+    async function loadFullPackJson(p) {
+      if (p.stickers && p.stickers.length) return packToJson(p);
+      if (fullPackCache.has(p.id)) return fullPackCache.get(p.id);
+      if (p.file) {
+        const res = await fetch(p.file, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('Pack load failed');
+        const text = await res.text();
+        fullPackCache.set(p.id, text);
+        return text;
+      }
+      return packToJson(p);
     }
 
     function triggerDownload(filename, text) {
@@ -424,6 +518,14 @@
       a.download = filename;
       a.click();
       URL.revokeObjectURL(url);
+    }
+
+    function applySubmitModeUi() {
+      const hasDirect = Boolean(SUBMIT_ENDPOINT && SUBMIT_ENDPOINT.trim().startsWith('https://'));
+      document.getElementById('send-direct-btn').style.display = hasDirect ? 'inline-flex' : 'none';
+      document.getElementById('send-gh-btn').style.display = hasDirect ? 'none' : 'inline-flex';
+      document.getElementById('send-mail-btn').style.display = hasDirect ? 'none' : 'inline-flex';
+      document.getElementById('fallback-methods').style.display = hasDirect ? 'block' : 'none';
     }
 
     function render() {
@@ -453,26 +555,79 @@
       document.getElementById('lbl-identity').textContent = isEn ? 'Identity' : 'Paylaşım Kimliği';
       document.getElementById('lbl-author').textContent = isEn ? 'Nickname / Username' : 'Kullanıcı Adı / Takma Ad';
       document.getElementById('lbl-packname').textContent = isEn ? 'Pack Name' : 'Paket Adı';
+      document.getElementById('mod-note').textContent = isEn
+        ? 'Submitted packs go through a quick review and are published automatically once approved.'
+        : 'Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.';
       document.getElementById('dlg-cancel').textContent = isEn ? 'Close' : 'Kapat';
       document.getElementById('download-validated-btn').textContent = isEn ? 'Download JSON' : 'JSON İndir';
       document.getElementById('send-mail-btn').textContent = isEn ? 'Send via Email' : 'E-posta ile Gönder';
       document.getElementById('send-gh-btn').textContent = isEn ? 'Send via GitHub' : 'GitHub ile Gönder';
+      document.getElementById('send-direct-btn').textContent = isEn ? 'Submit to Store' : 'Mağazaya Gönder';
+      document.getElementById('fallback-summary').textContent = isEn ? 'Other submission options' : 'Diğer gönderim seçenekleri';
+      document.getElementById('fb-mail-btn').textContent = isEn ? 'Send via Email' : 'E-posta ile Gönder';
+      document.getElementById('fb-gh-btn').textContent = isEn ? 'Send via GitHub' : 'GitHub ile Gönder';
+      applySubmitModeUi();
 
       const grid = document.getElementById('pack-grid');
-      grid.innerHTML = PACKS.map((p, idx) => `
+      grid.innerHTML = packs.map((p, idx) => {
+        const previewList = p.previewStickers || p.stickers || [];
+        const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : previewList.length)) || 0;
+        return `
         <div class="card">
           <div>
-            <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(isEn ? p.nameEn : p.nameTr)}</div>
-            <div class="meta">${escapeHtml(p.author)} · ${p.stickers.length} ${isEn ? 'stickers' : 'çıkartma'}</div>
+            <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn))}</div>
+            <div class="meta">${escapeHtml(p.author || '@hmtshnarslan')} · ${count} ${isEn ? 'stickers' : 'çıkartma'}</div>
           </div>
-          <div class="preview">${p.stickers.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
-          <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? p.descEn : p.descTr)}</div>
+          <div class="preview">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
+          <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
           <div class="actions">
             <button class="btn-primary" onclick="downloadPack(${idx})">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
             <button onclick="copyPack(${idx})">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./packs/index.json', { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.packs) && data.packs.length > 0) {
+          packs = data.packs;
+          render();
+        }
+      } catch {}
+    }
+
+    async function maybeLoadPreviewBanner() {
+      const params = new URLSearchParams(window.location.search);
+      const valid = validatePreviewParams(params.get('previewBranch'), params.get('previewFile'));
+      if (!valid) return;
+      const banner = document.getElementById('preview-banner');
+      banner.style.display = 'block';
+      banner.innerHTML = isEn ? 'Loading preview pack...' : 'Önizleme paketi yükleniyor...';
+      try {
+        const res = await fetch(valid.rawUrl, { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const check = validatePackJson(text, isEn);
+        if (!check.ok) {
+          banner.innerHTML = escapeHtml(check.error);
+          return;
+        }
+        const itemsHtml = check.stickers.map(renderStickerPreviewHtml).filter(Boolean).join('');
+        banner.innerHTML = `
+          <div style="font-weight:700;">${isEn ? 'Pending Pack Preview' : 'Onay Bekleyen Paket Önizlemesi'}: ${escapeHtml(check.packName || valid.file)}</div>
+          <div class="meta">${check.stickerCount} ${isEn ? 'stickers' : 'çıkartma'} · ~${check.sizeKb} KB · ${escapeHtml(valid.branch)}</div>
+          <div class="preview-banner-grid">${itemsHtml}</div>
+        `;
+      } catch {
+        banner.innerHTML = isEn
+          ? 'Could not load preview pack.'
+          : 'Önizleme paketi yüklenemedi.';
+      }
     }
 
     function applyRawPackText(rawText, fromFile) {
@@ -511,15 +666,24 @@
       dlBtn.style.display = 'inline-flex';
     }
 
-    function downloadPack(idx) {
-      const p = PACKS[idx];
-      triggerDownload(sanitizeFilename(p.id), packToJson(p));
-      showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
+    async function downloadPack(idx) {
+      const p = packs[idx];
+      if (!p) return;
+      try {
+        const text = await loadFullPackJson(p);
+        triggerDownload(sanitizeFilename(p.id || p.nameTr || 'pack'), text);
+        showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
+      } catch {
+        showToast(isEn ? 'Download failed.' : 'İndirilemedi.');
+      }
     }
 
     async function copyPack(idx) {
+      const p = packs[idx];
+      if (!p) return;
       try {
-        await navigator.clipboard.writeText(packToJson(PACKS[idx]));
+        const text = await loadFullPackJson(p);
+        await navigator.clipboard.writeText(text);
         showToast(isEn ? 'Code copied! Paste inside Cizel.' : 'Kod kopyalandı! Çizel\'de yapıştır.');
       } catch {
         showToast(isEn ? 'Copy failed.' : 'Kopyalanamadı.');
@@ -548,11 +712,88 @@
       return {
         author: authorCheck.author,
         packName,
+        description: currentValidated.description || '',
         stickerCount: currentValidated.stickerCount,
         sizeKb: currentValidated.sizeKb,
         bytes: currentValidated.bytes,
         normalizedJson: currentValidated.normalizedJson
       };
+    }
+
+    async function sendViaGithubFallback() {
+      const data = prepareSubmission();
+      if (!data) return;
+      let copied = false;
+      if (data.bytes <= MAX_CLIPBOARD_BYTES && navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(data.normalizedJson);
+          copied = true;
+        } catch {}
+      }
+      const steps = document.getElementById('submit-steps');
+      steps.innerHTML = isEn
+        ? `<strong>Ready!</strong> ${copied ? 'Pack JSON copied to clipboard.' : 'File is large — please drag &amp; drop your <code>.json</code> file.'} In the opened GitHub form, paste or drop your file and click <strong>Create</strong>. Once approved, it will appear in the store automatically.`
+        : `<strong>Hazır!</strong> ${copied ? 'Paket kodu panoya kopyalandı.' : 'Paket büyük — lütfen <code>.json</code> dosyanızı sürükleyip bırakın.'} Açılan GitHub sayfasında dosyayı bırakın veya yapıştırıp <strong>Create</strong> butonuna dokunun. Onaylandıktan sonra mağazada otomatik yayınlanır.`;
+      steps.style.display = 'block';
+      window.open(buildGithubIssueUrl({ ...data, en: isEn }), '_blank', 'noopener');
+    }
+
+    function sendViaEmailFallback() {
+      const data = prepareSubmission();
+      if (!data) return;
+      if (!loadedFromFile) {
+        triggerDownload(sanitizeFilename(data.packName), data.normalizedJson);
+      }
+      const steps = document.getElementById('submit-steps');
+      steps.innerHTML = isEn
+        ? `<strong>Almost done!</strong> ${loadedFromFile ? 'Attach your selected' : 'Attach the downloaded'} <code>${escapeHtml(sanitizeFilename(data.packName))}</code> file to the email. Once reviewed, it will appear in the store.`
+        : `<strong>Neredeyse tamam!</strong> ${loadedFromFile ? 'Seçtiğin' : 'İndirilen'} <code>${escapeHtml(sanitizeFilename(data.packName))}</code> dosyasını açılan e-postaya ek olarak gönder. Onaylandıktan sonra mağazada yayınlanır.`;
+      steps.style.display = 'block';
+      window.location.href = buildMailtoUrl({ ...data, en: isEn });
+    }
+
+    async function sendDirect() {
+      const data = prepareSubmission();
+      if (!data) return;
+      const btn = document.getElementById('send-direct-btn');
+      const err = document.getElementById('submit-err');
+      const steps = document.getElementById('submit-steps');
+      err.textContent = '';
+      steps.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = isEn ? 'Sending...' : 'Gönderiliyor...';
+
+      try {
+        const payload = buildDirectSubmitPayload({
+          packName: data.packName,
+          author: data.author,
+          description: data.description,
+          normalizedJson: data.normalizedJson,
+          honeypot: document.getElementById('hp-website').value
+        });
+        const res = await fetch(SUBMIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.ok) {
+          throw new Error(json.error || (isEn ? 'Submission failed. Please try again.' : 'Gönderim başarısız oldu. Lütfen tekrar deneyin.'));
+        }
+        const trackLink = (typeof json.prUrl === 'string' && json.prUrl.startsWith('https://github.com/'))
+          ? ` <a href="${escapeHtml(json.prUrl)}" target="_blank" rel="noopener">${isEn ? 'Track status' : 'Durumu gör'}</a>`
+          : '';
+        steps.innerHTML = isEn
+          ? `<strong>Received!</strong> Your pack has been submitted. It will be published in the store automatically once approved.${trackLink}`
+          : `<strong>Paketin alındı!</strong> Onaylandıktan sonra mağazada otomatik olarak yayınlanacak.${trackLink}`;
+        steps.style.display = 'block';
+        showToast(isEn ? 'Pack submitted!' : 'Paket gönderildi!');
+      } catch (e) {
+        err.textContent = e?.message || (isEn ? 'Submission failed.' : 'Gönderim başarısız oldu.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = isEn ? 'Submit to Store' : 'Mağazaya Gönder';
+      }
     }
 
     if (typeof document !== 'undefined') {
@@ -616,40 +857,15 @@
         showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
       };
 
-      document.getElementById('send-gh-btn').onclick = async () => {
-        const data = prepareSubmission();
-        if (!data) return;
-        let copied = false;
-        if (data.bytes <= MAX_CLIPBOARD_BYTES && navigator.clipboard?.writeText) {
-          try {
-            await navigator.clipboard.writeText(data.normalizedJson);
-            copied = true;
-          } catch {}
-        }
-        const steps = document.getElementById('submit-steps');
-        steps.innerHTML = isEn
-          ? `<strong>Ready!</strong> ${copied ? 'Pack JSON copied to clipboard.' : 'File is large — please drag &amp; drop your <code>.json</code> file.'} In the opened GitHub form, paste or drop your file and click <strong>Create</strong>.`
-          : `<strong>Hazır!</strong> ${copied ? 'Paket kodu panoya kopyalandı.' : 'Paket büyük — lütfen <code>.json</code> dosyanızı sürükleyip bırakın.'} Açılan GitHub sayfasında dosyayı bırakın veya yapıştırıp <strong>Create</strong> butonuna dokunun.`;
-        steps.style.display = 'block';
-        const url = buildGithubIssueUrl({ ...data, en: isEn });
-        window.open(url, '_blank', 'noopener');
-      };
-
-      document.getElementById('send-mail-btn').onclick = () => {
-        const data = prepareSubmission();
-        if (!data) return;
-        if (!loadedFromFile) {
-          triggerDownload(sanitizeFilename(data.packName), data.normalizedJson);
-        }
-        const steps = document.getElementById('submit-steps');
-        steps.innerHTML = isEn
-          ? `<strong>Almost done!</strong> ${loadedFromFile ? 'Attach your selected' : 'Attach the downloaded'} <code>${escapeHtml(sanitizeFilename(data.packName))}</code> file to the email.`
-          : `<strong>Neredeyse tamam!</strong> ${loadedFromFile ? 'Seçtiğin' : 'İndirilen'} <code>${escapeHtml(sanitizeFilename(data.packName))}</code> dosyasını açılan e-postaya ek olarak gönder.`;
-        steps.style.display = 'block';
-        window.location.href = buildMailtoUrl({ ...data, en: isEn });
-      };
+      document.getElementById('send-gh-btn').onclick = sendViaGithubFallback;
+      document.getElementById('send-mail-btn').onclick = sendViaEmailFallback;
+      document.getElementById('fb-gh-btn').onclick = sendViaGithubFallback;
+      document.getElementById('fb-mail-btn').onclick = sendViaEmailFallback;
+      document.getElementById('send-direct-btn').onclick = sendDirect;
 
       render();
+      loadCatalog();
+      maybeLoadPreviewBanner();
     }
   </script>
 </body>

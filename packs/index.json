@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "id": "devre_analiz",
+      "nameTr": "Devre Analizi",
+      "nameEn": "Circuit Analysis",
+      "author": "@hmtshnarslan",
+      "descTr": "Elektrik-elektronik devre analizi için 12 minimal çizgi çıkartma.",
+      "descEn": "12 minimal line stickers for electrical & electronic circuit analysis.",
+      "stickerCount": 12,
+      "file": "./packs/devre_analiz.json",
+      "previewStickers": [
+        {
+          "id": "direnc_sembolu",
+          "label": "Direnç",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_dir\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#1D4ED8\"/><stop offset=\"100%\" stop-color=\"#0EA5E9\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"112\" x2=\"68\" y2=\"112\"/><line x1=\"188\" y1=\"112\" x2=\"213\" y2=\"112\"/><polyline points=\"68,112 78,86 98,138 118,86 138,138 158,86 178,138 188,112\"/><circle cx=\"36\" cy=\"112\" r=\"7\"/><circle cx=\"220\" cy=\"112\" r=\"7\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"112\" x2=\"68\" y2=\"112\"/><line x1=\"188\" y1=\"112\" x2=\"213\" y2=\"112\"/><circle cx=\"36\" cy=\"112\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"220\" cy=\"112\" r=\"7\" fill=\"#FFFFFF\"/></g><polyline points=\"68,112 78,86 98,138 118,86 138,138 158,86 178,138 188,112\" fill=\"none\" stroke=\"url(#g_dir)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"62\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linejoin=\"round\">R</text><text x=\"128\" y=\"62\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#1D4ED8\">R</text><rect x=\"64\" y=\"176\" width=\"128\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_dir)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"202\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" letter-spacing=\"1\" fill=\"#0F172A\">DİRENÇ</text></svg>"
+        },
+        {
+          "id": "kondansator_sembolu",
+          "label": "Kondansatör",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_kon\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#0F766E\"/><stop offset=\"100%\" stop-color=\"#14B8A6\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"112\" x2=\"110\" y2=\"112\"/><line x1=\"146\" y1=\"112\" x2=\"213\" y2=\"112\"/><line x1=\"110\" y1=\"76\" x2=\"110\" y2=\"148\"/><line x1=\"146\" y1=\"76\" x2=\"146\" y2=\"148\"/><circle cx=\"36\" cy=\"112\" r=\"7\"/><circle cx=\"220\" cy=\"112\" r=\"7\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"112\" x2=\"110\" y2=\"112\"/><line x1=\"146\" y1=\"112\" x2=\"213\" y2=\"112\"/><circle cx=\"36\" cy=\"112\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"220\" cy=\"112\" r=\"7\" fill=\"#FFFFFF\"/></g><g fill=\"none\" stroke=\"url(#g_kon)\" stroke-width=\"7\" stroke-linecap=\"round\"><line x1=\"110\" y1=\"76\" x2=\"110\" y2=\"148\"/><line x1=\"146\" y1=\"76\" x2=\"146\" y2=\"148\"/></g><text x=\"128\" y=\"60\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linejoin=\"round\">C</text><text x=\"128\" y=\"60\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#0F766E\">C</text><rect x=\"40\" y=\"176\" width=\"176\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_kon)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"202\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" letter-spacing=\"0.8\" fill=\"#0F172A\">KONDANSATÖR</text></svg>"
+        },
+        {
+          "id": "bobin_sembolu",
+          "label": "Bobin",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_bob\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#6D28D9\"/><stop offset=\"100%\" stop-color=\"#8B5CF6\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"128\" x2=\"64\" y2=\"128\"/><line x1=\"192\" y1=\"128\" x2=\"213\" y2=\"128\"/><path d=\"M64 128 A16 30 0 0 1 96 128 A16 30 0 0 1 128 128 A16 30 0 0 1 160 128 A16 30 0 0 1 192 128\"/><circle cx=\"36\" cy=\"128\" r=\"7\"/><circle cx=\"220\" cy=\"128\" r=\"7\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"43\" y1=\"128\" x2=\"64\" y2=\"128\"/><line x1=\"192\" y1=\"128\" x2=\"213\" y2=\"128\"/><circle cx=\"36\" cy=\"128\" r=\"7\" fill=\"#FFFFFF\"/><circle cx=\"220\" cy=\"128\" r=\"7\" fill=\"#FFFFFF\"/></g><path d=\"M64 128 A16 30 0 0 1 96 128 A16 30 0 0 1 128 128 A16 30 0 0 1 160 128 A16 30 0 0 1 192 128\" fill=\"none\" stroke=\"url(#g_bob)\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"68\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linejoin=\"round\">L</text><text x=\"128\" y=\"68\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"30\" text-anchor=\"middle\" fill=\"#6D28D9\">L</text><rect x=\"64\" y=\"176\" width=\"128\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_bob)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"202\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" letter-spacing=\"1\" fill=\"#0F172A\">BOBİN</text></svg>"
+        },
+        {
+          "id": "gerilim_kaynagi",
+          "label": "Gerilim Kaynağı",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_ger\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#BE123C\"/><stop offset=\"100%\" stop-color=\"#F43F5E\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"41\" x2=\"114\" y2=\"61\"/><line x1=\"114\" y1=\"133\" x2=\"114\" y2=\"153\"/><circle cx=\"114\" cy=\"97\" r=\"36\"/><circle cx=\"114\" cy=\"36\" r=\"5.5\"/><circle cx=\"114\" cy=\"158\" r=\"5.5\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"41\" x2=\"114\" y2=\"61\"/><line x1=\"114\" y1=\"133\" x2=\"114\" y2=\"153\"/><circle cx=\"114\" cy=\"36\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"114\" cy=\"158\" r=\"5.5\" fill=\"#FFFFFF\"/></g><circle cx=\"114\" cy=\"97\" r=\"36\" fill=\"#FFFFFF\" stroke=\"url(#g_ger)\" stroke-width=\"5.5\"/><g fill=\"none\" stroke=\"#BE123C\" stroke-width=\"5\" stroke-linecap=\"round\"><line x1=\"106\" y1=\"83\" x2=\"122\" y2=\"83\"/><line x1=\"114\" y1=\"75\" x2=\"114\" y2=\"91\"/><line x1=\"106\" y1=\"113\" x2=\"122\" y2=\"113\"/></g><text x=\"178\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"34\" text-anchor=\"middle\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linejoin=\"round\">V</text><text x=\"178\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"34\" text-anchor=\"middle\" fill=\"#BE123C\">V</text><rect x=\"60\" y=\"180\" width=\"136\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_ger)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" letter-spacing=\"1\" fill=\"#0F172A\">GERİLİM</text></svg>"
+        },
+        {
+          "id": "akim_kaynagi",
+          "label": "Akım Kaynağı",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_aki\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#C2410C\"/><stop offset=\"100%\" stop-color=\"#F59E0B\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"11.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"41\" x2=\"114\" y2=\"61\"/><line x1=\"114\" y1=\"133\" x2=\"114\" y2=\"153\"/><circle cx=\"114\" cy=\"97\" r=\"36\"/><circle cx=\"114\" cy=\"36\" r=\"5.5\"/><circle cx=\"114\" cy=\"158\" r=\"5.5\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"41\" x2=\"114\" y2=\"61\"/><line x1=\"114\" y1=\"133\" x2=\"114\" y2=\"153\"/><circle cx=\"114\" cy=\"36\" r=\"5.5\" fill=\"#FFFFFF\"/><circle cx=\"114\" cy=\"158\" r=\"5.5\" fill=\"#FFFFFF\"/></g><circle cx=\"114\" cy=\"97\" r=\"36\" fill=\"#FFFFFF\" stroke=\"url(#g_aki)\" stroke-width=\"5.5\"/><g fill=\"none\" stroke=\"#C2410C\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"114\" y1=\"118\" x2=\"114\" y2=\"78\"/><polyline points=\"103,89 114,76 125,89\"/></g><text x=\"178\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"34\" text-anchor=\"middle\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"7\" stroke-linejoin=\"round\">I</text><text x=\"178\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"34\" text-anchor=\"middle\" fill=\"#C2410C\">I</text><rect x=\"64\" y=\"180\" width=\"128\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_aki)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" letter-spacing=\"1\" fill=\"#0F172A\">AKIM</text></svg>"
+        },
+        {
+          "id": "toprak_sembolu",
+          "label": "Toprak",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"g_top\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#047857\"/><stop offset=\"100%\" stop-color=\"#10B981\"/></linearGradient></defs><g fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"128\" cy=\"42\" r=\"7\"/><line x1=\"128\" y1=\"49\" x2=\"128\" y2=\"96\"/><line x1=\"74\" y1=\"96\" x2=\"182\" y2=\"96\"/><line x1=\"92\" y1=\"122\" x2=\"164\" y2=\"122\"/><line x1=\"110\" y1=\"148\" x2=\"146\" y2=\"148\"/></g><g fill=\"none\" stroke=\"#0F172A\" stroke-width=\"5.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><line x1=\"128\" y1=\"49\" x2=\"128\" y2=\"96\"/><circle cx=\"128\" cy=\"42\" r=\"7\" fill=\"#FFFFFF\"/></g><g fill=\"none\" stroke=\"url(#g_top)\" stroke-width=\"6.5\" stroke-linecap=\"round\"><line x1=\"74\" y1=\"96\" x2=\"182\" y2=\"96\"/><line x1=\"92\" y1=\"122\" x2=\"164\" y2=\"122\"/><line x1=\"110\" y1=\"148\" x2=\"146\" y2=\"148\"/></g><rect x=\"64\" y=\"178\" width=\"128\" height=\"40\" rx=\"20\" fill=\"#FFFFFF\" stroke=\"url(#g_top)\" stroke-width=\"3.5\"/><text x=\"128\" y=\"204\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" letter-spacing=\"1\" fill=\"#0F172A\">TOPRAK</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "stem_badges",
+      "nameTr": "Bilim & Formül",
+      "nameEn": "Science & Formula",
+      "author": "@hmtshnarslan",
+      "descTr": "Matematik, fizik ve kimya notları için sade vektör etiketler.",
+      "descEn": "Clean vector badges for math, physics, and chemistry notes.",
+      "stickerCount": 3,
+      "file": "./packs/stem_badges.json",
+      "previewStickers": [
+        {
+          "id": "sigma_sum",
+          "label": "Toplam",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"104\" height=\"104\" rx=\"22\" fill=\"#EEF2FF\" stroke=\"#3B5BDB\" stroke-width=\"6\"/><text x=\"60\" y=\"78\" text-anchor=\"middle\" font-size=\"60\" font-weight=\"800\" fill=\"#1E3A8A\">Σ</text></svg>"
+        },
+        {
+          "id": "delta_change",
+          "label": "Değişim",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"104\" height=\"104\" rx=\"22\" fill=\"#ECFDF5\" stroke=\"#0F766E\" stroke-width=\"6\"/><text x=\"60\" y=\"78\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"800\" fill=\"#065F46\">Δ</text></svg>"
+        },
+        {
+          "id": "pi_const",
+          "label": "Pi",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"8\" y=\"8\" width=\"104\" height=\"104\" rx=\"22\" fill=\"#FFF7ED\" stroke=\"#C2410C\" stroke-width=\"6\"/><text x=\"60\" y=\"76\" text-anchor=\"middle\" font-size=\"58\" font-weight=\"800\" fill=\"#9A3412\">π</text></svg>"
+        }
+      ]
+    },
+    {
+      "id": "weekly_planner",
+      "nameTr": "Haftalık Plan",
+      "nameEn": "Weekly Planner",
+      "author": "@hmtshnarslan",
+      "descTr": "Hedef, öncelik ve tekrar takibi için temiz çıkartmalar.",
+      "descEn": "Minimal stickers for goals, priorities, and review tracking.",
+      "stickerCount": 3,
+      "file": "./packs/weekly_planner.json",
+      "previewStickers": [
+        {
+          "id": "priority_high",
+          "label": "Öncelik",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"6\"/><text x=\"60\" y=\"70\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"800\" fill=\"#991B1B\">!</text></svg>"
+        },
+        {
+          "id": "done_check",
+          "label": "Tamam",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#F0FDF4\" stroke=\"#16A34A\" stroke-width=\"6\"/><path d=\"M36 62 L52 78 L86 42\" fill=\"none\" stroke=\"#15803D\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+        },
+        {
+          "id": "target_star",
+          "label": "Hedef",
+          "svg": "<svg viewBox=\"0 0 120 120\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"60\" cy=\"60\" r=\"48\" fill=\"#FEFCE8\" stroke=\"#CA8A04\" stroke-width=\"6\"/><polygon points=\"60,26 70,48 94,51 76,67 81,90 60,78 39,90 44,67 26,51 50,48\" fill=\"#FACC15\" stroke=\"#A16207\" stroke-width=\"4\" stroke-linejoin=\"round\"/></svg>"
+        }
+      ]
+    }
+  ]
+}
