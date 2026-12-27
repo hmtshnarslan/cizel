@@ -68,6 +68,9 @@
       margin-top: 16px; padding: 16px 18px; border-radius: 18px;
       background: #fffbeb; border: 1px solid #f59e0b;
     }
+    .preview-banner.published {
+      background: rgba(21, 128, 61, 0.08); border-color: rgba(21, 128, 61, 0.35);
+    }
     .preview-banner-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px;
       margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px;
@@ -441,6 +444,16 @@
     }
 
     /**
+     * Checks whether a previewed pack file is already present in the live catalog.
+     */
+    function isPreviewAlreadyPublished(catalogPacks, previewFile) {
+      const norm = (s) => String(s ?? '').trim().replace(/^\.\//, '');
+      const target = norm(previewFile);
+      if (!target || !Array.isArray(catalogPacks)) return false;
+      return catalogPacks.some((p) => p && norm(p.file) === target);
+    }
+
+    /**
      * Builds the JSON body sent to the 1-click Cloudflare Worker endpoint.
      */
     function buildDirectSubmitPayload({ packName, author, description, normalizedJson, honeypot }) {
@@ -643,6 +656,16 @@
       if (!valid) return;
       const banner = document.getElementById('preview-banner');
       banner.style.display = 'block';
+      banner.classList.remove('published');
+
+      if (isPreviewAlreadyPublished(packs, valid.file)) {
+        banner.classList.add('published');
+        banner.innerHTML = isEn
+          ? `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div><strong>Already live!</strong> This pack is approved and published in the store below.</div><a class="btn" href="./stickers.html">Dismiss</a></div>`
+          : `<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;"><div><strong>Zaten yayında!</strong> Bu paket onaylandı ve aşağıdaki mağazada yayında.</div><a class="btn" href="./stickers.html">Kapat</a></div>`;
+        return;
+      }
+
       banner.innerHTML = isEn ? 'Loading preview pack...' : 'Önizleme paketi yükleniyor...';
       try {
         const res = await fetch(valid.rawUrl, { cache: 'no-cache' });
@@ -661,8 +684,8 @@
         `;
       } catch {
         banner.innerHTML = isEn
-          ? 'Could not load preview pack.'
-          : 'Önizleme paketi yüklenemedi.';
+          ? 'This preview link is no longer active (the submission may have been closed).'
+          : 'Bu önizleme bağlantısı artık geçerli değil (paket incelenip kapatılmış olabilir).';
       }
     }
 
@@ -912,8 +935,9 @@
       });
 
       render();
-      loadCatalog();
-      maybeLoadPreviewBanner();
+      loadCatalog().finally(() => {
+        maybeLoadPreviewBanner();
+      });
     }
   </script>
 </body>
