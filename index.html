@@ -3,77 +3,1242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Çizel / Cizel — Offline PDF &amp; Stylus Notes</title>
+  <title>Çizel — %100 Çevrimdışı PDF Okuyucu ve Not Defteri</title>
+  <meta name="description" content="Reklamsız, internet izni istemeyen, kağıt hissinde akıcı PDF okuyucu ve not alma uygulaması. S-Pen, M-Pencil ve Android tabletler için.">
+  <meta name="theme-color" content="#0D1016">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+
+  <!-- Open Graph / WhatsApp / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Çizel">
+  <meta property="og:title" content="Çizel — %100 Çevrimdışı PDF &amp; Not Uygulaması">
+  <meta property="og:description" content="Reklamsız, internetsiz, kağıt hissinde akıcı çizim. S-Pen, M-Pencil ve Android tabletler için ücretsiz APK.">
+  <meta property="og:url" content="https://hmtshnarslan.github.io/cizel/">
+  <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Çizel — %100 Çevrimdışı PDF &amp; Not Uygulaması">
+  <meta name="twitter:description" content="Reklamsız, internetsiz, kağıt hissinde akıcı çizim. S-Pen, M-Pencil ve Android tabletler için.">
+  <meta name="twitter:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
+
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --text: #16181d;
-      --muted: #525866;
-      --accent: #3b5bdb;
-      --border: #e3dfd5;
+      --bg: #FAF7F0;
+      --bg-2: #F1EADA;
+      --card: #FFFFFF;
+      --card-soft: #F7F2E7;
+      --text: #16181F;
+      --muted: #555A67;
+      --accent: #2B4BC8;
+      --accent-hover: #213BA6;
+      --btn-bg: #2B4BC8;
+      --btn-hover: #213BA6;
+      --btn-fg: #FFFFFF;
+      --gold: #9A6D1F;
+      --gold-soft: rgba(154, 109, 31, 0.11);
+      --gold-border: rgba(154, 109, 31, 0.30);
+      --border: #E5DEC9;
+      --header-bg: rgba(250, 247, 240, 0.86);
+      --shadow-sm: 0 6px 18px rgba(22, 24, 31, 0.05);
+      --shadow-md: 0 18px 42px rgba(22, 24, 31, 0.09);
+      --pill-bg: rgba(22, 24, 31, 0.045);
+      --pill-text: #272B35;
+      --code-bg: #F1ECE1;
+      --ok-bg: rgba(28, 126, 98, 0.11);
+      --ok-text: #15624D;
+      --ok-border: rgba(28, 126, 98, 0.28);
+      --glow-a: rgba(212, 175, 106, 0.22);
+      --glow-b: rgba(43, 75, 200, 0.09);
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #111318;
-        --card: #1a1d24;
-        --text: #f3f1eb;
-        --muted: #b0b6c3;
-        --accent: #748ffc;
-        --border: #2a2f3a;
+        --bg: #0D1016;
+        --bg-2: #121721;
+        --card: #151A23;
+        --card-soft: #1B212C;
+        --text: #F6F2EA;
+        --muted: #AEB5C4;
+        --accent: #748FFC;
+        --accent-hover: #8FA5FF;
+        --btn-bg: #4263EB;
+        --btn-hover: #5371F0;
+        --btn-fg: #FFFFFF;
+        --gold: #E2BE78;
+        --gold-soft: rgba(226, 190, 120, 0.12);
+        --gold-border: rgba(226, 190, 120, 0.34);
+        --border: #252C38;
+        --header-bg: rgba(13, 16, 22, 0.86);
+        --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
+        --shadow-md: 0 24px 52px rgba(0, 0, 0, 0.42);
+        --pill-bg: rgba(255, 255, 255, 0.06);
+        --pill-text: #EAE4D8;
+        --code-bg: #0E1218;
+        --ok-bg: rgba(99, 210, 182, 0.12);
+        --ok-text: #8EE6CF;
+        --ok-border: rgba(99, 210, 182, 0.30);
+        --glow-a: rgba(226, 190, 120, 0.17);
+        --glow-b: rgba(76, 110, 245, 0.15);
       }
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 24px;
-    }
-    .card {
-      max-width: 540px;
       width: 100%;
+      overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(960px 560px at 82% -8%, var(--glow-a), transparent 62%),
+        radial-gradient(760px 480px at 12% 16%, var(--glow-b), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 66px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.16s, color 0.16s;
+    }
+    .nav-links a:hover {
+      background: var(--pill-bg);
+      color: var(--text);
+    }
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+    }
+    .lang-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--card);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s, color 0.16s;
+    }
+    .lang-switch button.active {
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 46px 0 34px;
+      text-align: center;
+    }
+    @media (min-width: 720px) {
+      .hero { padding: 68px 0 46px; }
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 4px 7px;
+      max-width: 100%;
+      padding: 7px 14px;
+      border-radius: 18px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      margin: 0 auto 16px;
+      max-width: 780px;
+      font-size: clamp(2rem, 5.6vw, 3.45rem);
+      font-weight: 850;
+      line-height: 1.1;
+      letter-spacing: -0.032em;
+    }
+    .hero h1 .hl-gold {
+      color: var(--gold);
+    }
+    .hero-sub {
+      margin: 0 auto 28px;
+      max-width: 650px;
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      color: var(--muted);
+      line-height: 1.58;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      max-width: 100%;
+      padding: 15px 28px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+      box-shadow: 0 12px 28px rgba(43, 75, 200, 0.30);
+      transition: transform 0.14s, background 0.16s, box-shadow 0.16s;
+    }
+    .btn-primary:hover {
+      background: var(--btn-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(43, 75, 200, 0.36);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--card);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 650;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold-border);
+    }
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      max-width: 100%;
+      padding: 14px 22px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 8px auto 22px;
+      max-width: 760px;
+    }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+      color: var(--pill-text);
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    /* Install Accordion */
+    .install-details {
+      max-width: 650px;
+      margin: 0 auto;
+      text-align: left;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .install-details summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 20px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+    .install-details summary::-webkit-details-marker { display: none; }
+    .install-details summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      line-height: 1;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .install-details[open] summary::after { content: "−"; }
+    .install-body {
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .install-steps {
+      margin: 14px 0 10px;
+      padding-left: 20px;
+    }
+    .install-steps li { margin-bottom: 8px; }
+    .install-note {
+      margin: 10px 0 0;
+      padding: 10px 13px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Sections */
+    .section {
+      padding: 42px 0;
+    }
+    @media (min-width: 720px) {
+      .section { padding: 56px 0; }
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.2vw, 2.05rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .section-desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 600px;
+    }
+
+    /* Gallery Carousel */
+    .carousel-wrap {
+      position: relative;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--gold-border); }
+    .carousel {
+      display: flex;
+      gap: 16px;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      scroll-padding-left: 4px;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .slide-card {
+      flex: 0 0 86%;
+      scroll-snap-align: start;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 32px 28px;
-      text-align: center;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
     }
-    h1 { margin: 14px 0 6px; font-size: 1.7rem; }
-    p { margin: 0 0 18px; color: var(--muted); line-height: 1.55; }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 20px;
+    .slide-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-border);
+    }
+    @media (min-width: 640px) {
+      .slide-card { flex: 0 0 64%; }
+    }
+    @media (min-width: 960px) {
+      .slide-card { flex: 0 0 47.5%; }
+    }
+    .slide-card img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background: #0E1117;
+    }
+    .slide-cap {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+      font-weight: 650;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+    .slide-cap span.num {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 9, 13, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(1200px, 95vw);
+      max-height: 86vh;
+      border-radius: 14px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(20, 24, 33, 0.78);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .features-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    }
+    @media (min-width: 960px) {
+      .features-grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+    .feat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+    .feat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .feat-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+    .feat-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.54;
+    }
+
+    /* Releases / Changelog */
+    .release-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .release-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .release-card.latest {
+      border-color: var(--gold-border);
+      box-shadow: var(--shadow-md);
+    }
+    .release-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .release-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ver-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .latest-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.78rem;
+      font-weight: 750;
+    }
+    .release-top h3 {
+      margin: 0;
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+    .release-date {
+      font-size: 0.86rem;
+      color: var(--muted);
       font-weight: 600;
-      margin: 4px;
     }
-    .btn-outline {
-      background: transparent;
-      color: var(--accent);
-      border: 1px solid var(--accent);
+    .release-highlights {
+      margin: 0 0 18px;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 0.94rem;
     }
-    .meta { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
+    .release-highlights li { margin-bottom: 8px; }
+    .release-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .checksum-box {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      max-width: 100%;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .checksum-box code {
+      max-width: min(240px, 60vw);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .copy-btn {
+      border: 1px solid var(--border);
+      background: var(--card-soft);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 650;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--gold-border); }
+    .rel-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .rel-dl:hover { background: var(--btn-hover); }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 32px;
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Language switching */
+    html[data-lang="tr"] .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-tr { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <img src="data:image/png;base64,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" width="72" height="72" style="border-radius:16px;display:block;margin:0 auto;" alt="Çizel / Cizel">
-    <h1>Çizel / Cizel</h1>
-    <p>Tablet ve telefonlar için %100 çevrimdışı, reklamsız PDF okuyucu ve kalemle not alma uygulaması.<br>100% offline, ad-free PDF reader and stylus note-taking app for tablets and phones.</p>
-    <div>
-      <a class="btn" href="./privacy-policy.html">Gizlilik Politikası / Privacy Policy</a>
-      <a class="btn btn-outline" href="mailto:hmtshnarslan.apps@gmail.com">Destek / Support</a>
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/icon.png" alt="Çizel">
+        <span class="lang-tr">Çizel</span>
+        <span class="lang-en">Cizel</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Menü">
+          <a href="#screenshots"><span class="lang-tr">Görseller</span><span class="lang-en">Screenshots</span></a>
+          <a href="#features"><span class="lang-tr">Özellikler</span><span class="lang-en">Features</span></a>
+          <a href="#releases"><span class="lang-tr">Sürümler</span><span class="lang-en">Releases</span></a>
+          <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Dil / Language">
+          <button type="button" data-set-lang="tr" class="active">TR</button>
+          <button type="button" data-set-lang="en">EN</button>
+        </div>
+      </div>
     </div>
-    <p class="meta"><code>com.hmtshnarslan.cizel</code> • @hmtshnarslan</p>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span id="hero-version">v1.0.0</span>
+          <span>&bull;</span>
+          <span class="lang-tr">Android Tablet &amp; Telefon</span>
+          <span class="lang-en">Android Tablet &amp; Phone</span>
+          <span>&bull;</span>
+          <span class="lang-tr">%100 Çevrimdışı</span>
+          <span class="lang-en">100% Offline</span>
+        </div>
+
+        <h1>
+          <span class="lang-tr">Kağıt hissinde akıcı <span class="hl-gold">PDF okuyucu</span> ve not defteri.</span>
+          <span class="lang-en">A fluid, paper-like <span class="hl-gold">PDF reader</span> &amp; notebook.</span>
+        </h1>
+
+        <p class="hero-sub">
+          <span class="lang-tr">Reklam yok, hesap yok, internet izni bile yok. S-Pen, M-Pencil ve tüm Android kalemleriyle uyumlu olarak belgelerini ve notlarını yalnızca kendi cihazında güvenle tut.</span>
+          <span class="lang-en">No ads, no accounts, zero internet permission. Works seamlessly with S-Pen, M-Pencil, and all Android styluses—keeping every document strictly on your device.</span>
+        </p>
+
+        <div class="cta-group">
+          <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.0.0/Cizel_v1.0.0.apk">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.0.0 &bull; 35.5 MB)</span>
+            <span class="lang-en" id="hero-dl-label-en">Download APK (v1.0.0 &bull; 35.5 MB)</span>
+          </a>
+          <div class="status-badge">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span class="lang-tr">Yakında Huawei AppGallery&#39;de</span>
+            <span class="lang-en">Coming Soon to Huawei AppGallery</span>
+          </div>
+        </div>
+
+        <div class="trust-row">
+          <span class="trust-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span class="lang-tr">0 İnternet İzni</span><span class="lang-en">0 Internet Permission</span>
+          </span>
+          <span class="trust-pill">
+            <span class="lang-tr">0 Reklam &amp; Takip</span><span class="lang-en">0 Ads &amp; Tracking</span>
+          </span>
+          <span class="trust-pill">
+            <span class="lang-tr">S-Pen, M-Pencil &amp; Android</span><span class="lang-en">S-Pen, M-Pencil &amp; Android</span>
+          </span>
+          <span class="trust-pill">
+            <span>Android 7+ (arm64-v8a)</span>
+          </span>
+        </div>
+
+        <details class="install-details">
+          <summary>
+            <span class="lang-tr">APK kurulumu nasıl yapılır? (3 kısa adım)</span>
+            <span class="lang-en">How to install the APK? (3 quick steps)</span>
+          </summary>
+          <div class="install-body">
+            <ol class="install-steps lang-tr">
+              <li>Yukarıdaki <strong>APK İndir</strong> butonuna dokunup dosyayı cihazına indir.</li>
+              <li>İndirilen <code>Cizel_v1.0.0.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
+              <li>Kurulumu onayla ve kullanmaya başla. Huawei cihazlarda <em>Devam et &rarr; Yükle</em> uyarısını onaylaman yeterli.</li>
+            </ol>
+            <ol class="install-steps lang-en">
+              <li>Tap <strong>Download APK</strong> above to save the installer to your device.</li>
+              <li>Open the downloaded <code>Cizel_v1.0.0.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
+              <li>Confirm installation and open Cizel. On Huawei tablets, simply tap <em>Continue &rarr; Install</em>.</li>
+            </ol>
+            <p class="install-note">
+              <span class="lang-tr">İçin rahat olsun: Uygulama Android INTERNET izni dahi istemez, hiçbir verini dışarı gönderemez. İsteyenler SHA-256 özetini aşağıdan doğrulayabilir.</span>
+              <span class="lang-en">Peace of mind: The app does not even request the Android INTERNET permission, so it cannot send data anywhere. Verify the SHA-256 checksum below anytime.</span>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Screenshots Carousel -->
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <span class="lang-tr">Gerçek Ekran Görüntüleri</span>
+              <span class="lang-en">Real Screenshots</span>
+            </div>
+            <h2>
+              <span class="lang-tr">Uygulama içinden kareler</span>
+              <span class="lang-en">Inside the app</span>
+            </h2>
+            <p class="section-desc">
+              <span class="lang-tr">MatePad 11.5 PaperMatte üzerinden alınan gerçek görüntüler. Büyütmek için üzerine dokunabilirsin.</span>
+              <span class="lang-en">Real captures from a MatePad 11.5 PaperMatte. Tap any image to view it larger.</span>
+            </p>
+          </div>
+          <div class="carousel-controls">
+            <button type="button" class="icon-btn" id="prev-slide" aria-label="Önceki">&lsaquo;</button>
+            <button type="button" class="icon-btn" id="next-slide" aria-label="Sonraki">&rsaquo;</button>
+          </div>
+        </div>
+
+        <div class="carousel-wrap">
+          <div class="carousel" id="gallery">
+            <figure class="slide-card" data-full="./assets/shot_01.webp">
+              <img src="./assets/shot_01.webp" loading="lazy" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Dolma kalem, fosforlu &amp; sanal cetvel</span>
+                <span class="lang-en">Fountain pen, highlighter &amp; virtual ruler</span>
+                <span class="num">1 / 6</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card" data-full="./assets/shot_02.webp">
+              <img src="./assets/shot_02.webp" loading="lazy" alt="Sıcak kağıt modu ve çift sayfa görünümü">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Sıcak Kağıt &amp; çift sayfa görünümü</span>
+                <span class="lang-en">Warm Paper &amp; two-page spread</span>
+                <span class="num">2 / 6</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card" data-full="./assets/shot_03.webp">
+              <img src="./assets/shot_03.webp" loading="lazy" alt="Kapatma şeridi ve yarı saydam renk seçici">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Kapatma şeridi &amp; özel renk seçici</span>
+                <span class="lang-en">Masking tape &amp; custom color picker</span>
+                <span class="num">3 / 6</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card" data-full="./assets/shot_04.webp">
+              <img src="./assets/shot_04.webp" loading="lazy" alt="Sayfa yönetimi ve renkli yer işaretleri">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Sayfa yönetimi &amp; renkli ayraçlar</span>
+                <span class="lang-en">Page management &amp; color bookmarks</span>
+                <span class="num">4 / 6</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card" data-full="./assets/shot_06.webp">
+              <img src="./assets/shot_06.webp" loading="lazy" alt="Kişiselleştirme ve çalışma profilleri">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Çalışma profilleri &amp; canlı önizleme</span>
+                <span class="lang-en">Workspace profiles &amp; live preview</span>
+                <span class="num">5 / 6</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card" data-full="./assets/shot_07.webp">
+              <img src="./assets/shot_07.webp" loading="lazy" alt="Gizlilik politikası ve yüzde yüz çevrimdışı yapı">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">%100 çevrimdışı &amp; reklamsız yapı</span>
+                <span class="lang-en">100% offline &amp; ad-free privacy</span>
+                <span class="num">6 / 6</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <span class="lang-tr">Öne Çıkan Özellikler</span>
+              <span class="lang-en">Highlights</span>
+            </div>
+            <h2>
+              <span class="lang-tr">Derse ve okumaya odaklanman için tasarlandı</span>
+              <span class="lang-en">Built for focused reading &amp; studying</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+            </div>
+            <h3><span class="lang-tr">Akıcı Kalem &amp; Sanal Cetvel</span><span class="lang-en">Fluid Ink &amp; Virtual Ruler</span></h3>
+            <p><span class="lang-tr">Basınca duyarlı dolma ve tükenmez kalem, düz/kesikli/noktalı çizgiler, fosforlu, alan silgisi ve beklet-sabitle otomatik şekiller.</span><span class="lang-en">Pressure-sensitive fountain and ballpoint pens, solid/dashed/dotted strokes, highlighters, area eraser, and hold-to-snap shapes.</span></p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </div>
+            <h3><span class="lang-tr">Aktif Çalışma Araçları</span><span class="lang-en">Active Study Tools</span></h3>
+            <p><span class="lang-tr">Metin kutularını da örten kapatma şeridi, kementle seçim/taşıma, yatay boyutlandırılabilir metin kutuları, çıkartmalar ve lazer işaretçi.</span><span class="lang-en">Masking tape that conceals text boxes too, lasso select/move/resize, horizontally resizable text boxes, stickers, and laser pointer.</span></p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3><span class="lang-tr">Göz Dostu Okuma</span><span class="lang-en">Eye-Friendly Reading</span></h3>
+            <p><span class="lang-tr">Sıcak Kağıt ve Akıllı Karanlık modları, çift sayfa görünümü, bölünmüş ekran, 10 sekme desteği ve hızlı belge içi arama.</span><span class="lang-en">Warm Paper and Smart Dark profiles, two-page spread, split view, up to 10 tabs, and fast in-document search.</span></p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3><span class="lang-tr">PDF, PPTX, XLSX &amp; Defterler</span><span class="lang-en">PDF, PPTX, XLSX &amp; Notebooks</span></h3>
+            <p><span class="lang-tr">Boş, çizgili, kareli ve noktalı vektör defterler; sayfa ekleme, sıralama, çoğaltma, silme ve renkli/etiketli yer işaretleri.</span><span class="lang-en">Blank, lined, grid, and dotted vector notebooks; insert, reorder, duplicate, delete pages, and color-coded labeled bookmarks.</span></p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </div>
+            <h3><span class="lang-tr">S-Pen, M-Pencil &amp; Profiller</span><span class="lang-en">S-Pen, M-Pencil &amp; Profiles</span></h3>
+            <p><span class="lang-tr">Kalem yan tuşu ve çift dokunuş kısayolları, ikon temaları, favori kalem yuvaları, tek dokunuşla değişen çalışma profilleri ve TR/EN arayüz.</span><span class="lang-en">Side-button &amp; double-tap stylus shortcuts, icon themes, favorite pen slots, one-tap workspace profiles, and TR/EN UI.</span></p>
+          </article>
+
+          <article class="feat-card">
+            <div class="feat-icon">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3><span class="lang-tr">%100 Çevrimdışı &amp; Tam Yedek</span><span class="lang-en">100% Offline &amp; Full Backup</span></h3>
+            <p><span class="lang-tr">Tüm verilerin cihazında kalır; tek dosyalık <code>.mpdfbackup</code> yedeğiyle PDF, çizim, çıkartma ve ayarlarını güvenle taşı.</span><span class="lang-en">Everything stays local on your device. Move all PDFs, ink, stickers, and settings safely via a single <code>.mpdfbackup</code> archive.</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Releases / Changelog -->
+    <section class="section" id="releases">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">
+              <span class="lang-tr">Sürüm Notları</span>
+              <span class="lang-en">Changelog &amp; Releases</span>
+            </div>
+            <h2>
+              <span class="lang-tr">Yenilikler ve sürümler</span>
+              <span class="lang-en">What&#39;s new &amp; downloads</span>
+            </h2>
+          </div>
+          <a class="btn-secondary" href="https://github.com/hmtshnarslan/cizel/releases" target="_blank" rel="noopener noreferrer">
+            <span class="lang-tr">Tüm GitHub Sürümleri &nearr;</span>
+            <span class="lang-en">All GitHub Releases &nearr;</span>
+          </a>
+        </div>
+
+        <div class="release-list" id="release-list">
+          <article class="release-card latest" data-tag="v1.0.0">
+            <div class="release-top">
+              <div class="release-title-wrap">
+                <span class="ver-pill">v1.0.0</span>
+                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
+                <h3><span class="lang-tr">Çizel İlk Sürüm</span><span class="lang-en">Cizel Initial Release</span></h3>
+              </div>
+              <div class="release-date">
+                <span class="lang-tr">27 Aralık 2026</span>
+                <span class="lang-en">December 27, 2026</span>
+              </div>
+            </div>
+
+            <ul class="release-highlights lang-tr">
+              <li><strong>Doğal Kalem Deneyimi:</strong> Dolma ve tükenmez kalem, fosforlu, otomatik şekil ve cetvelle akıcı not alın.</li>
+              <li><strong>Aktif Çalışma Araçları:</strong> Kapatma şeridi metinleri de örter; metin kutularını yatay boyutlandırın.</li>
+              <li><strong>Göz Dostu Okuma:</strong> Sıcak kağıt, akıllı karanlık, çift sayfa, bölünmüş ekran ve 10 sekme desteği.</li>
+              <li><strong>Kişiselleştirme ve Dil:</strong> Türkçe ve İngilizce arayüz, çalışma profilleri, ikon temaları ve çıkartmalar.</li>
+              <li><strong>Tamamen Çevrimdışı:</strong> İnternet izni veya hesap gerekmez; tek dosyayla eksiksiz yedek alın.</li>
+            </ul>
+
+            <ul class="release-highlights lang-en">
+              <li><strong>Natural Ink:</strong> Write smoothly with fountain/ballpoint pens, highlighters, auto shapes, and ruler.</li>
+              <li><strong>Active Study:</strong> Masking tape conceals text boxes too; resize text boxes horizontally.</li>
+              <li><strong>Comfortable Reading:</strong> Warm Paper, Smart Dark, two-page spread, split view, and 10 tabs.</li>
+              <li><strong>Personalization &amp; Language:</strong> English and Turkish UI, workspace profiles, icon themes, and stickers.</li>
+              <li><strong>100% Offline:</strong> No internet permission or accounts required; full single-file backups.</li>
+            </ul>
+
+            <div class="release-footer">
+              <div class="checksum-box">
+                <span>SHA-256:</span>
+                <code id="sha256-v100">3ce0bc080d3997c407770b93658a40aae3ca2842f647b97ab10f8e9747a8a953</code>
+                <button type="button" class="copy-btn" data-copy="3ce0bc080d3997c407770b93658a40aae3ca2842f647b97ab10f8e9747a8a953">
+                  <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
+                </button>
+              </div>
+              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.0.0/Cizel_v1.0.0.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Cizel_v1.0.0.apk (35.5 MB)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+        <a href="https://github.com/hmtshnarslan/cizel/releases" target="_blank" rel="noopener noreferrer"><span class="lang-tr">Sürümler</span><span class="lang-en">Releases</span></a>
+        <a href="mailto:hmtshnarslan.apps@gmail.com"><span class="lang-tr">İletişim &amp; Geri Bildirim</span><span class="lang-en">Contact &amp; Feedback</span></a>
+      </div>
+      <div class="footer-meta">
+        <code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull;
+        <span class="lang-tr">Bu web sayfası çerez veya analiz kodu içermez.</span>
+        <span class="lang-en">This page uses no cookies or analytics trackers.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Kapat">&times;</button>
+    <img id="lightbox-img" src="" alt="">
   </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var langBtns = document.querySelectorAll('[data-set-lang]');
+      var currentLang = 'tr';
+
+      function setLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        html.setAttribute('data-lang', currentLang);
+        html.setAttribute('lang', currentLang);
+        document.title = currentLang === 'en'
+          ? 'Cizel — 100% Offline PDF Reader & Notes'
+          : 'Çizel — %100 Çevrimdışı PDF Okuyucu ve Not Defteri';
+        langBtns.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === currentLang);
+        });
+        try { localStorage.setItem('cizel_lang', currentLang); } catch (_) {}
+      }
+
+      try {
+        var saved = localStorage.getItem('cizel_lang');
+        if (saved === 'en' || saved === 'tr') setLang(saved);
+        else setLang('tr');
+      } catch (_) {
+        setLang('tr');
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setLang(btn.getAttribute('data-set-lang'));
+        });
+      });
+
+      // Carousel controls
+      var gallery = document.getElementById('gallery');
+      var prevBtn = document.getElementById('prev-slide');
+      var nextBtn = document.getElementById('next-slide');
+      if (gallery && prevBtn && nextBtn) {
+        var scrollAmount = function () { return Math.max(300, gallery.clientWidth * 0.72); };
+        prevBtn.addEventListener('click', function () {
+          gallery.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          gallery.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+        });
+      }
+
+      // Lightbox
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxClose = document.getElementById('lightbox-close');
+      document.querySelectorAll('.slide-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+          var src = card.getAttribute('data-full');
+          var img = card.querySelector('img');
+          if (!src || !lightbox || !lightboxImg) return;
+          lightboxImg.src = src;
+          lightboxImg.alt = img ? img.alt : '';
+          lightbox.classList.add('open');
+        });
+      });
+      function closeLightbox() {
+        if (lightbox) lightbox.classList.remove('open');
+      }
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Copy checksum button
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy') || '';
+          if (!navigator.clipboard) return;
+          navigator.clipboard.writeText(val).then(function () {
+            var old = btn.innerHTML;
+            btn.textContent = currentLang === 'en' ? 'Copied!' : 'Kopyalandı!';
+            setTimeout(function () { btn.innerHTML = old; }, 1600);
+          }).catch(function () {});
+        });
+      });
+
+      // Optional progressive enhancement: sync newer GitHub Releases automatically
+      function esc(s) {
+        return String(s || '').replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        try {
+          return d.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'tr-TR', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+        } catch (_) {
+          return iso.slice(0, 10);
+        }
+      }
+      fetch('https://api.github.com/repos/hmtshnarslan/cizel/releases', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      }).then(function (r) {
+        return r.ok ? r.json() : null;
+      }).then(function (releases) {
+        if (!Array.isArray(releases) || !releases.length) return;
+        var list = document.getElementById('release-list');
+        if (!list) return;
+        var latest = releases[0];
+        var latestApk = (latest.assets || []).find(function (a) {
+          return a && a.name && a.name.toLowerCase().endsWith('.apk');
+        });
+        if (latestApk && latest.tag_name) {
+          var mb = (latestApk.size / (1024 * 1024)).toFixed(1);
+          var heroBtn = document.getElementById('hero-download-btn');
+          var heroVer = document.getElementById('hero-version');
+          var trLbl = document.getElementById('hero-dl-label-tr');
+          var enLbl = document.getElementById('hero-dl-label-en');
+          if (heroBtn) heroBtn.href = latestApk.browser_download_url;
+          if (heroVer) heroVer.textContent = latest.tag_name;
+          if (trLbl) trLbl.textContent = 'APK İndir (' + latest.tag_name + ' • ' + mb + ' MB)';
+          if (enLbl) enLbl.textContent = 'Download APK (' + latest.tag_name + ' • ' + mb + ' MB)';
+        }
+        // Prepend any releases newer than the static built-in v1.0.0 card
+        var newer = releases.filter(function (rel) {
+          return rel && rel.tag_name && !list.querySelector('[data-tag="' + rel.tag_name.replace(/"/g, '') + '"]');
+        });
+        if (!newer.length) return;
+        var oldLatest = list.querySelector('.release-card.latest');
+        if (oldLatest) {
+          oldLatest.classList.remove('latest');
+          var oldPill = oldLatest.querySelector('.latest-pill');
+          if (oldPill) oldPill.remove();
+        }
+        newer.slice().reverse().forEach(function (rel, idx) {
+          var apk = (rel.assets || []).find(function (a) {
+            return a && a.name && a.name.toLowerCase().endsWith('.apk');
+          });
+          var lines = String(rel.body || '').split(/\r?\n/)
+            .map(function (l) { return l.trim(); })
+            .filter(function (l) { return l.indexOf('- ') === 0 || l.indexOf('• ') === 0; })
+            .map(function (l) { return '<li>' + esc(l.slice(2)) + '</li>'; })
+            .join('');
+          var card = document.createElement('article');
+          card.className = 'release-card' + (idx === newer.length - 1 ? ' latest' : '');
+          card.setAttribute('data-tag', rel.tag_name);
+          var dlHtml = apk
+            ? '<a class="rel-dl" href="' + esc(apk.browser_download_url) + '">' + esc(apk.name) + ' (' + (apk.size / (1024 * 1024)).toFixed(1) + ' MB)</a>'
+            : '<a class="rel-dl" href="' + esc(rel.html_url) + '" target="_blank" rel="noopener noreferrer">GitHub Release</a>';
+          card.innerHTML =
+            '<div class="release-top">' +
+              '<div class="release-title-wrap">' +
+                '<span class="ver-pill">' + esc(rel.tag_name) + '</span>' +
+                (idx === newer.length - 1 ? '<span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>' : '') +
+                '<h3>' + esc(rel.name || rel.tag_name) + '</h3>' +
+              '</div>' +
+              '<div class="release-date">' + esc(fmtDate(rel.published_at)) + '</div>' +
+            '</div>' +
+            (lines ? '<ul class="release-highlights">' + lines + '</ul>' : '<p>' + esc((rel.body || '').slice(0, 320)) + '</p>') +
+            '<div class="release-footer"><span></span>' + dlHtml + '</div>';
+          list.insertBefore(card, list.firstChild);
+        });
+      }).catch(function () {});
+    })();
+  </script>
 </body>
 </html>
