@@ -183,13 +183,12 @@
 
     <label id="lbl-identity">Paylaşım Kimliği</label>
     <select id="identity-mode">
-      <option value="anon">Anonim</option>
-      <option value="nick">Takma Ad</option>
-      <option value="github">GitHub Kullanıcı Adı</option>
+      <option id="opt-anon" value="anon">Anonim</option>
+      <option id="opt-nick" value="nick">Takma Ad</option>
     </select>
 
     <div id="author-wrap" style="display:none;">
-      <label id="lbl-author">Kullanıcı Adı / Takma Ad</label>
+      <label id="lbl-author">Takma Ad</label>
       <input id="author-name" type="text" maxlength="28" placeholder="ör. notsever" />
     </div>
 
@@ -365,7 +364,7 @@
       if (!trimmed) {
         return {
           ok: false,
-          error: en ? 'Please enter a nickname or username.' : 'Lütfen bir takma ad veya kullanıcı adı girin.'
+          error: en ? 'Please enter a nickname.' : 'Lütfen bir takma ad girin.'
         };
       }
       const lower = trimmed.toLowerCase();
@@ -375,8 +374,7 @@
           error: en ? 'Please choose an appropriate nickname.' : 'Lütfen uygun bir takma ad seçin.'
         };
       }
-      const clean = mode === 'github' ? `@${trimmed.replace(/^@/, '')}` : trimmed;
-      return { ok: true, author: clean };
+      return { ok: true, author: trimmed };
     }
 
     function validatePackJson(rawText, en) {
@@ -515,6 +513,7 @@
     let isEn = false;
     let packs = FALLBACK_PACKS.slice();
     const fullPackCache = new Map();
+    const downloadingPackIndices = new Set();
     let currentValidated = null;
     let loadedFromFile = false;
 
@@ -554,7 +553,7 @@
       a.href = url;
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function applySubmitModeUi() {
@@ -590,7 +589,10 @@
       document.getElementById('toggle-raw-btn').textContent = isEn ? 'Paste Code Manually' : 'Kodu Elle Yapıştır';
       document.getElementById('lbl-json').textContent = isEn ? 'Pack JSON Code' : 'Paket JSON Kodu';
       document.getElementById('lbl-identity').textContent = isEn ? 'Identity' : 'Paylaşım Kimliği';
-      document.getElementById('lbl-author').textContent = isEn ? 'Nickname / Username' : 'Kullanıcı Adı / Takma Ad';
+      document.getElementById('opt-anon').textContent = isEn ? 'Anonymous' : 'Anonim';
+      document.getElementById('opt-nick').textContent = isEn ? 'Nickname' : 'Takma Ad';
+      document.getElementById('lbl-author').textContent = isEn ? 'Nickname' : 'Takma Ad';
+      document.getElementById('author-name').placeholder = isEn ? 'e.g. notelover' : 'ör. notsever';
       document.getElementById('lbl-packname').textContent = isEn ? 'Pack Name' : 'Paket Adı';
       document.getElementById('mod-note').textContent = isEn
         ? 'Submitted packs go through a quick review and are published automatically once approved.'
@@ -633,19 +635,7 @@
         const data = await res.json();
         if (data && Array.isArray(data.packs) && data.packs.length > 0) {
           packs = data.packs;
-          document.getElementById('pack-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('button[data-action][data-idx]');
-        if (!btn) return;
-        const idx = Number(btn.getAttribute('data-idx'));
-        if (!Number.isInteger(idx) || idx < 0) return;
-        if (btn.getAttribute('data-action') === 'download') {
-          downloadPack(idx);
-        } else if (btn.getAttribute('data-action') === 'copy') {
-          copyPack(idx);
-        }
-      });
-
-      render();
+          render();
         }
       } catch {}
     }
@@ -727,13 +717,16 @@
 
     async function downloadPack(idx) {
       const p = packs[idx];
-      if (!p) return;
+      if (!p || downloadingPackIndices.has(idx)) return;
+      downloadingPackIndices.add(idx);
       try {
         const text = await loadFullPackJson(p);
         triggerDownload(sanitizeFilename(p.id || p.nameTr || 'pack'), text);
         showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
       } catch {
         showToast(isEn ? 'Download failed.' : 'İndirilemedi.');
+      } finally {
+        downloadingPackIndices.delete(idx);
       }
     }
 
