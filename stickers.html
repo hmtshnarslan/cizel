@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://cizel.hmtshnarslan.workers.dev https://raw.githubusercontent.com; base-uri 'none'; form-action 'none';" />
   <title>Çizel — Topluluk Çıkartma Mağazası</title>
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <style>
@@ -303,20 +304,43 @@
       return String(text ?? '').length;
     }
 
+    function utf8ToBase64(str) {
+      const text = String(str ?? '');
+      if (typeof TextEncoder !== 'undefined' && typeof btoa !== 'undefined') {
+        const bytes = new TextEncoder().encode(text);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) {
+          bin += String.fromCharCode(bytes[i]);
+        }
+        return btoa(bin);
+      }
+      return '';
+    }
+
     function sanitizeSvgMarkup(svg) {
-      const s = String(svg ?? '').trim();
-      if (!s.startsWith('<svg')) return '';
-      return s
-        .replace(/<script[\s\S]*?<\/script>/gi, '')
+      let s = String(svg ?? '').trim();
+      if (!s.toLowerCase().startsWith('<svg')) return '';
+      s = s
+        .replace(/<(script|foreignObject|iframe|object|embed|style)\b[\s\S]*?<\/\1>/gi, '')
+        .replace(/<(script|foreignObject|iframe|object|embed|style)\b[^>]*\/?>/gi, '')
         .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+        .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
         .replace(/javascript:/gi, '');
+      if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
+        s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      return s;
     }
 
     function renderStickerPreviewHtml(sticker) {
       if (!sticker || typeof sticker !== 'object') return '';
       const alt = escapeHtml(sticker.label || sticker.id || 'sticker');
-      if (typeof sticker.svg === 'string' && sticker.svg.trim().startsWith('<svg')) {
-        return sanitizeSvgMarkup(sticker.svg);
+      if (typeof sticker.svg === 'string' && sticker.svg.trim().toLowerCase().startsWith('<svg')) {
+        const cleanSvg = sanitizeSvgMarkup(sticker.svg);
+        if (!cleanSvg) return '';
+        const b64 = utf8ToBase64(cleanSvg);
+        if (!b64) return '';
+        return `<img src="data:image/svg+xml;base64,${b64}" alt="${alt}" loading="lazy" />`;
       }
       if (typeof sticker.imageBase64 === 'string' && sticker.imageBase64.trim().length > 0) {
         const mime = (typeof sticker.mimeType === 'string' && /^image\/(png|webp|jpeg|svg\+xml)$/i.test(sticker.mimeType.trim()))
@@ -324,7 +348,7 @@
           : 'image/png';
         const b64 = sticker.imageBase64.trim().replace(/^data:[^;]+;base64,/, '');
         if (/^[A-Za-z0-9+/=\s]+$/.test(b64)) {
-          return `<img src="data:${mime};base64,${b64.replace(/\s+/g, '')}" alt="${alt}" />`;
+          return `<img src="data:${mime};base64,${b64.replace(/\s+/g, '')}" alt="${alt}" loading="lazy" />`;
         }
       }
       return '';
@@ -581,8 +605,8 @@
           <div class="preview">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
           <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
           <div class="actions">
-            <button class="btn-primary" onclick="downloadPack(${idx})">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
-            <button onclick="copyPack(${idx})">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
+            <button class="btn-primary" type="button" data-action="download" data-idx="${idx}">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
+            <button type="button" data-action="copy" data-idx="${idx}">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
           </div>
         </div>
       `;
@@ -596,7 +620,19 @@
         const data = await res.json();
         if (data && Array.isArray(data.packs) && data.packs.length > 0) {
           packs = data.packs;
-          render();
+          document.getElementById('pack-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action][data-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (!Number.isInteger(idx) || idx < 0) return;
+        if (btn.getAttribute('data-action') === 'download') {
+          downloadPack(idx);
+        } else if (btn.getAttribute('data-action') === 'copy') {
+          copyPack(idx);
+        }
+      });
+
+      render();
         }
       } catch {}
     }
@@ -862,6 +898,18 @@
       document.getElementById('fb-gh-btn').onclick = sendViaGithubFallback;
       document.getElementById('fb-mail-btn').onclick = sendViaEmailFallback;
       document.getElementById('send-direct-btn').onclick = sendDirect;
+
+      document.getElementById('pack-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action][data-idx]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (!Number.isInteger(idx) || idx < 0) return;
+        if (btn.getAttribute('data-action') === 'download') {
+          downloadPack(idx);
+        } else if (btn.getAttribute('data-action') === 'copy') {
+          copyPack(idx);
+        }
+      });
 
       render();
       loadCatalog();

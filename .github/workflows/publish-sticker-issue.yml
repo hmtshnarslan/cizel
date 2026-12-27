@@ -54,10 +54,18 @@ jobs:
               .slice(0, 40) || 'sticker_pack';
           };
 
-          const sanitizeSvg = (svg) => String(svg || '').trim()
-            .replace(/<script[\s\S]*?<\/script>/gi, '')
-            .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-            .replace(/javascript:/gi, '');
+          const sanitizeSvg = (svg) => {
+            let s = String(svg || '').trim()
+              .replace(/<(script|foreignObject|iframe|object|embed|style)\b[\s\S]*?<\/\1>/gi, '')
+              .replace(/<(script|foreignObject|iframe|object|embed|style)\b[^>]*\/?>/gi, '')
+              .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+              .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
+              .replace(/javascript:/gi, '');
+            if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
+              s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+            }
+            return s;
+          };
 
           const stickers = rawPack.stickers.slice(0, 60).map((st, idx) => {
             const id = slugify(st.id || `stk_${idx + 1}`);
