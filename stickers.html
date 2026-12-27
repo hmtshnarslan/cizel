@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çizel — Topluluk Çıkartma Mağazası</title>
+  <style>
+    :root {
+      --bg: #eef2f8;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #3b5bdb;
+      --border: rgba(15, 23, 42, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px; background: var(--accent);
+      color: #fff; font-weight: 800; display: grid; place-items: center; font-size: 20px;
+    }
+    h1 { font-size: 1.35rem; margin: 0; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 2px 0 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, .btn {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 0.88rem;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px; margin-top: 22px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .preview {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+      background: #f8fafc; border-radius: 14px; padding: 12px; border: 1px solid var(--border);
+    }
+    .preview svg { width: 100%; height: 64px; }
+    .meta { font-size: 0.82rem; color: var(--muted); }
+    .notice {
+      margin-top: 16px; padding: 12px 16px; border-radius: 14px;
+      background: rgba(59, 91, 219, 0.08); border: 1px solid rgba(59, 91, 219, 0.22);
+      font-size: 0.88rem;
+    }
+    dialog {
+      max-width: 520px; width: calc(100% - 24px); border: 1px solid var(--border);
+      border-radius: 20px; padding: 20px; background: var(--card); color: var(--text);
+    }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.45); }
+    label { display: block; font-size: 0.84rem; font-weight: 600; margin: 10px 0 4px; }
+    input, textarea, select {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font: inherit; font-size: 0.9rem;
+    }
+    textarea { min-height: 110px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    .err { color: #b91c1c; font-size: 0.84rem; margin-top: 8px; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #1e2430; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 0.86rem; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">Ç</div>
+        <div>
+          <h1 id="title">Çizel Çıkartma Mağazası</h1>
+          <p class="sub" id="subtitle">Ücretsiz indir, Çizel içinde tek dokunuşla kullan veya kendi paketini paylaş.</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="lang-btn" type="button">English</button>
+        <button class="btn-primary" id="submit-open-btn" type="button">+ Paketini Paylaş</button>
+        <a class="btn" href="./index.html" id="home-link">Ana Sayfa</a>
+      </div>
+    </header>
+
+    <div class="notice" id="howto">
+      <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+    </div>
+
+    <div class="grid" id="pack-grid"></div>
+  </div>
+
+  <dialog id="submit-dialog">
+    <h2 id="dlg-title" style="margin:0 0 6px;font-size:1.15rem;">Çıkartma Paketi Paylaş</h2>
+    <p class="sub" id="dlg-note">Tüm gönderimler yayınlanmadan önce incelenip onaylanır.</p>
+
+    <label id="lbl-identity">Paylaşım Kimliği</label>
+    <select id="identity-mode">
+      <option value="anon">Anonim</option>
+      <option value="nick">Takma Ad</option>
+      <option value="github">GitHub Kullanıcı Adı</option>
+    </select>
+
+    <div id="author-wrap" style="display:none;">
+      <label id="lbl-author">Kullanıcı Adı / Takma Ad</label>
+      <input id="author-name" type="text" maxlength="28" placeholder="ör. notsever" />
+    </div>
+
+    <label id="lbl-packname">Paket Adı</label>
+    <input id="pack-name" type="text" maxlength="28" placeholder="ör. Fizik Sembolleri" />
+
+    <label id="lbl-json">Paket JSON Kodu</label>
+    <textarea id="pack-json" placeholder='{"schemaVersion":1,"packName":"...","stickers":[...]}'></textarea>
+
+    <div id="submit-err" class="err"></div>
+
+    <div class="actions" style="margin-top:14px;justify-content:flex-end;">
+      <button type="button" id="dlg-cancel">İptal</button>
+      <button type="button" id="send-mail-btn">E-posta ile Gönder</button>
+      <button type="button" class="btn-primary" id="send-gh-btn">GitHub ile Gönder</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PACKS = [
+      {
+        id: 'stem_badges',
+        nameTr: 'Bilim & Formül',
+        nameEn: 'Science & Formula',
+        author: '@hmtshnarslan',
+        descTr: 'Matematik, fizik ve kimya notları için sade vektör etiketler.',
+        descEn: 'Clean vector badges for math, physics, and chemistry notes.',
+        stickers: [
+          {
+            id: 'sigma_sum',
+            label: 'Toplam',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#EEF2FF" stroke="#3B5BDB" stroke-width="6"/><text x="60" y="78" text-anchor="middle" font-size="60" font-weight="800" fill="#1E3A8A">Σ</text></svg>'
+          },
+          {
+            id: 'delta_change',
+            label: 'Değişim',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#ECFDF5" stroke="#0F766E" stroke-width="6"/><text x="60" y="78" text-anchor="middle" font-size="58" font-weight="800" fill="#065F46">Δ</text></svg>'
+          },
+          {
+            id: 'pi_const',
+            label: 'Pi',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#FFF7ED" stroke="#C2410C" stroke-width="6"/><text x="60" y="76" text-anchor="middle" font-size="58" font-weight="800" fill="#9A3412">π</text></svg>'
+          }
+        ]
+      },
+      {
+        id: 'weekly_planner',
+        nameTr: 'Haftalık Plan',
+        nameEn: 'Weekly Planner',
+        author: '@hmtshnarslan',
+        descTr: 'Hedef, öncelik ve tekrar takibi için temiz çıkartmalar.',
+        descEn: 'Minimal stickers for goals, priorities, and review tracking.',
+        stickers: [
+          {
+            id: 'priority_high',
+            label: 'Öncelik',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#FEF2F2" stroke="#DC2626" stroke-width="6"/><text x="60" y="70" text-anchor="middle" font-size="24" font-weight="800" fill="#991B1B">!</text></svg>'
+          },
+          {
+            id: 'done_check',
+            label: 'Tamam',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#F0FDF4" stroke="#16A34A" stroke-width="6"/><path d="M36 62 L52 78 L86 42" fill="none" stroke="#15803D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          },
+          {
+            id: 'target_star',
+            label: 'Hedef',
+            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#FEFCE8" stroke="#CA8A04" stroke-width="6"/><polygon points="60,26 70,48 94,51 76,67 81,90 60,78 39,90 44,67 26,51 50,48" fill="#FACC15" stroke="#A16207" stroke-width="4" stroke-linejoin="round"/></svg>'
+          }
+        ]
+      }
+    ];
+
+    const BLOCKED = ['admin', 'official', 'fuck', 'shit', 'amk', 'aq', 'orospu', 'piç', 'sik'];
+    let isEn = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function packToJson(p) {
+      return JSON.stringify({
+        schemaVersion: 1,
+        packName: isEn ? p.nameEn : p.nameTr,
+        description: isEn ? p.descEn : p.descTr,
+        stickers: p.stickers
+      }, null, 2);
+    }
+
+    function render() {
+      document.getElementById('title').textContent = isEn ? 'Cizel Sticker Store' : 'Çizel Çıkartma Mağazası';
+      document.getElementById('subtitle').textContent = isEn
+        ? 'Download free packs, import into Cizel in one tap, or share your own.'
+        : 'Ücretsiz indir, Çizel içinde tek dokunuşla kullan veya kendi paketini paylaş.';
+      document.getElementById('lang-btn').textContent = isEn ? 'Türkçe' : 'English';
+      document.getElementById('submit-open-btn').textContent = isEn ? '+ Share Pack' : '+ Paketini Paylaş';
+      document.getElementById('home-link').textContent = isEn ? 'Home' : 'Ana Sayfa';
+      document.getElementById('howto').innerHTML = isEn
+        ? '<strong>How to use:</strong> Tap <em>Download JSON</em> or <em>Copy Code</em> → open Cizel <strong>Settings → Stylus &amp; Notes → Stickers</strong> to import.'
+        : '<strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel\'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.';
+
+      const grid = document.getElementById('pack-grid');
+      grid.innerHTML = PACKS.map((p, idx) => `
+        <div class="card">
+          <div>
+            <div style="font-weight:700;font-size:1.05rem;">${isEn ? p.nameEn : p.nameTr}</div>
+            <div class="meta">${p.author} · ${p.stickers.length} ${isEn ? 'stickers' : 'çıkartma'}</div>
+          </div>
+          <div class="preview">${p.stickers.map(s => s.svg).join('')}</div>
+          <div style="font-size:0.86rem;color:var(--muted);">${isEn ? p.descEn : p.descTr}</div>
+          <div class="actions">
+            <button class="btn-primary" onclick="downloadPack(${idx})">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
+            <button onclick="copyPack(${idx})">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function downloadPack(idx) {
+      const p = PACKS[idx];
+      const blob = new Blob([packToJson(p)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${p.id}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
+    }
+
+    async function copyPack(idx) {
+      try {
+        await navigator.clipboard.writeText(packToJson(PACKS[idx]));
+        showToast(isEn ? 'Code copied! Paste inside Cizel.' : 'Kod kopyalandı! Çizel\'de yapıştır.');
+      } catch {
+        showToast(isEn ? 'Copy failed.' : 'Kopyalanamadı.');
+      }
+    }
+
+    function validateSubmission() {
+      const mode = document.getElementById('identity-mode').value;
+      const authorRaw = document.getElementById('author-name').value.trim();
+      const packName = document.getElementById('pack-name').value.trim();
+      const jsonRaw = document.getElementById('pack-json').value.trim();
+      const err = document.getElementById('submit-err');
+      err.textContent = '';
+
+      if (mode !== 'anon') {
+        if (!authorRaw) {
+          err.textContent = isEn ? 'Please enter a nickname or username.' : 'Lütfen bir takma ad veya kullanıcı adı girin.';
+          return null;
+        }
+        const lower = authorRaw.toLowerCase();
+        if (BLOCKED.some(w => lower.includes(w))) {
+          err.textContent = isEn ? 'Please choose an appropriate nickname.' : 'Lütfen uygun bir takma ad seçin.';
+          return null;
+        }
+      }
+      if (!packName) {
+        err.textContent = isEn ? 'Please enter a pack name.' : 'Lütfen paket adını girin.';
+        return null;
+      }
+      try {
+        const parsed = JSON.parse(jsonRaw);
+        if (!parsed || !Array.isArray(parsed.stickers) || parsed.stickers.length === 0) {
+          throw new Error('empty');
+        }
+      } catch {
+        err.textContent = isEn ? 'Invalid Çizel sticker pack JSON.' : 'Geçersiz Çizel çıkartma paketi JSON kodu.';
+        return null;
+      }
+      const author = mode === 'anon' ? (isEn ? 'Anonymous' : 'Anonim') : (mode === 'github' ? `@${authorRaw.replace(/^@/, '')}` : authorRaw);
+      return { author, packName, jsonRaw };
+    }
+
+    document.getElementById('lang-btn').onclick = () => { isEn = !isEn; render(); };
+    document.getElementById('submit-open-btn').onclick = () => document.getElementById('submit-dialog').showModal();
+    document.getElementById('dlg-cancel').onclick = () => document.getElementById('submit-dialog').close();
+    document.getElementById('identity-mode').onchange = (e) => {
+      document.getElementById('author-wrap').style.display = e.target.value === 'anon' ? 'none' : 'block';
+    };
+    document.getElementById('send-gh-btn').onclick = () => {
+      const data = validateSubmission();
+      if (!data) return;
+      const title = encodeURIComponent(`[Sticker Pack] ${data.packName}`);
+      const body = encodeURIComponent(`**Author:** ${data.author}\n\n\`\`\`json\n${data.jsonRaw}\n\`\`\``);
+      window.open(`https://github.com/hmtshnarslan/cizel/issues/new?labels=sticker-pack&title=${title}&body=${body}`, '_blank');
+    };
+    document.getElementById('send-mail-btn').onclick = () => {
+      const data = validateSubmission();
+      if (!data) return;
+      const subj = encodeURIComponent(`Cizel Sticker Pack: ${data.packName}`);
+      const body = encodeURIComponent(`Author: ${data.author}\n\n${data.jsonRaw}`);
+      window.location.href = `mailto:hmtshnarslan.apps@gmail.com?subject=${subj}&body=${body}`;
+    };
+
+    render();
+  </script>
+</body>
+</html>

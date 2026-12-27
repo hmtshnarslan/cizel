@@ -1,0 +1,15 @@
+{
+  "latestVersion": "1.1.0",
+  "releasePageUrl": "https://hmtshnarslan.github.io/cizel/",
+  "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
+  "announcement": {
+    "id": "v1_1_0_sticker_store",
+    "titleTr": "Topluluk Çıkartma Mağazası Açıldı",
+    "titleEn": "Community Sticker Store is Live",
+    "bodyTr": "Hazır çıkartma paketlerini ücretsiz indirebilir veya kendi paketini paylaşabilirsin.",
+    "bodyEn": "Download free sticker packs or submit your own pack to the community.",
+    "actionUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
+    "actionLabelTr": "Mağazayı Aç",
+    "actionLabelEn": "Open Store"
+  }
+}
