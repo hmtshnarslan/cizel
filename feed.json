@@ -1,15 +1,18 @@
 {
-  "latestVersion": "1.1.1",
+  "latestVersion": "1.2.0",
   "releasePageUrl": "https://hmtshnarslan.github.io/cizel/",
   "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
+  "updateSummaryTr": "Hızlı çevrimdışı Word/PowerPoint, tıklanabilir belge bağlantıları ve sabit favori kalemler.",
+  "updateSummaryEn": "Fast offline Word/PowerPoint conversion, clickable document links & persistent favorite pens.",
   "announcement": {
-    "id": "v1_1_0_sticker_store",
-    "titleTr": "Topluluk Çıkartma Mağazası Açıldı",
-    "titleEn": "Community Sticker Store is Live",
-    "bodyTr": "Hazır çıkartma paketlerini ücretsiz indirebilir veya kendi paketini paylaşabilirsin.",
-    "bodyEn": "Download free sticker packs or submit your own pack to the community.",
-    "actionUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
-    "actionLabelTr": "Mağazayı Aç",
-    "actionLabelEn": "Open Store"
+    "id": "v1_2_0_office_upgrade",
+    "targetVersion": "1.2.0",
+    "titleTr": "Yeni Sürümde Hızlı Word & PowerPoint Desteği!",
+    "titleEn": "Fast Offline Word & PowerPoint Support in v1.2.0!",
+    "bodyTr": "v1.2.0 ile Word (DOCX) ve PowerPoint (PPTX) dosyalarını çevrimdışı hızla aç, belge bağlantılarına tıkla ve yenilenen çıkartma mağazasını keşfet.",
+    "bodyEn": "Open Word (DOCX) and PowerPoint (PPTX) files fast offline, tap document links, and explore the upgraded sticker store in v1.2.0.",
+    "actionUrl": "https://hmtshnarslan.github.io/cizel/",
+    "actionLabelTr": "v1.2.0'ı İndir",
+    "actionLabelEn": "Get v1.2.0"
   }
 }

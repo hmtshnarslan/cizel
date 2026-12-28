@@ -31,6 +31,7 @@
     {
       "id": "anatomi",
       "category": "medicine",
+      "badges": ["editor_pick", "new"],
       "nameTr": "Anatomi",
       "nameEn": "Human Anatomy",
       "author": "Servier Medical Art & DBCLS (CC BY)",
@@ -79,6 +80,7 @@
     },
     {
       "id": "devre_analiz",
+      "badges": ["editor_pick"],
       "nameTr": "Devre Analizi",
       "nameEn": "Circuit Analysis",
       "author": "@hmtshnarslan",

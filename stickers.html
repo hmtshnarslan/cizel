@@ -63,6 +63,41 @@
       color: var(--accent); background: rgba(59, 91, 219, 0.10);
       border-radius: 999px; padding: 3px 9px; white-space: nowrap; flex-shrink: 0;
     }
+    .discover-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 14px;
+    }
+    .discover-bar input[type="search"] {
+      flex: 1 1 220px; min-width: 180px; padding: 9px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      font: inherit; font-size: 0.9rem;
+    }
+    .badge-row {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
+    }
+    .pack-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
+      border-radius: 999px; white-space: nowrap;
+    }
+    .pack-badge.tone-editor { background: rgba(59, 91, 219, 0.12); color: #1e3a8a; }
+    .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.16); color: #92400e; }
+    .pack-badge.tone-new { background: rgba(22, 163, 74, 0.14); color: #166534; }
+    .pack-badge.tone-creator { background: rgba(124, 58, 237, 0.13); color: #5b21b6; }
+    .card.card-featured { border-top: 3px solid var(--accent); }
+    .card.card-seasonal { border-top: 3px solid #f59e0b; }
+    .preview.clickable { cursor: pointer; }
+    .preview.clickable:hover { border-color: var(--accent); }
+    .detail-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 10px; max-height: 55vh; overflow-y: auto; padding: 12px;
+      background: #f8fafc; border-radius: 14px; border: 1px solid var(--border); margin-top: 12px;
+    }
+    .detail-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 8px; text-align: center; display: flex; flex-direction: column; gap: 4px;
+    }
+    .detail-item img { width: 100%; height: 68px; object-fit: contain; display: block; }
+    .detail-item span { font-size: 0.72rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .empty-state {
       grid-column: 1 / -1; background: var(--card); border: 1px dashed rgba(59, 91, 219, 0.35);
       border-radius: 20px; padding: 36px 20px; text-align: center;
@@ -173,13 +208,35 @@
     <div id="preview-banner" class="preview-banner" style="display:none;"></div>
 
     <div class="notice" id="howto">
-      <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+      <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+    </div>
+
+    <div class="discover-bar">
+      <input id="pack-search" type="search" placeholder="Paket veya çıkartma ara..." aria-label="Paket ara" />
+      <button id="surprise-btn" type="button">✨ Sürpriz Öner</button>
     </div>
 
     <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Kategoriler"></div>
 
     <div class="grid" id="pack-grid"></div>
   </div>
+
+  <dialog id="pack-detail-dialog" style="max-width:680px;">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
+      <div>
+        <h2 id="detail-title" style="margin:0;font-size:1.2rem;"></h2>
+        <div id="detail-meta" class="meta"></div>
+        <div id="detail-badges" class="badge-row" style="margin-top:6px;"></div>
+      </div>
+      <button type="button" id="detail-close">Kapat</button>
+    </div>
+    <p id="detail-desc" class="sub" style="margin-top:8px;"></p>
+    <div id="detail-grid" class="detail-grid"></div>
+    <div class="actions" style="margin-top:14px;justify-content:flex-end;">
+      <button type="button" id="detail-download-btn">JSON İndir</button>
+      <button type="button" class="btn-primary" id="detail-copy-btn">Kodu Kopyala</button>
+    </div>
+  </dialog>
 
   <dialog id="submit-dialog">
     <h2 id="dlg-title" style="margin:0 0 4px;font-size:1.15rem;">Çıkartma Paketi Paylaş</h2>
@@ -522,8 +579,90 @@
       return `mailto:hmtshnarslan.apps@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
+    function normalizeTurkishText(input) {
+      return String(input ?? '')
+        .toLowerCase()
+        .replace(/i̇/g, 'i')
+        .replace(/ı/g, 'i')
+        .replace(/ğ/g, 'g')
+        .replace(/ü/g, 'u')
+        .replace(/ş/g, 's')
+        .replace(/ö/g, 'o')
+        .replace(/ç/g, 'c');
+    }
+
+    function resolvePackBadges(pack, allPacks, en) {
+      const badges = [];
+      const rawBadges = Array.isArray(pack?.badges) ? pack.badges : [];
+      if (rawBadges.includes('editor_pick')) {
+        badges.push({
+          id: 'editor_pick',
+          label: en ? "Editor's Pick" : 'Editör Seçimi',
+          tone: 'editor'
+        });
+      }
+      if (rawBadges.includes('seasonal')) {
+        const seasonalLabel = en
+          ? (pack.seasonalLabelEn || pack.seasonalLabelTr || 'Seasonal')
+          : (pack.seasonalLabelTr || pack.seasonalLabelEn || 'Dönemlik');
+        badges.push({
+          id: 'seasonal',
+          label: String(seasonalLabel),
+          tone: 'seasonal'
+        });
+      }
+      if (rawBadges.includes('new')) {
+        badges.push({
+          id: 'new',
+          label: en ? 'New' : 'Yeni',
+          tone: 'new'
+        });
+      }
+      const author = String(pack?.author ?? '').trim();
+      const authorLower = author.toLowerCase();
+      if (author && authorLower !== 'anonim' && authorLower !== 'anonymous' && Array.isArray(allPacks)) {
+        const countByAuthor = allPacks.filter((item) => String(item?.author ?? '').trim() === author).length;
+        if (countByAuthor >= 2) {
+          badges.push({
+            id: 'creator',
+            label: en ? 'Creator' : 'Üretici',
+            tone: 'creator'
+          });
+        }
+      }
+      return badges;
+    }
+
+    function filterPacks(list, { category = 'all', query = '' } = {}) {
+      const byCat = filterPacksByCategory(list, category);
+      const q = normalizeTurkishText(query).trim();
+      if (!q) return byCat;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      return byCat.filter((p) => {
+        const previewLabels = (p.previewStickers || p.stickers || [])
+          .map((s) => s?.label || '')
+          .join(' ');
+        const haystack = normalizeTurkishText(
+          `${p.nameTr || ''} ${p.nameEn || ''} ${p.descTr || ''} ${p.descEn || ''} ${p.author || ''} ${previewLabels}`
+        );
+        return tokens.every((tok) => haystack.includes(tok));
+      });
+    }
+
+    function pickSurprisePack(list, lastId = '', rng = Math.random) {
+      if (!Array.isArray(list) || list.length === 0) return null;
+      if (list.length === 1) return list[0];
+      const candidates = list.filter((p) => p && p.id !== lastId);
+      const pool = candidates.length > 0 ? candidates : list;
+      const idx = Math.floor(rng() * pool.length) % pool.length;
+      return pool[idx];
+    }
+
     let isEn = false;
     let activeCategory = 'all';
+    let searchQuery = '';
+    let lastSurpriseId = '';
+    let activeDetailIdx = -1;
     let packs = FALLBACK_PACKS.slice();
     const fullPackCache = new Map();
     const downloadingPackIndices = new Set();
@@ -586,8 +725,17 @@
       document.getElementById('submit-open-btn').textContent = isEn ? '+ Share Pack' : '+ Paketini Paylaş';
       document.getElementById('home-link').textContent = isEn ? 'Home' : 'Ana Sayfa';
       document.getElementById('howto').innerHTML = isEn
-        ? '<strong>How to use:</strong> Tap <em>Download JSON</em> or <em>Copy Code</em> → open Cizel <strong>Settings → Stylus &amp; Notes → Stickers</strong> to import.'
-        : '<strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel\'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.';
+        ? '<strong>How to use:</strong> Tap <em>Copy Code</em> or <em>Download JSON</em> → open Cizel <strong>Settings → Stylus &amp; Notes → Stickers</strong> to import.'
+        : '<strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel\'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.';
+      document.getElementById('pack-search').placeholder = isEn
+        ? 'Search packs or stickers...'
+        : 'Paket veya çıkartma ara...';
+      document.getElementById('surprise-btn').textContent = isEn
+        ? '✨ Surprise Me'
+        : '✨ Sürpriz Öner';
+      document.getElementById('detail-close').textContent = isEn ? 'Close' : 'Kapat';
+      document.getElementById('detail-copy-btn').textContent = isEn ? 'Copy Code' : 'Kodu Kopyala';
+      document.getElementById('detail-download-btn').textContent = isEn ? 'Download JSON' : 'JSON İndir';
       document.getElementById('dlg-title').textContent = isEn ? 'Share Sticker Pack' : 'Çıkartma Paketi Paylaş';
       document.getElementById('dlg-note').textContent = isEn
         ? 'Pick a file or paste code for an instant preview. Pack data is never put inside the URL.'
@@ -638,9 +786,18 @@
         return `<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${c.id}">${escapeHtml(label)} (${count})</button>`;
       }).join('');
 
-      const filtered = filterPacksByCategory(packs, activeCategory);
+      const filtered = filterPacks(packs, { category: activeCategory, query: searchQuery });
       const grid = document.getElementById('pack-grid');
       if (filtered.length === 0) {
+        if (searchQuery.trim()) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-weight:700;font-size:1rem;">${isEn ? 'No matching packs found' : 'Eşleşen paket bulunamadı'}</div>
+              <div class="meta">${isEn ? 'Try another keyword or clear your search.' : 'Farklı bir kelime deneyin veya aramayı temizleyin.'}</div>
+            </div>
+          `;
+          return;
+        }
         const catLabel = getCategoryLabel(activeCategory, isEn);
         grid.innerHTML = `
           <div class="empty-state">
@@ -657,8 +814,15 @@
         const previewList = p.previewStickers || p.stickers || [];
         const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : previewList.length)) || 0;
         const catBadge = getCategoryLabel(p.category, isEn);
+        const badges = resolvePackBadges(p, packs, isEn);
+        const badgesHtml = badges.length
+          ? `<div class="badge-row">${badges.map((b) => `<span class="pack-badge tone-${b.tone}">${escapeHtml(b.label)}</span>`).join('')}</div>`
+          : '';
+        const cardAccent = badges.some((b) => b.id === 'seasonal')
+          ? ' card-seasonal'
+          : (badges.some((b) => b.id === 'editor_pick') ? ' card-featured' : '');
         return `
-        <div class="card">
+        <div class="card${cardAccent}">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
             <div style="min-width:0;">
               <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn))}</div>
@@ -666,11 +830,12 @@
             </div>
             <span class="cat-badge">${escapeHtml(catBadge)}</span>
           </div>
-          <div class="preview">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
+          ${badgesHtml}
+          <div class="preview clickable" role="button" tabindex="0" data-action="preview" data-idx="${idx}" aria-label="${escapeHtml(isEn ? 'View all stickers' : 'Tüm çıkartmaları gör')}">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
           <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
           <div class="actions">
-            <button class="btn-primary" type="button" data-action="download" data-idx="${idx}">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
-            <button type="button" data-action="copy" data-idx="${idx}">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
+            <button class="btn-primary" type="button" data-action="copy" data-idx="${idx}">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
+            <button type="button" data-action="download" data-idx="${idx}">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
           </div>
         </div>
       `;
@@ -899,10 +1064,55 @@
       }
     }
 
+    async function openPackDetail(idx) {
+      const p = packs[idx];
+      if (!p) return;
+      activeDetailIdx = idx;
+      const dlg = document.getElementById('pack-detail-dialog');
+      document.getElementById('detail-title').textContent = isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn);
+      const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : (p.previewStickers || []).length)) || 0;
+      document.getElementById('detail-meta').textContent = `${p.author || '@hmtshnarslan'} · ${count} ${isEn ? 'stickers' : 'çıkartma'}`;
+      document.getElementById('detail-desc').textContent = isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn);
+      const badges = resolvePackBadges(p, packs, isEn);
+      document.getElementById('detail-badges').innerHTML = badges
+        .map((b) => `<span class="pack-badge tone-${b.tone}">${escapeHtml(b.label)}</span>`)
+        .join('');
+      const detailGrid = document.getElementById('detail-grid');
+      const initialList = p.previewStickers || p.stickers || [];
+      detailGrid.innerHTML = initialList
+        .map((s) => `<div class="detail-item">${renderStickerPreviewHtml(s)}<span>${escapeHtml(s.label || s.id || '')}</span></div>`)
+        .join('');
+      dlg.showModal();
+      try {
+        const raw = await loadFullPackJson(p);
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.stickers) && activeDetailIdx === idx) {
+          detailGrid.innerHTML = parsed.stickers
+            .map((s) => `<div class="detail-item">${renderStickerPreviewHtml(s)}<span>${escapeHtml(s.label || s.id || '')}</span></div>`)
+            .join('');
+        }
+      } catch {}
+    }
+
     if (typeof document !== 'undefined') {
       document.getElementById('lang-btn').onclick = () => { isEn = !isEn; render(); };
       document.getElementById('submit-open-btn').onclick = () => document.getElementById('submit-dialog').showModal();
       document.getElementById('dlg-cancel').onclick = () => document.getElementById('submit-dialog').close();
+      document.getElementById('detail-close').onclick = () => document.getElementById('pack-detail-dialog').close();
+      document.getElementById('detail-copy-btn').onclick = () => { if (activeDetailIdx >= 0) copyPack(activeDetailIdx); };
+      document.getElementById('detail-download-btn').onclick = () => { if (activeDetailIdx >= 0) downloadPack(activeDetailIdx); };
+      document.getElementById('pack-search').oninput = (e) => {
+        searchQuery = String(e.target.value || '');
+        render();
+      };
+      document.getElementById('surprise-btn').onclick = () => {
+        const pool = filterPacks(packs, { category: activeCategory, query: searchQuery });
+        const picked = pickSurprisePack(pool.length ? pool : packs, lastSurpriseId);
+        if (!picked) return;
+        lastSurpriseId = picked.id || '';
+        const idx = packs.indexOf(picked);
+        if (idx >= 0) openPackDetail(idx);
+      };
       document.getElementById('identity-mode').onchange = (e) => {
         document.getElementById('author-wrap').style.display = e.target.value === 'anon' ? 'none' : 'block';
       };
@@ -981,6 +1191,12 @@
             document.getElementById('pack-category').value = targetCat;
           }
           document.getElementById('submit-dialog').showModal();
+          return;
+        }
+        const previewEl = e.target.closest('[data-action="preview"][data-idx]');
+        if (previewEl) {
+          const pIdx = Number(previewEl.getAttribute('data-idx'));
+          if (Number.isInteger(pIdx) && pIdx >= 0) openPackDetail(pIdx);
           return;
         }
         const btn = e.target.closest('button[data-action][data-idx]');
