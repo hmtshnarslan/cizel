@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "packName": "Akademik Damgalar",
+  "description": "Sınav, ödev ve aktif tekrar için 14 şık editoryal damga.",
+  "stickers": [
+    {
+      "id": "sinavda_cikar",
+      "label": "Sınavda Çıkar",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs1\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#BE123C\"/><stop offset=\"100%\" stop-color=\"#F43F5E\"/></linearGradient></defs><g transform=\"rotate(-4 128 128)\"><polygon points=\"22,82 234,82 214,128 234,174 22,174 42,128\" fill=\"#BE123C\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"23\" text-anchor=\"middle\" fill=\"#FFFFFF\">SINAVDA</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FEF08A\">★ ÇIKAR ★</text></g></svg>"
+    },
+    {
+      "id": "tekrar_et",
+      "label": "Tekrar Et",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs2\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#B45309\"/><stop offset=\"100%\" stop-color=\"#F59E0B\"/></linearGradient></defs><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"#B45309\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><circle cx=\"128\" cy=\"128\" r=\"80\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-dasharray=\"10 6\"/><text x=\"128\" y=\"120\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#FFFFFF\">MUTLAKA</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">TEKRAR ET</text></svg>"
+    },
+    {
+      "id": "kritik_kavram",
+      "label": "Kritik Kavram",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs3\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#6D28D9\"/><stop offset=\"100%\" stop-color=\"#A78BFA\"/></linearGradient></defs><rect x=\"20\" y=\"62\" width=\"216\" height=\"132\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"6\"/><rect x=\"26\" y=\"68\" width=\"204\" height=\"44\" rx=\"16\" fill=\"#6D28D9\"/><text x=\"128\" y=\"98\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">KRİTİK</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"26\" text-anchor=\"middle\" fill=\"#0F172A\">KAVRAM</text><text x=\"128\" y=\"176\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#64748B\">Önemli Tanım</text></svg>"
+    },
+    {
+      "id": "ispat_damgasi",
+      "label": "İspat",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs4\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#1D4ED8\"/><stop offset=\"100%\" stop-color=\"#38BDF8\"/></linearGradient></defs><path d=\"M36 44 H192 L222 74 V212 H36 Z\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M192 44 V74 H222 Z\" fill=\"#1D4ED8\"/><rect x=\"58\" y=\"88\" width=\"140\" height=\"10\" rx=\"5\" fill=\"#1D4ED8\"/><text x=\"128\" y=\"142\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#0F172A\">TEOREM</text><text x=\"128\" y=\"174\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#1D4ED8\">& İSPAT</text></svg>"
+    },
+    {
+      "id": "ornek_soru",
+      "label": "Örnek Soru",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs5\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#0F766E\"/><stop offset=\"100%\" stop-color=\"#2DD4BF\"/></linearGradient></defs><g transform=\"rotate(-3 128 128)\"><rect x=\"18\" y=\"72\" width=\"220\" height=\"112\" rx=\"56\" fill=\"#0F766E\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><text x=\"128\" y=\"126\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"25\" text-anchor=\"middle\" fill=\"#FFFFFF\">ÖRNEK SORU</text><text x=\"128\" y=\"156\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#FEF08A\">Çözüm Adımı</text></g></svg>"
+    },
+    {
+      "id": "formul_karti",
+      "label": "Formül Kartı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs6\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#0369A1\"/><stop offset=\"100%\" stop-color=\"#38BDF8\"/></linearGradient></defs><rect x=\"20\" y=\"62\" width=\"216\" height=\"132\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"6\"/><rect x=\"26\" y=\"68\" width=\"204\" height=\"44\" rx=\"16\" fill=\"#0369A1\"/><text x=\"128\" y=\"98\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">FORMÜL</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"26\" text-anchor=\"middle\" fill=\"#0F172A\">f(x) = ?</text><text x=\"128\" y=\"176\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#64748B\">Hafıza Kartı</text></svg>"
+    },
+    {
+      "id": "ozet_damgasi",
+      "label": "Özet",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs7\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#047857\"/><stop offset=\"100%\" stop-color=\"#34D399\"/></linearGradient></defs><path d=\"M36 44 H192 L222 74 V212 H36 Z\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M192 44 V74 H222 Z\" fill=\"#047857\"/><rect x=\"58\" y=\"88\" width=\"140\" height=\"10\" rx=\"5\" fill=\"#047857\"/><text x=\"128\" y=\"142\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#0F172A\">BÖLÜM</text><text x=\"128\" y=\"174\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#047857\">ÖZETİ</text></svg>"
+    },
+    {
+      "id": "tuzak_dikkat",
+      "label": "Tuzak / Dikkat",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs8\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#C2410C\"/><stop offset=\"100%\" stop-color=\"#FB923C\"/></linearGradient></defs><g transform=\"rotate(3 128 128)\"><polygon points=\"22,82 234,82 214,128 234,174 22,174 42,128\" fill=\"#C2410C\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"23\" text-anchor=\"middle\" fill=\"#FFFFFF\">TUZAK!</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FEF08A\">DİKKAT ET</text></g></svg>"
+    },
+    {
+      "id": "odev_teslim",
+      "label": "Ödev / Teslim",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs9\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\"><stop offset=\"0%\" stop-color=\"#1E40AF\"/><stop offset=\"100%\" stop-color=\"#60A5FA\"/></linearGradient></defs><rect x=\"20\" y=\"62\" width=\"216\" height=\"132\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"6\"/><rect x=\"26\" y=\"68\" width=\"204\" height=\"44\" rx=\"16\" fill=\"#1E40AF\"/><text x=\"128\" y=\"98\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">ÖDEV</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"26\" text-anchor=\"middle\" fill=\"#0F172A\">TESLİM</text><text x=\"128\" y=\"176\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#64748B\">Tarihi Kontrol Et</text></svg>"
+    },
+    {
+      "id": "tamamlandi",
+      "label": "Tamamlandı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs10\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#15803D\"/><stop offset=\"100%\" stop-color=\"#4ADE80\"/></linearGradient></defs><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"#15803D\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><circle cx=\"128\" cy=\"128\" r=\"80\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-dasharray=\"10 6\"/><text x=\"128\" y=\"120\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#FFFFFF\">TAMAM</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">✓ BİTTİ</text></svg>"
+    },
+    {
+      "id": "kaynak_not",
+      "label": "Kaynak",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs11\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#334155\"/><stop offset=\"100%\" stop-color=\"#64748B\"/></linearGradient></defs><path d=\"M36 44 H192 L222 74 V212 H36 Z\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"6\" stroke-linejoin=\"round\"/><path d=\"M192 44 V74 H222 Z\" fill=\"#334155\"/><rect x=\"58\" y=\"88\" width=\"140\" height=\"10\" rx=\"5\" fill=\"#334155\"/><text x=\"128\" y=\"142\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#0F172A\">KAYNAK</text><text x=\"128\" y=\"174\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#334155\">& ATIF</text></svg>"
+    },
+    {
+      "id": "pomodoro_25",
+      "label": "Pomodoro 25dk",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs12\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#DC2626\"/><stop offset=\"100%\" stop-color=\"#FB7185\"/></linearGradient></defs><circle cx=\"128\" cy=\"128\" r=\"96\" fill=\"#DC2626\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><circle cx=\"128\" cy=\"128\" r=\"80\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"3.5\" stroke-dasharray=\"10 6\"/><text x=\"128\" y=\"120\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#FFFFFF\">POMODORO</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"19\" text-anchor=\"middle\" fill=\"#FFFFFF\">25 DAKİKA</text></svg>"
+    },
+    {
+      "id": "sorulacak",
+      "label": "Sorulacak",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs13\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#7E22CE\"/><stop offset=\"100%\" stop-color=\"#C084FC\"/></linearGradient></defs><g transform=\"rotate(3 128 128)\"><rect x=\"18\" y=\"72\" width=\"220\" height=\"112\" rx=\"56\" fill=\"#7E22CE\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><text x=\"128\" y=\"126\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"25\" text-anchor=\"middle\" fill=\"#FFFFFF\">SORULACAK</text><text x=\"128\" y=\"156\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"17\" text-anchor=\"middle\" fill=\"#FEF08A\">Hocaya Sor</text></g></svg>"
+    },
+    {
+      "id": "oncelik",
+      "label": "Öncelik #1",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><defs><linearGradient id=\"gs14\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\"><stop offset=\"0%\" stop-color=\"#991B1B\"/><stop offset=\"100%\" stop-color=\"#F59E0B\"/></linearGradient></defs><g transform=\"rotate(-3 128 128)\"><polygon points=\"22,82 234,82 214,128 234,174 22,174 42,128\" fill=\"#991B1B\" stroke=\"#FFFFFF\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"23\" text-anchor=\"middle\" fill=\"#FFFFFF\">ÖNCELİK</text><text x=\"128\" y=\"152\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FEF08A\">#1 YÜKSEK</text></g></svg>"
+    }
+  ]
+}

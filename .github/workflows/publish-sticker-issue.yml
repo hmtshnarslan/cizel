@@ -33,6 +33,9 @@ jobs:
           const path = require('node:path');
 
           const body = process.env.ISSUE_BODY || '';
+          if (Buffer.byteLength(body, 'utf8') > 5 * 1024 * 1024) {
+            throw new Error('Issue body exceeds 5 MB safety limit.');
+          }
           const start = body.indexOf('{');
           const end = body.lastIndexOf('}');
           if (start === -1 || end <= start) {
@@ -56,11 +59,12 @@ jobs:
 
           const sanitizeSvg = (svg) => {
             let s = String(svg || '').trim()
-              .replace(/<(script|foreignObject|iframe|object|embed|style)\b[\s\S]*?<\/\1>/gi, '')
-              .replace(/<(script|foreignObject|iframe|object|embed|style)\b[^>]*\/?>/gi, '')
+              .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[\s\S]*?<\/\1>/gi, '')
+              .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[^>]*\/?>/gi, '')
+              .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
               .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
               .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
-              .replace(/javascript:/gi, '');
+              .replace(/(?:javascript|vbscript|data):/gi, '');
             if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
               s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
             }
@@ -78,6 +82,7 @@ jobs:
                 ? String(st.mimeType).trim().toLowerCase()
                 : 'image/png';
               const b64 = st.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
+              if (!/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
               return { id, label, mimeType: mime, imageBase64: b64 };
             }
             return null;
@@ -107,10 +112,22 @@ jobs:
           const packDoc = { schemaVersion: 1, packName, description: desc, stickers };
           fs.writeFileSync(path.join(packsDir, `${slug}.json`), JSON.stringify(packDoc, null, 2) + '\n', 'utf8');
 
+          const VALID_CATEGORIES = new Set(['medicine', 'biology_chem', 'engineering', 'science', 'software', 'study', 'arts_humanities', 'other']);
+          if (Array.isArray(indexData.categories)) {
+            for (const c of indexData.categories) {
+              const cid = String(c && c.id || '').trim().toLowerCase();
+              if (/^[a-z0-9_]{1,24}$/.test(cid)) VALID_CATEGORIES.add(cid);
+            }
+          }
+          const catMatch = body.match(/\*\*(?:Category|Kategori):\*\*\s*`?([a-z_]+)`?/i);
+          const rawCat = String((catMatch && catMatch[1]) || rawPack.category || 'other').trim().toLowerCase();
+          const category = VALID_CATEGORIES.has(rawCat) ? rawCat : 'other';
+
           const author = `@${process.env.ISSUE_AUTHOR || 'community'}`;
           indexData.packs = [
             {
               id: slug,
+              category,
               nameTr: packName,
               nameEn: packName,
               author,

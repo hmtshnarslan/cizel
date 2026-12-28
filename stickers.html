@@ -71,6 +71,16 @@
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       font: inherit; font-size: 0.9rem;
     }
+    .discover-bar select {
+      padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font: inherit; font-size: 0.88rem;
+      width: auto; min-width: 150px;
+    }
+    .stats-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      color: var(--accent); background: rgba(59, 91, 219, 0.09); white-space: nowrap;
+    }
     .badge-row {
       display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;
     }
@@ -213,6 +223,12 @@
 
     <div class="discover-bar">
       <input id="pack-search" type="search" placeholder="Paket veya çıkartma ara..." aria-label="Paket ara" />
+      <select id="sort-select" aria-label="Sıralama">
+        <option id="opt-sort-rec" value="recommended">Önerilen</option>
+        <option id="opt-sort-cnt" value="count">En Çok Çıkartma</option>
+        <option id="opt-sort-az" value="alpha">A–Z</option>
+      </select>
+      <span id="store-stats" class="stats-pill" style="display:none;"></span>
       <button id="surprise-btn" type="button">✨ Sürpriz Öner</button>
     </div>
 
@@ -313,16 +329,48 @@
     const MAX_CLIPBOARD_BYTES = 250 * 1024;
     const BLOCKED_WORDS = ['admin', 'official', 'fuck', 'shit', 'amk', 'aq', 'orospu', 'piç', 'sik'];
 
-    const CATEGORIES = [
-      { id: 'all', nameTr: 'Tümü', nameEn: 'All' },
-      { id: 'medicine', nameTr: 'Tıp & Sağlık', nameEn: 'Medicine & Health' },
-      { id: 'engineering', nameTr: 'Mühendislik', nameEn: 'Engineering' },
-      { id: 'science', nameTr: 'Fen & Matematik', nameEn: 'Science & Math' },
-      { id: 'study', nameTr: 'Ders & Planlama', nameEn: 'Study & Planning' },
-      { id: 'other', nameTr: 'Diğer', nameEn: 'Other' },
+    const DEFAULT_CATEGORIES = [
+      { id: 'all', icon: '🌟', nameTr: 'Tümü', nameEn: 'All' },
+      { id: 'medicine', icon: '🩺', nameTr: 'Tıp & Sağlık', nameEn: 'Medicine & Health' },
+      { id: 'biology_chem', icon: '🧬', nameTr: 'Biyoloji & Kimya', nameEn: 'Biology & Chemistry' },
+      { id: 'engineering', icon: '⚙️', nameTr: 'Mühendislik', nameEn: 'Engineering' },
+      { id: 'science', icon: '📐', nameTr: 'Matematik & Fizik', nameEn: 'Math & Physics' },
+      { id: 'software', icon: '💻', nameTr: 'Yazılım & Veri', nameEn: 'Software & Data' },
+      { id: 'study', icon: '📚', nameTr: 'Ders & Planlama', nameEn: 'Study & Planning' },
+      { id: 'arts_humanities', icon: '🎨', nameTr: 'Sanat, Müzik & Kültür', nameEn: 'Arts, Music & Culture' },
+      { id: 'other', icon: '✨', nameTr: 'Uzay, Yaşam & Diğer', nameEn: 'Space, Life & Other' },
     ];
 
-    const VALID_CATEGORY_IDS = new Set(['medicine', 'engineering', 'science', 'study', 'other']);
+    let CATEGORIES = DEFAULT_CATEGORIES.slice();
+    let VALID_CATEGORY_IDS = new Set(CATEGORIES.filter((c) => c.id !== 'all').map((c) => c.id));
+    const ALLOWED_BADGE_TONES = new Set(['editor', 'seasonal', 'new', 'creator']);
+
+    function applyCatalogCategories(rawCats) {
+      if (!Array.isArray(rawCats) || rawCats.length === 0) return CATEGORIES;
+      const seen = new Set(['all']);
+      const next = [{ id: 'all', icon: '🌟', nameTr: 'Tümü', nameEn: 'All' }];
+      for (const c of rawCats) {
+        if (!c || typeof c !== 'object') continue;
+        const id = String(c.id ?? '').trim().toLowerCase();
+        if (!/^[a-z0-9_]{1,24}$/.test(id) || seen.has(id)) continue;
+        seen.add(id);
+        const icon = String(c.icon ?? '').trim().slice(0, 8);
+        const nameTr = String(c.nameTr ?? id).trim().slice(0, 32);
+        const nameEn = String(c.nameEn ?? nameTr).trim().slice(0, 32);
+        next.push({ id, icon, nameTr, nameEn });
+      }
+      if (next.length > 1) {
+        CATEGORIES = next;
+        VALID_CATEGORY_IDS = new Set(next.filter((c) => c.id !== 'all').map((c) => c.id));
+      }
+      return CATEGORIES;
+    }
+
+    function validatePackFilePath(rawFile) {
+      const f = String(rawFile ?? '').trim();
+      if (!/^(?:\.\/)?packs\/[a-z0-9_-]{2,64}\.json$/.test(f)) return null;
+      return f;
+    }
 
     const FALLBACK_PACKS = [];
 
@@ -387,11 +435,12 @@
       let s = String(svg ?? '').trim();
       if (!s.toLowerCase().startsWith('<svg')) return '';
       s = s
-        .replace(/<(script|foreignObject|iframe|object|embed|style)\b[\s\S]*?<\/\1>/gi, '')
-        .replace(/<(script|foreignObject|iframe|object|embed|style)\b[^>]*\/?>/gi, '')
+        .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[\s\S]*?<\/\1>/gi, '')
+        .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[^>]*\/?>/gi, '')
+        .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
         .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
         .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
-        .replace(/javascript:/gi, '');
+        .replace(/(?:javascript|vbscript|data):/gi, '');
       if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
         s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
       }
@@ -658,9 +707,25 @@
       return pool[idx];
     }
 
+    function sortPacks(list, mode, en) {
+      const arr = Array.isArray(list) ? list.slice() : [];
+      if (mode === 'count') {
+        arr.sort((a, b) => (Number(b?.stickerCount || 0) - Number(a?.stickerCount || 0)));
+      } else if (mode === 'alpha') {
+        const loc = en ? 'en' : 'tr';
+        arr.sort((a, b) => {
+          const na = String(en ? (a?.nameEn || a?.nameTr || '') : (a?.nameTr || a?.nameEn || ''));
+          const nb = String(en ? (b?.nameEn || b?.nameTr || '') : (b?.nameTr || b?.nameEn || ''));
+          return na.localeCompare(nb, loc);
+        });
+      }
+      return arr;
+    }
+
     let isEn = false;
     let activeCategory = 'all';
     let searchQuery = '';
+    let sortMode = 'recommended';
     let lastSurpriseId = '';
     let activeDetailIdx = -1;
     let packs = FALLBACK_PACKS.slice();
@@ -688,8 +753,9 @@
     async function loadFullPackJson(p) {
       if (p.stickers && p.stickers.length) return packToJson(p);
       if (fullPackCache.has(p.id)) return fullPackCache.get(p.id);
-      if (p.file) {
-        const res = await fetch(p.file, { cache: 'no-cache' });
+      const safeFile = validatePackFilePath(p.file);
+      if (safeFile) {
+        const res = await fetch(safeFile, { cache: 'no-cache' });
         if (!res.ok) throw new Error('Pack load failed');
         const text = await res.text();
         fullPackCache.set(p.id, text);
@@ -730,6 +796,19 @@
       document.getElementById('pack-search').placeholder = isEn
         ? 'Search packs or stickers...'
         : 'Paket veya çıkartma ara...';
+      document.getElementById('opt-sort-rec').textContent = isEn ? 'Recommended' : 'Önerilen';
+      document.getElementById('opt-sort-cnt').textContent = isEn ? 'Most Stickers' : 'En Çok Çıkartma';
+      document.getElementById('opt-sort-az').textContent = 'A–Z';
+      const totalStickers = packs.reduce((acc, p) => acc + (Number(p?.stickerCount || (p?.stickers || []).length) || 0), 0);
+      const statsEl = document.getElementById('store-stats');
+      if (packs.length > 0) {
+        statsEl.textContent = isEn
+          ? `${packs.length} packs · ${totalStickers} stickers`
+          : `${packs.length} paket · ${totalStickers} çıkartma`;
+        statsEl.style.display = 'inline-flex';
+      } else {
+        statsEl.style.display = 'none';
+      }
       document.getElementById('surprise-btn').textContent = isEn
         ? '✨ Surprise Me'
         : '✨ Sürpriz Öner';
@@ -783,10 +862,15 @@
           : filterPacksByCategory(packs, c.id).length;
         const activeCls = activeCategory === c.id ? ' active' : '';
         const label = isEn ? c.nameEn : c.nameTr;
-        return `<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${c.id}">${escapeHtml(label)} (${count})</button>`;
+        const iconPrefix = c.icon ? `${escapeHtml(c.icon)} ` : '';
+        return `<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${escapeHtml(c.id)}">${iconPrefix}${escapeHtml(label)} (${count})</button>`;
       }).join('');
 
-      const filtered = filterPacks(packs, { category: activeCategory, query: searchQuery });
+      const filtered = sortPacks(
+        filterPacks(packs, { category: activeCategory, query: searchQuery }),
+        sortMode,
+        isEn,
+      );
       const grid = document.getElementById('pack-grid');
       if (filtered.length === 0) {
         if (searchQuery.trim()) {
@@ -794,6 +878,7 @@
             <div class="empty-state">
               <div style="font-weight:700;font-size:1rem;">${isEn ? 'No matching packs found' : 'Eşleşen paket bulunamadı'}</div>
               <div class="meta">${isEn ? 'Try another keyword or clear your search.' : 'Farklı bir kelime deneyin veya aramayı temizleyin.'}</div>
+              <button type="button" data-action="clear-filters">${isEn ? 'Clear Filters' : 'Filtreleri Temizle'}</button>
             </div>
           `;
           return;
@@ -816,7 +901,7 @@
         const catBadge = getCategoryLabel(p.category, isEn);
         const badges = resolvePackBadges(p, packs, isEn);
         const badgesHtml = badges.length
-          ? `<div class="badge-row">${badges.map((b) => `<span class="pack-badge tone-${b.tone}">${escapeHtml(b.label)}</span>`).join('')}</div>`
+          ? `<div class="badge-row">${badges.map((b) => `<span class="pack-badge tone-${ALLOWED_BADGE_TONES.has(b.tone) ? b.tone : 'new'}">${escapeHtml(b.label)}</span>`).join('')}</div>`
           : '';
         const cardAccent = badges.some((b) => b.id === 'seasonal')
           ? ' card-seasonal'
@@ -847,6 +932,9 @@
         const res = await fetch('./packs/index.json', { cache: 'no-cache' });
         if (!res.ok) return;
         const data = await res.json();
+        if (data && Array.isArray(data.categories)) {
+          applyCatalogCategories(data.categories);
+        }
         if (data && Array.isArray(data.packs) && data.packs.length > 0) {
           packs = data.packs;
           render();
@@ -952,7 +1040,7 @@
         await navigator.clipboard.writeText(text);
         showToast(isEn ? 'Code copied! Paste inside Cizel.' : 'Kod kopyalandı! Çizel\'de yapıştır.');
       } catch {
-        showToast(isEn ? 'Copy failed.' : 'Kopyalanamadı.');
+        showToast(isEn ? 'Copy failed — try Download JSON.' : 'Kopyalanamadı — JSON İndir seçeneğini deneyin.');
       }
     }
 
@@ -1002,7 +1090,7 @@
         ? `<strong>Ready!</strong> ${copied ? 'Pack JSON copied to clipboard.' : 'File is large — please drag &amp; drop your <code>.json</code> file.'} In the opened GitHub form, paste or drop your file and click <strong>Create</strong>. Once approved, it will appear in the store automatically.`
         : `<strong>Hazır!</strong> ${copied ? 'Paket kodu panoya kopyalandı.' : 'Paket büyük — lütfen <code>.json</code> dosyanızı sürükleyip bırakın.'} Açılan GitHub sayfasında dosyayı bırakın veya yapıştırıp <strong>Create</strong> butonuna dokunun. Onaylandıktan sonra mağazada otomatik yayınlanır.`;
       steps.style.display = 'block';
-      window.open(buildGithubIssueUrl({ ...data, en: isEn }), '_blank', 'noopener');
+      window.open(buildGithubIssueUrl({ ...data, en: isEn }), '_blank', 'noopener,noreferrer');
     }
 
     function sendViaEmailFallback() {
@@ -1049,7 +1137,7 @@
           throw new Error(json.error || (isEn ? 'Submission failed. Please try again.' : 'Gönderim başarısız oldu. Lütfen tekrar deneyin.'));
         }
         const trackLink = (typeof json.prUrl === 'string' && json.prUrl.startsWith('https://github.com/'))
-          ? ` <a href="${escapeHtml(json.prUrl)}" target="_blank" rel="noopener">${isEn ? 'Track status' : 'Durumu gör'}</a>`
+          ? ` <a href="${escapeHtml(json.prUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Track status' : 'Durumu gör'}</a>`
           : '';
         steps.innerHTML = isEn
           ? `<strong>Received!</strong> Your pack has been submitted. It will be published in the store automatically once approved.${trackLink}`
@@ -1103,6 +1191,10 @@
       document.getElementById('detail-download-btn').onclick = () => { if (activeDetailIdx >= 0) downloadPack(activeDetailIdx); };
       document.getElementById('pack-search').oninput = (e) => {
         searchQuery = String(e.target.value || '');
+        render();
+      };
+      document.getElementById('sort-select').onchange = (e) => {
+        sortMode = String(e.target.value || 'recommended');
         render();
       };
       document.getElementById('surprise-btn').onclick = () => {
@@ -1183,7 +1275,26 @@
         render();
       });
 
+      document.getElementById('pack-grid').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const previewEl = e.target.closest('[data-action="preview"][data-idx]');
+        if (!previewEl) return;
+        e.preventDefault();
+        const pIdx = Number(previewEl.getAttribute('data-idx'));
+        if (Number.isInteger(pIdx) && pIdx >= 0) openPackDetail(pIdx);
+      });
+
       document.getElementById('pack-grid').addEventListener('click', (e) => {
+        const clearBtn = e.target.closest('button[data-action="clear-filters"]');
+        if (clearBtn) {
+          activeCategory = 'all';
+          searchQuery = '';
+          sortMode = 'recommended';
+          document.getElementById('pack-search').value = '';
+          document.getElementById('sort-select').value = 'recommended';
+          render();
+          return;
+        }
         const shareBtn = e.target.closest('button[data-action="share-cat"]');
         if (shareBtn) {
           const targetCat = shareBtn.getAttribute('data-cat');
