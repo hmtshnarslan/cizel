@@ -45,9 +45,32 @@
     }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .cat-bar {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .cat-pill {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 7px 14px; font-weight: 600; font-size: 0.84rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .cat-pill:hover { border-color: var(--accent); }
+    .cat-pill.active {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+    }
+    .cat-badge {
+      display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700;
+      color: var(--accent); background: rgba(59, 91, 219, 0.10);
+      border-radius: 999px; padding: 3px 9px; white-space: nowrap; flex-shrink: 0;
+    }
+    .empty-state {
+      grid-column: 1 / -1; background: var(--card); border: 1px dashed rgba(59, 91, 219, 0.35);
+      border-radius: 20px; padding: 36px 20px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
     .grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px; margin-top: 22px;
+      gap: 16px; margin-top: 18px;
     }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
@@ -153,6 +176,8 @@
       <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>JSON İndir</em> veya <em>Kodu Kopyala</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
     </div>
 
+    <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Kategoriler"></div>
+
     <div class="grid" id="pack-grid"></div>
   </div>
 
@@ -195,6 +220,9 @@
     <label id="lbl-packname">Paket Adı</label>
     <input id="pack-name" type="text" maxlength="28" placeholder="ör. Fizik Sembolleri" />
 
+    <label id="lbl-category">Kategori</label>
+    <select id="pack-category"></select>
+
     <div class="mod-note" id="mod-note">
       Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.
     </div>
@@ -228,58 +256,37 @@
     const MAX_CLIPBOARD_BYTES = 250 * 1024;
     const BLOCKED_WORDS = ['admin', 'official', 'fuck', 'shit', 'amk', 'aq', 'orospu', 'piç', 'sik'];
 
-    const FALLBACK_PACKS = [
-      {
-        id: 'stem_badges',
-        nameTr: 'Bilim & Formül',
-        nameEn: 'Science & Formula',
-        author: '@hmtshnarslan',
-        descTr: 'Matematik, fizik ve kimya notları için sade vektör etiketler.',
-        descEn: 'Clean vector badges for math, physics, and chemistry notes.',
-        stickers: [
-          {
-            id: 'sigma_sum',
-            label: 'Toplam',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#EEF2FF" stroke="#3B5BDB" stroke-width="6"/><text x="60" y="78" text-anchor="middle" font-size="60" font-weight="800" fill="#1E3A8A">Σ</text></svg>'
-          },
-          {
-            id: 'delta_change',
-            label: 'Değişim',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#ECFDF5" stroke="#0F766E" stroke-width="6"/><text x="60" y="78" text-anchor="middle" font-size="58" font-weight="800" fill="#065F46">Δ</text></svg>'
-          },
-          {
-            id: 'pi_const',
-            label: 'Pi',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="104" height="104" rx="22" fill="#FFF7ED" stroke="#C2410C" stroke-width="6"/><text x="60" y="76" text-anchor="middle" font-size="58" font-weight="800" fill="#9A3412">π</text></svg>'
-          }
-        ]
-      },
-      {
-        id: 'weekly_planner',
-        nameTr: 'Haftalık Plan',
-        nameEn: 'Weekly Planner',
-        author: '@hmtshnarslan',
-        descTr: 'Hedef, öncelik ve tekrar takibi için temiz çıkartmalar.',
-        descEn: 'Minimal stickers for goals, priorities, and review tracking.',
-        stickers: [
-          {
-            id: 'priority_high',
-            label: 'Öncelik',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#FEF2F2" stroke="#DC2626" stroke-width="6"/><text x="60" y="70" text-anchor="middle" font-size="24" font-weight="800" fill="#991B1B">!</text></svg>'
-          },
-          {
-            id: 'done_check',
-            label: 'Tamam',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#F0FDF4" stroke="#16A34A" stroke-width="6"/><path d="M36 62 L52 78 L86 42" fill="none" stroke="#15803D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-          },
-          {
-            id: 'target_star',
-            label: 'Hedef',
-            svg: '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="48" fill="#FEFCE8" stroke="#CA8A04" stroke-width="6"/><polygon points="60,26 70,48 94,51 76,67 81,90 60,78 39,90 44,67 26,51 50,48" fill="#FACC15" stroke="#A16207" stroke-width="4" stroke-linejoin="round"/></svg>'
-          }
-        ]
-      }
+    const CATEGORIES = [
+      { id: 'all', nameTr: 'Tümü', nameEn: 'All' },
+      { id: 'medicine', nameTr: 'Tıp & Sağlık', nameEn: 'Medicine & Health' },
+      { id: 'engineering', nameTr: 'Mühendislik', nameEn: 'Engineering' },
+      { id: 'science', nameTr: 'Fen & Matematik', nameEn: 'Science & Math' },
+      { id: 'study', nameTr: 'Ders & Planlama', nameEn: 'Study & Planning' },
+      { id: 'other', nameTr: 'Diğer', nameEn: 'Other' },
     ];
+
+    const VALID_CATEGORY_IDS = new Set(['medicine', 'engineering', 'science', 'study', 'other']);
+
+    const FALLBACK_PACKS = [];
+
+    function normalizeCategory(cat) {
+      const key = String(cat ?? '').trim().toLowerCase();
+      return VALID_CATEGORY_IDS.has(key) ? key : 'other';
+    }
+
+    function getCategoryLabel(catId, en) {
+      const key = catId === 'all' ? 'all' : normalizeCategory(catId);
+      const found = CATEGORIES.find((c) => c.id === key);
+      if (!found) return en ? 'Other' : 'Diğer';
+      return en ? found.nameEn : found.nameTr;
+    }
+
+    function filterPacksByCategory(packList, activeCat) {
+      if (!Array.isArray(packList)) return [];
+      const key = String(activeCat ?? 'all').trim().toLowerCase();
+      if (!key || key === 'all') return packList.slice();
+      return packList.filter((p) => normalizeCategory(p && p.category) === key);
+    }
 
     function escapeHtml(raw) {
       return String(raw ?? '')
@@ -454,7 +461,7 @@
     /**
      * Builds the JSON body sent to the 1-click Cloudflare Worker endpoint.
      */
-    function buildDirectSubmitPayload({ packName, author, description, normalizedJson, honeypot }) {
+    function buildDirectSubmitPayload({ packName, author, category, description, normalizedJson, honeypot }) {
       let pack = {};
       try {
         pack = JSON.parse(String(normalizedJson ?? '{}'));
@@ -464,6 +471,7 @@
       return {
         packName: String(packName ?? '').trim().slice(0, 28),
         author: String(author ?? '').trim().slice(0, 32),
+        category: normalizeCategory(category),
         description: String(description ?? pack.description ?? '').trim().slice(0, 120),
         website: String(honeypot ?? ''),
         pack
@@ -474,14 +482,16 @@
      * Builds a guaranteed short GitHub Issue URL (ALWAYS < 800 chars).
      * Never embeds pack JSON inside the URL query string.
      */
-    function buildGithubIssueUrl({ packName, author, stickerCount, sizeKb, en }) {
+    function buildGithubIssueUrl({ packName, author, category, stickerCount, sizeKb, en }) {
       const safeName = String(packName ?? 'Sticker Pack').trim().slice(0, 28);
       const safeAuthor = String(author ?? (en ? 'Anonymous' : 'Anonim')).trim().slice(0, 32);
+      const safeCategory = normalizeCategory(category);
       const title = `[Sticker Pack] ${safeName}`;
       const bodyLines = en
         ? [
             `**Author:** ${safeAuthor}`,
             `**Pack Name:** ${safeName}`,
+            `**Category:** ${safeCategory}`,
             `**Stickers:** ${Number(stickerCount) || 0} (~${Number(sizeKb) || 1} KB)`,
             '',
             'Please drag & drop your `.json` file here (or paste the copied JSON inside a code block).'
@@ -489,6 +499,7 @@
         : [
             `**Gönderen:** ${safeAuthor}`,
             `**Paket Adı:** ${safeName}`,
+            `**Kategori:** ${safeCategory}`,
             `**Çıkartma Sayısı:** ${Number(stickerCount) || 0} (~${Number(sizeKb) || 1} KB)`,
             '',
             'Lütfen `.json` dosyanızı bu kutuya sürükleyip bırakın (veya panoya kopyalanan kodu yapıştırın).'
@@ -500,17 +511,19 @@
      * Builds a guaranteed short mailto: URL (ALWAYS < 600 chars).
      * Never embeds pack JSON inside the URL.
      */
-    function buildMailtoUrl({ packName, author, stickerCount, sizeKb, en }) {
+    function buildMailtoUrl({ packName, author, category, stickerCount, sizeKb, en }) {
       const safeName = String(packName ?? 'Sticker Pack').trim().slice(0, 28);
       const safeAuthor = String(author ?? (en ? 'Anonymous' : 'Anonim')).trim().slice(0, 32);
+      const safeCategory = normalizeCategory(category);
       const subject = `Cizel Sticker Pack: ${safeName}`;
       const body = en
-        ? `Author: ${safeAuthor}\nPack: ${safeName} (${Number(stickerCount) || 0} stickers, ~${Number(sizeKb) || 1} KB)\n\nPlease attach your .json file to this email.`
-        : `Gönderen: ${safeAuthor}\nPaket: ${safeName} (${Number(stickerCount) || 0} çıkartma, ~${Number(sizeKb) || 1} KB)\n\nLütfen .json dosyanızı bu e-postaya ek olarak gönderin.`;
+        ? `Author: ${safeAuthor}\nPack: ${safeName}\nCategory: ${safeCategory} (${Number(stickerCount) || 0} stickers, ~${Number(sizeKb) || 1} KB)\n\nPlease attach your .json file to this email.`
+        : `Gönderen: ${safeAuthor}\nPaket: ${safeName}\nKategori: ${safeCategory} (${Number(stickerCount) || 0} çıkartma, ~${Number(sizeKb) || 1} KB)\n\nLütfen .json dosyanızı bu e-postaya ek olarak gönderin.`;
       return `mailto:hmtshnarslan.apps@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     }
 
     let isEn = false;
+    let activeCategory = 'all';
     let packs = FALLBACK_PACKS.slice();
     const fullPackCache = new Map();
     const downloadingPackIndices = new Set();
@@ -594,6 +607,13 @@
       document.getElementById('lbl-author').textContent = isEn ? 'Nickname' : 'Takma Ad';
       document.getElementById('author-name').placeholder = isEn ? 'e.g. notelover' : 'ör. notsever';
       document.getElementById('lbl-packname').textContent = isEn ? 'Pack Name' : 'Paket Adı';
+      document.getElementById('lbl-category').textContent = isEn ? 'Category' : 'Kategori';
+      const catSelect = document.getElementById('pack-category');
+      const prevCatVal = catSelect.value || 'other';
+      catSelect.innerHTML = CATEGORIES.filter((c) => c.id !== 'all')
+        .map((c) => `<option value="${c.id}">${escapeHtml(isEn ? c.nameEn : c.nameTr)}</option>`)
+        .join('');
+      catSelect.value = VALID_CATEGORY_IDS.has(prevCatVal) ? prevCatVal : 'other';
       document.getElementById('mod-note').textContent = isEn
         ? 'Submitted packs go through a quick review and are published automatically once approved.'
         : 'Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.';
@@ -607,15 +627,44 @@
       document.getElementById('fb-gh-btn').textContent = isEn ? 'Send via GitHub' : 'GitHub ile Gönder';
       applySubmitModeUi();
 
+      const catBar = document.getElementById('cat-bar');
+      catBar.setAttribute('aria-label', isEn ? 'Categories' : 'Kategoriler');
+      catBar.innerHTML = CATEGORIES.map((c) => {
+        const count = c.id === 'all'
+          ? packs.length
+          : filterPacksByCategory(packs, c.id).length;
+        const activeCls = activeCategory === c.id ? ' active' : '';
+        const label = isEn ? c.nameEn : c.nameTr;
+        return `<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${c.id}">${escapeHtml(label)} (${count})</button>`;
+      }).join('');
+
+      const filtered = filterPacksByCategory(packs, activeCategory);
       const grid = document.getElementById('pack-grid');
-      grid.innerHTML = packs.map((p, idx) => {
+      if (filtered.length === 0) {
+        const catLabel = getCategoryLabel(activeCategory, isEn);
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:700;font-size:1rem;">${isEn ? `No packs in "${escapeHtml(catLabel)}" yet` : `"${escapeHtml(catLabel)}" kategorisinde henüz paket yok`}</div>
+            <div class="meta">${isEn ? 'Be the first to share a pack in this category!' : 'Bu kategoride ilk paketi sen paylaşabilirsin!'}</div>
+            <button class="btn-primary" type="button" data-action="share-cat" data-cat="${escapeHtml(activeCategory)}">${isEn ? '+ Share Pack in This Category' : '+ Bu Kategoride Paket Paylaş'}</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const idx = packs.indexOf(p);
         const previewList = p.previewStickers || p.stickers || [];
         const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : previewList.length)) || 0;
+        const catBadge = getCategoryLabel(p.category, isEn);
         return `
         <div class="card">
-          <div>
-            <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn))}</div>
-            <div class="meta">${escapeHtml(p.author || '@hmtshnarslan')} · ${count} ${isEn ? 'stickers' : 'çıkartma'}</div>
+          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:1.05rem;">${escapeHtml(isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn))}</div>
+              <div class="meta">${escapeHtml(p.author || '@hmtshnarslan')} · ${count} ${isEn ? 'stickers' : 'çıkartma'}</div>
+            </div>
+            <span class="cat-badge">${escapeHtml(catBadge)}</span>
           </div>
           <div class="preview">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
           <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
@@ -764,6 +813,7 @@
       return {
         author: authorCheck.author,
         packName,
+        category: normalizeCategory(document.getElementById('pack-category').value),
         description: currentValidated.description || '',
         stickerCount: currentValidated.stickerCount,
         sizeKb: currentValidated.sizeKb,
@@ -819,6 +869,7 @@
         const payload = buildDirectSubmitPayload({
           packName: data.packName,
           author: data.author,
+          category: data.category,
           description: data.description,
           normalizedJson: data.normalizedJson,
           honeypot: document.getElementById('hp-website').value
@@ -915,7 +966,23 @@
       document.getElementById('fb-mail-btn').onclick = sendViaEmailFallback;
       document.getElementById('send-direct-btn').onclick = sendDirect;
 
+      document.getElementById('cat-bar').addEventListener('click', (e) => {
+        const pill = e.target.closest('button[data-cat]');
+        if (!pill) return;
+        activeCategory = pill.getAttribute('data-cat') || 'all';
+        render();
+      });
+
       document.getElementById('pack-grid').addEventListener('click', (e) => {
+        const shareBtn = e.target.closest('button[data-action="share-cat"]');
+        if (shareBtn) {
+          const targetCat = shareBtn.getAttribute('data-cat');
+          if (targetCat && VALID_CATEGORY_IDS.has(targetCat)) {
+            document.getElementById('pack-category').value = targetCat;
+          }
+          document.getElementById('submit-dialog').showModal();
+          return;
+        }
         const btn = e.target.closest('button[data-action][data-idx]');
         if (!btn) return;
         const idx = Number(btn.getAttribute('data-idx'));
