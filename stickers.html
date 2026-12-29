@@ -509,7 +509,56 @@
     const SUBMIT_ENDPOINT = 'https://cizel.hmtshnarslan.workers.dev';
     const MAX_PACK_BYTES = 5 * 1024 * 1024;
     const MAX_CLIPBOARD_BYTES = 250 * 1024;
-    const BLOCKED_WORDS = ['admin', 'official', 'fuck', 'shit', 'amk', 'aq', 'orospu', 'piç', 'sik'];
+    const MAX_SVG_CHARS = 256 * 1024;
+    const MAX_IMAGE_B64_CHARS = 4 * 1024 * 1024;
+    const BLOCKED_PROFANITY_TR = new Set(['amk', 'aq', 'orospu', 'piç', 'sik', 'siktir', 'sikerim', 'sikeyim', 'yarrak']);
+    const BLOCKED_PROFANITY_EN = new Set(['fuck', 'fucking', 'shit', 'bitch', 'asshole']);
+    const RESERVED_AUTHOR_WORDS = new Set(['admin', 'official', 'moderator']);
+    const DANGEROUS_SVG_TAGS = 'script|foreignObject|iframe|object|embed|style|animate|animateTransform|animateMotion|set|discard|mpath|image|feImage|handler|listener|meta|link|base|audio|video|canvas';
+    const PAIRED_TAG_RE = new RegExp(`<(${DANGEROUS_SVG_TAGS})\\b[\\s\\S]*?<\\/\\1\\s*>`, 'gi');
+    const SELF_CLOSING_TAG_RE = new RegExp(`<(${DANGEROUS_SVG_TAGS})\\b[^>]*\\/?>`, 'gi');
+
+    function stripControlChars(raw) {
+      return String(raw ?? '').replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function tokenizeTurkish(raw) {
+      return String(raw ?? '')
+        .normalize('NFKC')
+        .replace(/İ/g, 'i')
+        .replace(/I/g, 'ı')
+        .toLowerCase()
+        .replace(/\u0307/g, '')
+        .split(/[^a-z0-9çğıöşü]+/)
+        .filter(Boolean);
+    }
+
+    function tokenizeAscii(raw) {
+      return String(raw ?? '')
+        .normalize('NFKC')
+        .replace(/İ/g, 'i')
+        .toLowerCase()
+        .replace(/\u0307/g, '')
+        .split(/[^a-z0-9çğıöşü]+/)
+        .filter(Boolean);
+    }
+
+    function matchesBlockedToken(token, wordSet) {
+      if (wordSet.has(token)) return true;
+      const base = token.replace(/^\d+|\d+$/g, '');
+      return base.length > 0 && wordSet.has(base);
+    }
+
+    function hasBlockedProfanity(raw) {
+      const trTokens = tokenizeTurkish(raw);
+      if (trTokens.some((tok) => matchesBlockedToken(tok, BLOCKED_PROFANITY_TR))) return true;
+      const enTokens = tokenizeAscii(raw);
+      return enTokens.some((tok) => matchesBlockedToken(tok, BLOCKED_PROFANITY_EN));
+    }
+
+    function hasReservedAuthorWord(raw) {
+      return tokenizeAscii(raw).some((tok) => matchesBlockedToken(tok, RESERVED_AUTHOR_WORDS));
+    }
 
     const DEFAULT_CATEGORIES = [
       { id: 'all', icon: '🌟', nameTr: 'Tümü', nameEn: 'All' },
@@ -638,15 +687,32 @@
     }
 
     function sanitizeSvgMarkup(svg) {
-      let s = String(svg ?? '').trim();
-      if (!s.toLowerCase().startsWith('<svg')) return '';
-      s = s
-        .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[\s\S]*?<\/\1>/gi, '')
-        .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[^>]*\/?>/gi, '')
-        .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
-        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-        .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
-        .replace(/(?:javascript|vbscript|data):/gi, '');
+      let s = String(svg ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+      if (!s || s.length > MAX_SVG_CHARS) return '';
+      if (!/^<svg\b/i.test(s) || !/<\/svg\s*>$/i.test(s)) return '';
+      if (/<!(?:doctype|entity)\b|<\?xml-stylesheet\b/i.test(s)) return '';
+      for (let pass = 0; pass < 5; pass++) {
+        const prev = s;
+        s = s
+          .replace(PAIRED_TAG_RE, '')
+          .replace(SELF_CLOSING_TAG_RE, '')
+          .replace(/<\/?a\b[^>]*>/gi, '')
+          .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
+          .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+          .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
+          .replace(/url\s*\(\s*['"]?\s*(?!#)[^)]*\)/gi, 'none')
+          .replace(/@import\b|expression\s*\(/gi, '')
+          .replace(/(?:javascript|vbscript|data)\s*:/gi, '');
+        if (s === prev) break;
+      }
+      if (
+        /<(?:script|foreignObject|iframe|object|embed|style|image|feImage|handler|listener)\b/i.test(s) ||
+        /\son[a-z]+\s*=/i.test(s) ||
+        /(?:javascript|vbscript|data)\s*:/i.test(s) ||
+        !/^<svg\b/i.test(s)
+      ) {
+        return '';
+      }
       if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
         s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
       }
@@ -664,19 +730,39 @@
         return `<img src="data:image/svg+xml;base64,${b64}" alt="${alt}" loading="lazy" />`;
       }
       if (typeof sticker.imageBase64 === 'string' && sticker.imageBase64.trim().length > 0) {
-        const mime = (typeof sticker.mimeType === 'string' && /^image\/(png|webp|jpeg|svg\+xml)$/i.test(sticker.mimeType.trim()))
-          ? sticker.mimeType.trim().toLowerCase()
-          : 'image/png';
-        const b64 = sticker.imageBase64.trim().replace(/^data:[^;]+;base64,/, '');
-        if (/^[A-Za-z0-9+/=\s]+$/.test(b64)) {
-          return `<img src="data:${mime};base64,${b64.replace(/\s+/g, '')}" alt="${alt}" loading="lazy" />`;
+        const rawMime = typeof sticker.mimeType === 'string' ? sticker.mimeType.trim().toLowerCase() : '';
+        let mime = 'image/png';
+        if (rawMime) {
+          if (!/^image\/(png|webp|jpeg)$/.test(rawMime)) return '';
+          mime = rawMime;
+        }
+        const b64 = sticker.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
+        if (b64 && b64.length <= MAX_IMAGE_B64_CHARS && /^[A-Za-z0-9+/=]+$/.test(b64)) {
+          return `<img src="data:${mime};base64,${b64}" alt="${alt}" loading="lazy" />`;
         }
       }
       return '';
     }
 
+    function validatePackName(nameRaw, en) {
+      const trimmed = stripControlChars(nameRaw).slice(0, 28);
+      if (!trimmed) {
+        return {
+          ok: false,
+          error: en ? 'Please enter a pack name.' : 'Lütfen paket adını girin.'
+        };
+      }
+      if (hasBlockedProfanity(trimmed)) {
+        return {
+          ok: false,
+          error: en ? 'Please choose an appropriate pack name.' : 'Lütfen uygun bir paket adı seçin.'
+        };
+      }
+      return { ok: true, packName: trimmed };
+    }
+
     function validateAuthor(mode, authorRaw, en) {
-      const trimmed = String(authorRaw ?? '').trim();
+      const trimmed = stripControlChars(authorRaw).slice(0, 32);
       if (mode === 'anon') {
         return { ok: true, author: en ? 'Anonymous' : 'Anonim' };
       }
@@ -686,8 +772,7 @@
           error: en ? 'Please enter a nickname.' : 'Lütfen bir takma ad girin.'
         };
       }
-      const lower = trimmed.toLowerCase();
-      if (BLOCKED_WORDS.some((w) => lower.includes(w))) {
+      if (hasBlockedProfanity(trimmed) || hasReservedAuthorWord(trimmed)) {
         return {
           ok: false,
           error: en ? 'Please choose an appropriate nickname.' : 'Lütfen uygun bir takma ad seçin.'
@@ -773,7 +858,7 @@
     /**
      * Builds the JSON body sent to the 1-click Cloudflare Worker endpoint.
      */
-    function buildDirectSubmitPayload({ packName, author, category, description, normalizedJson, honeypot }) {
+    function buildDirectSubmitPayload({ packName, author, category, description, normalizedJson, honeypot, en }) {
       let pack = {};
       try {
         pack = JSON.parse(String(normalizedJson ?? '{}'));
@@ -781,10 +866,11 @@
         pack = {};
       }
       return {
-        packName: String(packName ?? '').trim().slice(0, 28),
-        author: String(author ?? '').trim().slice(0, 32),
+        packName: stripControlChars(packName).slice(0, 28),
+        author: stripControlChars(author).slice(0, 32),
         category: normalizeCategory(category),
-        description: String(description ?? pack.description ?? '').trim().slice(0, 120),
+        description: stripControlChars(description ?? pack.description ?? '').slice(0, 120),
+        lang: en ? 'en' : 'tr',
         website: String(honeypot ?? ''),
         pack
       };
@@ -1357,14 +1443,14 @@
         err.textContent = authorCheck.error;
         return null;
       }
-      const packName = document.getElementById('pack-name').value.trim();
-      if (!packName) {
-        err.textContent = isEn ? 'Please enter a pack name.' : 'Lütfen paket adını girin.';
+      const nameCheck = validatePackName(document.getElementById('pack-name').value, isEn);
+      if (!nameCheck.ok) {
+        err.textContent = nameCheck.error;
         return null;
       }
       return {
         author: authorCheck.author,
-        packName,
+        packName: nameCheck.packName,
         category: normalizeCategory(document.getElementById('pack-category').value),
         description: currentValidated.description || '',
         stickerCount: currentValidated.stickerCount,
@@ -1424,7 +1510,8 @@
           category: data.category,
           description: data.description,
           normalizedJson: data.normalizedJson,
-          honeypot: document.getElementById('hp-website').value
+          honeypot: document.getElementById('hp-website').value,
+          en: isEn
         });
         const res = await fetch(SUBMIT_ENDPOINT, {
           method: 'POST',
@@ -1435,7 +1522,7 @@
         if (!res.ok || !json.ok) {
           throw new Error(json.error || (isEn ? 'Submission failed. Please try again.' : 'Gönderim başarısız oldu. Lütfen tekrar deneyin.'));
         }
-        const trackLink = (typeof json.prUrl === 'string' && json.prUrl.startsWith('https://github.com/'))
+        const trackLink = (typeof json.prUrl === 'string' && json.prUrl.startsWith('https://github.com/hmtshnarslan/cizel/pull/'))
           ? ` <a href="${escapeHtml(json.prUrl)}" target="_blank" rel="noopener noreferrer">${isEn ? 'Track status' : 'Durumu gör'}</a>`
           : '';
         steps.innerHTML = isEn
@@ -1463,7 +1550,7 @@
       document.getElementById('detail-desc').textContent = isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn);
       const badges = resolvePackBadges(p, packs, isEn);
       document.getElementById('detail-badges').innerHTML = badges
-        .map((b) => `<span class="pack-badge tone-${b.tone}">${escapeHtml(b.label)}</span>`)
+        .map((b) => `<span class="pack-badge tone-${ALLOWED_BADGE_TONES.has(b.tone) ? b.tone : 'new'}">${escapeHtml(b.label)}</span>`)
         .join('');
       const detailGrid = document.getElementById('detail-grid');
       const initialList = p.previewStickers || p.stickers || [];

@@ -57,32 +57,87 @@ jobs:
               .slice(0, 40) || 'sticker_pack';
           };
 
+          const MAX_SVG_CHARS = 256 * 1024;
+          const MAX_IMAGE_B64_CHARS = 4 * 1024 * 1024;
+          const DANGEROUS_SVG_TAGS = 'script|foreignObject|iframe|object|embed|style|animate|animateTransform|animateMotion|set|discard|mpath|image|feImage|handler|listener|meta|link|base|audio|video|canvas';
+          const PAIRED_TAG_RE = new RegExp(`<(${DANGEROUS_SVG_TAGS})\\b[\\s\\S]*?<\\/\\1\\s*>`, 'gi');
+          const SELF_CLOSING_TAG_RE = new RegExp(`<(${DANGEROUS_SVG_TAGS})\\b[^>]*\\/?>`, 'gi');
+
+          const stripControlChars = (raw) => String(raw || '').replace(/[\u0000-\u001F\u007F]+/g, ' ').replace(/\s+/g, ' ').trim();
+
           const sanitizeSvg = (svg) => {
-            let s = String(svg || '').trim()
-              .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[\s\S]*?<\/\1>/gi, '')
-              .replace(/<(script|foreignObject|iframe|object|embed|style|animate|animateTransform|set)\b[^>]*\/?>/gi, '')
-              .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
-              .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, '')
-              .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
-              .replace(/(?:javascript|vbscript|data):/gi, '');
+            let s = String(svg || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+            if (!s || s.length > MAX_SVG_CHARS) return '';
+            if (!/^<svg\b/i.test(s) || !/<\/svg\s*>$/i.test(s)) return '';
+            if (/<!(?:doctype|entity)\b|<\?xml-stylesheet\b/i.test(s)) return '';
+            for (let pass = 0; pass < 5; pass++) {
+              const prev = s;
+              s = s
+                .replace(PAIRED_TAG_RE, '')
+                .replace(SELF_CLOSING_TAG_RE, '')
+                .replace(/<\/?a\b[^>]*>/gi, '')
+                .replace(/<use\b[^>]*\b(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)[^>]*\/?>/gi, '')
+                .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '')
+                .replace(/\s(?:xlink:)?href\s*=\s*(?:"(?!#)[^"]*"|'(?!#)[^']*'|(?![#'"])[^\s>]+)/gi, '')
+                .replace(/url\s*\(\s*['"]?\s*(?!#)[^)]*\)/gi, 'none')
+                .replace(/@import\b|expression\s*\(/gi, '')
+                .replace(/(?:javascript|vbscript|data)\s*:/gi, '');
+              if (s === prev) break;
+            }
+            if (
+              /<(?:script|foreignObject|iframe|object|embed|style|image|feImage|handler|listener)\b/i.test(s) ||
+              /\son[a-z]+\s*=/i.test(s) ||
+              /(?:javascript|vbscript|data)\s*:/i.test(s) ||
+              !/^<svg\b/i.test(s)
+            ) {
+              return '';
+            }
             if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) {
               s = s.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
             }
             return s;
           };
 
+          const isValidRasterMagic = (b64, mime) => {
+            try {
+              const buf = Buffer.from(b64.slice(0, 24), 'base64');
+              if (mime === 'image/png') {
+                return buf.length >= 8 &&
+                  buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4E && buf[3] === 0x47 &&
+                  buf[4] === 0x0D && buf[5] === 0x0A && buf[6] === 0x1A && buf[7] === 0x0A;
+              }
+              if (mime === 'image/jpeg') {
+                return buf.length >= 3 && buf[0] === 0xFF && buf[1] === 0xD8 && buf[2] === 0xFF;
+              }
+              if (mime === 'image/webp') {
+                return buf.length >= 12 &&
+                  buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46 &&
+                  buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50;
+              }
+              return false;
+            } catch {
+              return false;
+            }
+          };
+
           const stickers = rawPack.stickers.slice(0, 60).map((st, idx) => {
             const id = slugify(st.id || `stk_${idx + 1}`);
-            const label = String(st.label || id).trim().slice(0, 40);
-            if (typeof st.svg === 'string' && st.svg.trim().startsWith('<svg')) {
-              return { id, label, svg: sanitizeSvg(st.svg) };
+            const label = stripControlChars(st.label || id).slice(0, 40) || id;
+            if (typeof st.svg === 'string' && st.svg.trim().toLowerCase().startsWith('<svg')) {
+              const cleanSvg = sanitizeSvg(st.svg);
+              if (!cleanSvg) return null;
+              return { id, label, svg: cleanSvg };
             }
             if (typeof st.imageBase64 === 'string' && st.imageBase64.trim().length > 0) {
-              const mime = /^image\/(png|webp|jpeg|svg\+xml)$/i.test(String(st.mimeType || '').trim())
-                ? String(st.mimeType).trim().toLowerCase()
-                : 'image/png';
+              const rawMime = typeof st.mimeType === 'string' ? st.mimeType.trim().toLowerCase() : '';
+              let mime = 'image/png';
+              if (rawMime) {
+                if (!/^image\/(png|webp|jpeg)$/.test(rawMime)) return null;
+                mime = rawMime;
+              }
               const b64 = st.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
-              if (!/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
+              if (!b64 || b64.length > MAX_IMAGE_B64_CHARS || !/^[A-Za-z0-9+/=]+$/.test(b64)) return null;
+              if (!isValidRasterMagic(b64, mime)) return null;
               return { id, label, mimeType: mime, imageBase64: b64 };
             }
             return null;
@@ -92,9 +147,9 @@ jobs:
             throw new Error('No valid stickers found.');
           }
 
-          const titleClean = String(process.env.ISSUE_TITLE || '').replace(/^\[Sticker Pack\]\s*/i, '').trim();
-          const packName = (titleClean || String(rawPack.packName || 'Sticker Pack')).trim().slice(0, 28);
-          const desc = String(rawPack.description || `${packName} — ${stickers.length} çıkartma`).trim().slice(0, 120);
+          const titleClean = stripControlChars(String(process.env.ISSUE_TITLE || '').replace(/^\[Sticker Pack\]\s*/i, ''));
+          const packName = (titleClean || stripControlChars(rawPack.packName || 'Sticker Pack')).slice(0, 28);
+          const desc = stripControlChars(rawPack.description || `${packName} — ${stickers.length} çıkartma`).slice(0, 120);
 
           const packsDir = path.join(process.cwd(), 'packs');
           fs.mkdirSync(packsDir, { recursive: true });
