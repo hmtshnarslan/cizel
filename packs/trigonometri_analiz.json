@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "Trigo & Analiz",
+  "description": "Trigonometrik grafikler, özel üçgenler, logaritma ve seriler için 12 çıkartma.",
+  "stickers": [
+    {
+      "id": "sin_x",
+      "label": "sin(x)",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"42\" width=\"188\" height=\"118\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"3\"/><line x1=\"42\" y1=\"101\" x2=\"214\" y2=\"101\" stroke=\"#94A3B8\" stroke-width=\"2.5\"/><path d=\"M46 101 Q72 48 98 101 T150 101 T202 101\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">y = sin(x)</text></svg>"
+    },
+    {
+      "id": "cos_x",
+      "label": "cos(x)",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"42\" width=\"188\" height=\"118\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"3\"/><line x1=\"42\" y1=\"101\" x2=\"214\" y2=\"101\" stroke=\"#94A3B8\" stroke-width=\"2.5\"/><path d=\"M46 62 Q72 140 98 101 T150 101 T202 62\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">y = cos(x)</text></svg>"
+    },
+    {
+      "id": "tan_x",
+      "label": "tan(x)",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"42\" width=\"188\" height=\"118\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"3\"/><line x1=\"88\" y1=\"48\" x2=\"88\" y2=\"152\" stroke=\"#CBD5E1\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"168\" y1=\"48\" x2=\"168\" y2=\"152\" stroke=\"#CBD5E1\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><path d=\"M98 148 Q128 100 158 52\" fill=\"none\" stroke=\"#BE123C\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">y = tan(x)</text></svg>"
+    },
+    {
+      "id": "tri_306090",
+      "label": "30-60-90 Üçg.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"62,150 194,150 194,58\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"168\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#B45309\">√3</text><text x=\"208\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F172A\">1</text><text x=\"114\" y=\"92\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">2</text><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">30-60-90</text></svg>"
+    },
+    {
+      "id": "tri_454590",
+      "label": "45-45-90 Üçg.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"74,150 182,150 182,42\" fill=\"#EDE9FE\" stroke=\"#6D28D9\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><text x=\"112\" y=\"90\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#6D28D9\">√2</text><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">45-45-90</text></svg>"
+    },
+    {
+      "id": "log_ln",
+      "label": "Logaritma",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ANALİZ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ln(x)</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Doğal Logaritma</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">LOGARİTMA</text></svg>"
+    },
+    {
+      "id": "ustel_ex",
+      "label": "Üstel eˣ",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#EA580C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#EA580C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ANALİZ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">f(x) = eˣ</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Üstel Büyüme</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ÜSTEL (eˣ)</text></svg>"
+    },
+    {
+      "id": "mutlak_deger",
+      "label": "Mutlak Değer",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"42\" width=\"188\" height=\"118\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#E2E8F0\" stroke-width=\"3\"/><polyline points=\"62,62 128,144 194,62\" fill=\"none\" stroke=\"#047857\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"69\" y=\"182\" width=\"118\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">|x|</text></svg>"
+    },
+    {
+      "id": "ters_fonk",
+      "label": "Ters Fonksiyon",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#7E22CE\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#7E22CE\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">FONKSİYON</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">f⁻¹(x)</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">y = x Simetrisi</text><rect x=\"36\" y=\"182\" width=\"184\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TERS FONKSİYON</text></svg>"
+    },
+    {
+      "id": "kutupsal",
+      "label": "Kutupsal Koord.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"52\" fill=\"#ECFEFF\" stroke=\"#0E7490\" stroke-width=\"4.5\"/><circle cx=\"128\" cy=\"102\" r=\"28\" fill=\"none\" stroke=\"#06B6D4\" stroke-width=\"3\"/><line x1=\"128\" y1=\"102\" x2=\"170\" y2=\"70\" stroke=\"#BE123C\" stroke-width=\"5\" stroke-linecap=\"round\"/><rect x=\"46\" y=\"182\" width=\"164\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0E7490\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KUTUPSAL (r,θ)</text></svg>"
+    },
+    {
+      "id": "eksen_3d",
+      "label": "3B Eksen",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linecap=\"round\"><line x1=\"128\" y1=\"102\" x2=\"128\" y2=\"42\"/><line x1=\"128\" y1=\"102\" x2=\"196\" y2=\"128\"/><line x1=\"128\" y1=\"102\" x2=\"66\" y2=\"146\"/></g><line x1=\"128\" y1=\"102\" x2=\"128\" y2=\"42\" stroke=\"#1D4ED8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"102\" x2=\"196\" y2=\"128\" stroke=\"#0F766E\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"128\" y1=\"102\" x2=\"66\" y2=\"146\" stroke=\"#BE123C\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">3B EKSEN</text></svg>"
+    },
+    {
+      "id": "seri_sigma",
+      "label": "Seri Toplamı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1E40AF\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1E40AF\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">DİZİ &amp; SERİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">Σ aₙ</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">n=1 → ∞</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TOPLAM (Σ)</text></svg>"
+    }
+  ]
+}

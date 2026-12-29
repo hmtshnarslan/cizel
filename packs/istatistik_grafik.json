@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "packName": "İstatistik & Grafik",
+  "description": "Olasılık, dağılımlar, hipotez testi ve grafikler için 14 çıkartma.",
+  "stickers": [
+    {
+      "id": "kutu_grafik",
+      "label": "Kutu Grafiği",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"128\" y1=\"42\" x2=\"128\" y2=\"160\" stroke=\"#0F172A\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><rect x=\"86\" y=\"72\" width=\"84\" height=\"58\" rx=\"6\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><line x1=\"86\" y1=\"100\" x2=\"170\" y2=\"100\" stroke=\"#BE123C\" stroke-width=\"5\"/><line x1=\"106\" y1=\"42\" x2=\"150\" y2=\"42\" stroke=\"#0F172A\" stroke-width=\"4.5\"/><line x1=\"106\" y1=\"160\" x2=\"150\" y2=\"160\" stroke=\"#0F172A\" stroke-width=\"4.5\"/><rect x=\"49\" y=\"182\" width=\"158\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KUTU GRAFİĞİ</text></svg>"
+    },
+    {
+      "id": "histogram",
+      "label": "Histogram",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"#14B8A6\" stroke=\"#0F766E\" stroke-width=\"2.5\"><rect x=\"44\" y=\"120\" width=\"28\" height=\"32\"/><rect x=\"74\" y=\"88\" width=\"28\" height=\"64\"/><rect x=\"104\" y=\"54\" width=\"28\" height=\"98\"/><rect x=\"134\" y=\"72\" width=\"28\" height=\"80\"/><rect x=\"164\" y=\"102\" width=\"28\" height=\"50\"/><rect x=\"194\" y=\"128\" width=\"20\" height=\"24\"/></g><line x1=\"36\" y1=\"152\" x2=\"220\" y2=\"152\" stroke=\"#0F172A\" stroke-width=\"4.5\"/><rect x=\"53\" y=\"182\" width=\"150\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HİSTOGRAM</text></svg>"
+    },
+    {
+      "id": "korelasyon",
+      "label": "Korelasyon (r)",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"42\" y=\"42\" width=\"172\" height=\"118\" rx=\"14\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4.5\"/><g fill=\"#7C3AED\"><circle cx=\"68\" cy=\"138\" r=\"6\"/><circle cx=\"88\" cy=\"122\" r=\"6\"/><circle cx=\"110\" cy=\"110\" r=\"6\"/><circle cx=\"136\" cy=\"90\" r=\"6\"/><circle cx=\"160\" cy=\"78\" r=\"6\"/><circle cx=\"186\" cy=\"62\" r=\"6\"/></g><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KORELASYON</text></svg>"
+    },
+    {
+      "id": "regresyon",
+      "label": "Regresyon",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#BE123C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#BE123C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">DOĞRUSAL MODEL</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ŷ = a + bx</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">En Küçük Kareler</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">REGRESYON</text></svg>"
+    },
+    {
+      "id": "bayes",
+      "label": "Bayes Teoremi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">KOŞULLU OLASILIK</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">P(A|B)</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Bayes Kuralı</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BAYES TEOREMİ</text></svg>"
+    },
+    {
+      "id": "olasilik_agaci",
+      "label": "Olasılık Ağacı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#0F172A\" stroke-width=\"4\"><line x1=\"56\" y1=\"102\" x2=\"128\" y2=\"62\"/><line x1=\"56\" y1=\"102\" x2=\"128\" y2=\"142\"/><line x1=\"128\" y1=\"62\" x2=\"196\" y2=\"46\"/><line x1=\"128\" y1=\"62\" x2=\"196\" y2=\"82\"/><line x1=\"128\" y1=\"142\" x2=\"196\" y2=\"122\"/><line x1=\"128\" y1=\"142\" x2=\"196\" y2=\"158\"/></g><circle cx=\"56\" cy=\"102\" r=\"10\" fill=\"#047857\"/><circle cx=\"128\" cy=\"62\" r=\"9\" fill=\"#10B981\"/><circle cx=\"128\" cy=\"142\" r=\"9\" fill=\"#10B981\"/><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">OLASILIK AĞACI</text></svg>"
+    },
+    {
+      "id": "binom",
+      "label": "Binom Dağılımı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#B45309\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#B45309\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">KESİKLİ DAĞILIM</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">B(n, p)</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Başarı Sayısı</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BİNOM DAĞ.</text></svg>"
+    },
+    {
+      "id": "std_sapma",
+      "label": "Standart Sapma",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#7E22CE\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#7E22CE\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">YAYILIM ÖLÇÜSÜ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">σ &amp; σ²</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Varyans &amp; Sapma</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">STD. SAPMA</text></svg>"
+    },
+    {
+      "id": "pasta_grafik",
+      "label": "Pasta Grafiği",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"56\" fill=\"#FBCFE8\" stroke=\"#FFFFFF\" stroke-width=\"6\"/><path d=\"M128 102 L128 46 A56 56 0 0 1 180 124 Z\" fill=\"#2563EB\"/><path d=\"M128 102 L180 124 A56 56 0 0 1 82 134 Z\" fill=\"#10B981\"/><path d=\"M128 102 L82 134 A56 56 0 0 1 128 46 Z\" fill=\"#F59E0B\"/><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DB2777\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PASTA GRAFİK</text></svg>"
+    },
+    {
+      "id": "p_degeri",
+      "label": "p-Değeri",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF2F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#DC2626\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">HİPOTEZ TESTİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">p &lt; 0.05</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Anlamlılık</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DC2626\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">p-DEĞERİ</text></svg>"
+    },
+    {
+      "id": "guven_araligi",
+      "label": "Güven Aralığı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"48\" y1=\"102\" x2=\"208\" y2=\"102\" stroke=\"#0E7490\" stroke-width=\"7\" stroke-linecap=\"round\"/><line x1=\"48\" y1=\"84\" x2=\"48\" y2=\"120\" stroke=\"#0E7490\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"208\" y1=\"84\" x2=\"208\" y2=\"120\" stroke=\"#0E7490\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"128\" cy=\"102\" r=\"12\" fill=\"#0E7490\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><text x=\"128\" y=\"68\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#0E7490\">%95 CI</text><rect x=\"47\" y=\"182\" width=\"162\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0E7490\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">GÜVEN ARALIĞI</text></svg>"
+    },
+    {
+      "id": "kovaryans",
+      "label": "Kovaryans",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#334155\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ÇOK DEĞİŞKENLİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">Cov(X,Y)</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Birlikte Değişim</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KOVARYANS</text></svg>"
+    },
+    {
+      "id": "carpiklik",
+      "label": "Çarpıklık",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M38 148 Q72 44 108 102 Q156 144 218 148\" fill=\"#FFEDD5\" stroke=\"#EA580C\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><line x1=\"34\" y1=\"148\" x2=\"222\" y2=\"148\" stroke=\"#0F172A\" stroke-width=\"4\"/><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ÇARPIKLIK</text></svg>"
+    },
+    {
+      "id": "orneklem",
+      "label": "Örneklem",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"56\" fill=\"#DBEAFE\" stroke=\"#1E40AF\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"28\" fill=\"#1E40AF\" stroke=\"#FFFFFF\" stroke-width=\"4\"/><text x=\"128\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">n</text><text x=\"128\" y=\"66\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#1E40AF\">N</text><rect x=\"48\" y=\"182\" width=\"160\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ÖRNEKLEM (n)</text></svg>"
+    }
+  ]
+}

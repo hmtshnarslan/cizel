@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "Edebiyat & Tarih",
+  "description": "Hikâye akışı, şiir, tarih çağları ve dil bilgisi için 12 çıkartma.",
+  "stickers": [
+    {
+      "id": "hikaye_akisi",
+      "label": "Hikâye Akışı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#7E22CE\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#7E22CE\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ANLATI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">G·G·S</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Giriş·Gelişme·Sonuç</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HİKÂYE AKIŞI</text></svg>"
+    },
+    {
+      "id": "zaman_cizelge",
+      "label": "Zaman Çizel.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"34\" y1=\"102\" x2=\"222\" y2=\"102\" stroke=\"#B45309\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"66\" cy=\"102\" r=\"12\" fill=\"#F59E0B\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"128\" cy=\"102\" r=\"12\" fill=\"#D97706\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"190\" cy=\"102\" r=\"12\" fill=\"#92400E\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"47\" y=\"182\" width=\"162\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ZAMAN ÇİZEL.</text></svg>"
+    },
+    {
+      "id": "karakter_harita",
+      "label": "Karakter Har.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FDF2F8\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FDF2F8\" stroke=\"#DB2777\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#DB2777\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ROMAN &amp; ÖYKÜ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">KARAKTER</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">İlişki &amp; Çatışma</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DB2777\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KARAKTER</text></svg>"
+    },
+    {
+      "id": "kafiye_olcu",
+      "label": "Kafiye / Ölçü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0F766E\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ŞİİR İNCELEME</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">a-b-a-b</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Uyak &amp; Redif</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KAFİYE / ÖLÇÜ</text></svg>"
+    },
+    {
+      "id": "ana_fikir",
+      "label": "Ana Fikir",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1D4ED8\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">PARAGRAF</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ANA FİKİR</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Temel Mesaj</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ANA FİKİR</text></svg>"
+    },
+    {
+      "id": "dipnot",
+      "label": "Dipnot / Kaynak",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#334155\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">AKADEMİK YAZI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">[1]</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Dipnot &amp; Kaynakça</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">DİPNOT</text></svg>"
+    },
+    {
+      "id": "tarih_caglari",
+      "label": "Tarih Çağları",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"28\" y=\"64\" width=\"46\" height=\"76\" rx=\"8\" fill=\"#FED7AA\"/><rect x=\"78\" y=\"64\" width=\"46\" height=\"76\" rx=\"8\" fill=\"#FDBA74\"/><rect x=\"128\" y=\"64\" width=\"46\" height=\"76\" rx=\"8\" fill=\"#FB923C\"/><rect x=\"178\" y=\"64\" width=\"46\" height=\"76\" rx=\"8\" fill=\"#C2410C\"/><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#C2410C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TARİH ÇAĞLARI</text></svg>"
+    },
+    {
+      "id": "kiyas_tablo",
+      "label": "Kıyas Tablosu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ANALİZ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">A vs B</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Karşılaştırma</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KIYAS</text></svg>"
+    },
+    {
+      "id": "alinti_kutusu",
+      "label": "Alıntı Kutusu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"42\" y=\"48\" width=\"172\" height=\"108\" rx=\"20\" fill=\"#F5F3FF\" stroke=\"#6D28D9\" stroke-width=\"5\"/><text x=\"128\" y=\"126\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"68\" text-anchor=\"middle\" fill=\"#6D28D9\">“ ”</text><rect x=\"64\" y=\"182\" width=\"128\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ALINTI</text></svg>"
+    },
+    {
+      "id": "kelime_karti",
+      "label": "Kelime Kartı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#047857\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#047857\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">SÖZLÜK</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ANLAM</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Eş &amp; Zıt Anlam</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KELİME KARTI</text></svg>"
+    },
+    {
+      "id": "cumle_ogeleri",
+      "label": "Cümle Öğeleri",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#EA580C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#EA580C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">DİL BİLGİSİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">Ö · N · Y</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Özne·Nesne·Yüklem</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">CÜMLE ÖĞELERİ</text></svg>"
+    },
+    {
+      "id": "tez_taslagi",
+      "label": "Tez Taslağı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1E40AF\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1E40AF\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">KOMPOZİSYON</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">TEZ</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Argüman &amp; Kanıt</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TEZ TASLAĞI</text></svg>"
+    }
+  ]
+}

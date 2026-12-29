@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "packName": "Organik Kimya",
+  "description": "Halkalar, fonksiyonel gruplar, pH ve reaksiyon enerjisi için 14 çıkartma.",
+  "stickers": [
+    {
+      "id": "benzen",
+      "label": "Benzen Halkası",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,44 180,74 180,134 128,164 76,134 76,74\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linejoin=\"round\"/><polygon points=\"128,44 180,74 180,134 128,164 76,134 76,74\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"6\" stroke-linejoin=\"round\"/><circle cx=\"128\" cy=\"104\" r=\"32\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BENZEN (C6H6)</text></svg>"
+    },
+    {
+      "id": "siklohekzan",
+      "label": "Siklohekzan",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,46 180,76 180,132 128,162 76,132 76,76\" fill=\"#F0FDFA\" stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linejoin=\"round\"/><polygon points=\"128,46 180,76 180,132 128,162 76,132 76,76\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"6\" stroke-linejoin=\"round\"/><rect x=\"49\" y=\"182\" width=\"158\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">SİKLOHEKZAN</text></svg>"
+    },
+    {
+      "id": "karboksil",
+      "label": "Karboksil",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#BE123C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#BE123C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">FONKSİYONEL GRUP</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">-COOH</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Karboksilik Asit</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KARBOKSİL</text></svg>"
+    },
+    {
+      "id": "hidroksil",
+      "label": "Hidroksil",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ALKOLLER</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">-OH</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Hidroksil Grubu</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HİDROKSİL</text></svg>"
+    },
+    {
+      "id": "amin",
+      "label": "Amin Grubu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F5F3FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F5F3FF\" stroke=\"#6D28D9\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#6D28D9\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">AMİNLER</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">-NH₂</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Azotlu Grup</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">AMİN (-NH₂)</text></svg>"
+    },
+    {
+      "id": "keton",
+      "label": "Keton / Aldehit",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#C2410C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#C2410C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">KARBONİL</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">C=O</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Keton / Aldehit</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#C2410C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KARBONİL</text></svg>"
+    },
+    {
+      "id": "ester",
+      "label": "Ester Bağı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#B45309\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#B45309\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ORGANİK BAĞ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">-COO-</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Ester Grubu</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ESTER BAĞI</text></svg>"
+    },
+    {
+      "id": "amino_asit",
+      "label": "Amino Asit",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#047857\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#047857\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">BİYOMOLEKÜL</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">NH₂-CHR</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">+ COOH</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">AMİNO ASİT</text></svg>"
+    },
+    {
+      "id": "ph_skala",
+      "label": "pH Skalası",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#DC2626\"/><rect x=\"61\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#F97316\"/><rect x=\"88\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#FACC15\"/><rect x=\"115\" y=\"74\" width=\"26\" height=\"58\" rx=\"4\" fill=\"#22C55E\"/><rect x=\"141\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#0EA5E9\"/><rect x=\"168\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#2563EB\"/><rect x=\"195\" y=\"74\" width=\"27\" height=\"58\" rx=\"4\" fill=\"#7E22CE\"/><g font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#0F172A\"><text x=\"48\" y=\"64\">0</text><text x=\"128\" y=\"64\">7</text><text x=\"208\" y=\"64\">14</text></g><rect x=\"54\" y=\"182\" width=\"148\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">pH SKALASI</text></svg>"
+    },
+    {
+      "id": "aktivasyon",
+      "label": "Akt. Enerjisi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#FFFFFF\" stroke-width=\"10\"><line x1=\"42\" y1=\"152\" x2=\"214\" y2=\"152\"/><line x1=\"42\" y1=\"152\" x2=\"42\" y2=\"42\"/></g><g stroke=\"#0F172A\" stroke-width=\"4.5\" stroke-linecap=\"round\"><line x1=\"42\" y1=\"152\" x2=\"214\" y2=\"152\"/><line x1=\"42\" y1=\"152\" x2=\"42\" y2=\"42\"/></g><path d=\"M52 122 C88 122 96 48 128 48 C160 48 168 136 208 136\" fill=\"none\" stroke=\"#EA580C\" stroke-width=\"6\" stroke-linecap=\"round\"/><text x=\"128\" y=\"42\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#EA580C\">Ea</text><rect x=\"47\" y=\"182\" width=\"162\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">AKT. ENERJİSİ</text></svg>"
+    },
+    {
+      "id": "kovalent",
+      "label": "Kovalent Bağ",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"98\" cy=\"102\" r=\"40\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"5\"/><circle cx=\"158\" cy=\"102\" r=\"40\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"92\" r=\"6\" fill=\"#0F172A\"/><circle cx=\"128\" cy=\"112\" r=\"6\" fill=\"#0F172A\"/><rect x=\"46\" y=\"182\" width=\"164\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KOVALENT BAĞ</text></svg>"
+    },
+    {
+      "id": "orbital",
+      "label": "p-Orbital",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"96\" cy=\"102\" rx=\"40\" ry=\"26\" fill=\"#DDD6FE\" stroke=\"#7E22CE\" stroke-width=\"5\"/><ellipse cx=\"160\" cy=\"102\" rx=\"40\" ry=\"26\" fill=\"#FBCFE8\" stroke=\"#DB2777\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"7\" fill=\"#0F172A\"/><rect x=\"52\" y=\"182\" width=\"152\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#9333EA\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ORBİTAL (p)</text></svg>"
+    },
+    {
+      "id": "titrasyon",
+      "label": "Titrasyon",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#FFFFFF\" stroke-width=\"10\"><line x1=\"44\" y1=\"152\" x2=\"212\" y2=\"152\"/><line x1=\"44\" y1=\"152\" x2=\"44\" y2=\"42\"/></g><g stroke=\"#0F172A\" stroke-width=\"4.5\" stroke-linecap=\"round\"><line x1=\"44\" y1=\"152\" x2=\"212\" y2=\"152\"/><line x1=\"44\" y1=\"152\" x2=\"44\" y2=\"42\"/></g><path d=\"M52 138 C110 134 118 100 128 96 C138 92 146 58 206 54\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"128\" cy=\"96\" r=\"7\" fill=\"#BE123C\" stroke=\"#FFFFFF\" stroke-width=\"2\"/><rect x=\"54\" y=\"182\" width=\"148\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TİTRASYON</text></svg>"
+    },
+    {
+      "id": "periyodik",
+      "label": "Periyodik Blok",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"64\" width=\"34\" height=\"80\" rx=\"6\" fill=\"#F87171\"/><rect x=\"74\" y=\"96\" width=\"66\" height=\"48\" rx=\"6\" fill=\"#60A5FA\"/><rect x=\"146\" y=\"64\" width=\"76\" height=\"80\" rx=\"6\" fill=\"#FBBF24\"/><g font-family=\"Roboto\" font-weight=\"700\" font-size=\"18\" text-anchor=\"middle\" fill=\"#FFFFFF\"><text x=\"51\" y=\"110\">s</text><text x=\"107\" y=\"126\">d</text><text x=\"184\" y=\"110\">p</text></g><rect x=\"42\" y=\"182\" width=\"172\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PERİYODİK BLOK</text></svg>"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "Termo & Akışkanlar",
+  "description": "Çevrimler, pompa, türbin, Bernoulli ve ısı transferi için 12 çıkartma.",
+  "stickers": [
+    {
+      "id": "carnot",
+      "label": "Carnot Çevrimi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#BE123C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#BE123C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">TERMODİNAMİK</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">η = 1-T₁/T₂</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">İdeal Çevrim</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">CARNOT ÇEVR.</text></svg>"
+    },
+    {
+      "id": "rankine",
+      "label": "Rankine Çevr.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">BUHAR ÇEVRİMİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">RANKINE</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Türbin · Kazan</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">RANKINE</text></svg>"
+    },
+    {
+      "id": "isi_degis",
+      "label": "Isı Değiştirici",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"52\" y=\"58\" width=\"152\" height=\"88\" rx=\"14\" fill=\"#FFF7ED\" stroke=\"#EA580C\" stroke-width=\"5\"/><polyline points=\"42,84 88,84 102,120 128,84 154,120 168,84 214,84\" fill=\"none\" stroke=\"#DC2626\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"42\" y=\"182\" width=\"172\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ISI DEĞİŞTİRİCİ</text></svg>"
+    },
+    {
+      "id": "pompa",
+      "label": "Pompa",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"46\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"6\"/><polygon points=\"108,74 166,102 108,130\" fill=\"#0284C7\"/><rect x=\"64\" y=\"182\" width=\"128\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">POMPA</text></svg>"
+    },
+    {
+      "id": "turbin",
+      "label": "Türbin",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"62,68 194,48 194,156 62,136\" fill=\"#EDE9FE\" stroke=\"#6D28D9\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"109\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#6D28D9\">W</text><rect x=\"62\" y=\"182\" width=\"132\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TÜRBİN</text></svg>"
+    },
+    {
+      "id": "kompresor",
+      "label": "Kompresör",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"62,48 194,68 194,136 62,156\" fill=\"#CCFBF1\" stroke=\"#0F766E\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"109\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#0F766E\">P↑</text><rect x=\"51\" y=\"182\" width=\"154\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KOMPRESÖR</text></svg>"
+    },
+    {
+      "id": "kisma_vanasi",
+      "label": "Kısma Vanası",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"60,64 128,102 60,140\" fill=\"#FFEDD5\" stroke=\"#C2410C\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><polygon points=\"196,64 128,102 196,140\" fill=\"#FFEDD5\" stroke=\"#C2410C\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><rect x=\"47\" y=\"182\" width=\"162\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#C2410C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KISMA VANASI</text></svg>"
+    },
+    {
+      "id": "bernoulli",
+      "label": "Bernoulli",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1D4ED8\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">AKIŞKANLAR</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">P+½ρv²</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">+ ρgh = sbt</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BERNOULLİ</text></svg>"
+    },
+    {
+      "id": "laminer",
+      "label": "Laminer/Türb.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"48\" width=\"188\" height=\"108\" rx=\"14\" fill=\"#ECFEFF\" stroke=\"#0E7490\" stroke-width=\"4.5\"/><g stroke=\"#0E7490\" stroke-width=\"4\" stroke-linecap=\"round\"><line x1=\"50\" y1=\"74\" x2=\"206\" y2=\"74\"/><line x1=\"50\" y1=\"92\" x2=\"206\" y2=\"92\"/></g><path d=\"M50 128 Q80 108 110 128 T170 128 T206 120\" fill=\"none\" stroke=\"#BE123C\" stroke-width=\"4.5\" stroke-linecap=\"round\"/><rect x=\"42\" y=\"182\" width=\"172\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0E7490\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">LAMİNER / TÜRB.</text></svg>"
+    },
+    {
+      "id": "isi_transfer",
+      "label": "Isı Transferi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"44\" y=\"54\" width=\"168\" height=\"96\" rx=\"18\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"5\"/><text x=\"128\" y=\"98\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#DC2626\">Q = m·c·ΔT</text><text x=\"128\" y=\"130\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#991B1B\">İletim · Taşınım · Işınım</text><rect x=\"46\" y=\"182\" width=\"164\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DC2626\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ISI TRANSFERİ</text></svg>"
+    },
+    {
+      "id": "kontrol_hacmi",
+      "label": "Kontrol Hacmi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"54\" y=\"54\" width=\"148\" height=\"96\" rx=\"12\" fill=\"#F8FAFC\" stroke=\"#334155\" stroke-width=\"5\" stroke-dasharray=\"10 6\"/><text x=\"128\" y=\"109\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#334155\">CV</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KONTROL HACMİ</text></svg>"
+    },
+    {
+      "id": "manometre",
+      "label": "Manometre",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M78 52 V128 A50 32 0 0 0 178 128 V52\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"24\" stroke-linecap=\"round\"/><path d=\"M78 52 V128 A50 32 0 0 0 178 128 V52\" fill=\"none\" stroke=\"#0F172A\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M78 100 V128 A50 32 0 0 0 178 128 V72\" fill=\"none\" stroke=\"#38BDF8\" stroke-width=\"8\" stroke-linecap=\"round\"/><rect x=\"53\" y=\"182\" width=\"150\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">MANOMETRE</text></svg>"
+    }
+  ]
+}

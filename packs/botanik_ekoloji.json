@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "packName": "Botanik & Ekoloji",
+  "description": "Fotosentez, ekolojik döngüler, bitki dokuları ve evrim için 14 çıkartma.",
+  "stickers": [
+    {
+      "id": "fotosentez",
+      "label": "Fotosentez",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#15803D\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#15803D\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">BİTKİ BİYOLOJİSİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">CO₂+H₂O</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">→ Glikoz + O₂</text><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#15803D\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">FOTOSENTEZ</text></svg>"
+    },
+    {
+      "id": "kloroplast",
+      "label": "Kloroplast",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"128\" cy=\"102\" rx=\"70\" ry=\"44\" fill=\"#DCFCE7\" stroke=\"#15803D\" stroke-width=\"6\"/><g fill=\"#16A34A\"><rect x=\"78\" y=\"84\" width=\"28\" height=\"9\" rx=\"4\"/><rect x=\"78\" y=\"97\" width=\"28\" height=\"9\" rx=\"4\"/><rect x=\"78\" y=\"110\" width=\"28\" height=\"9\" rx=\"4\"/><rect x=\"148\" y=\"84\" width=\"28\" height=\"9\" rx=\"4\"/><rect x=\"148\" y=\"97\" width=\"28\" height=\"9\" rx=\"4\"/></g><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#16A34A\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KLOROPLAST</text></svg>"
+    },
+    {
+      "id": "hucre_solunum",
+      "label": "Hücre Solunumu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0F766E\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ENERJİ ÜRETİMİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ATP</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">C₆H₁₂O₆ + O₂</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HÜCRE SOLUN.</text></svg>"
+    },
+    {
+      "id": "besin_piramit",
+      "label": "Besin Piramidi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,42 96,86 160,86\" fill=\"#047857\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"96,86 72,126 184,126 160,86\" fill=\"#10B981\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"72,126 48,166 208,166 184,126\" fill=\"#6EE7B7\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"43\" y=\"182\" width=\"170\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BESİN PİRAMİDİ</text></svg>"
+    },
+    {
+      "id": "karbon_dongusu",
+      "label": "Karbon Döngüsü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#334155\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">EKOLOJİ DÖNGÜ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">CO₂</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Atmosfer ↔ Canlı</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KARBON DÖNG.</text></svg>"
+    },
+    {
+      "id": "azot_dongusu",
+      "label": "Azot Döngüsü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1D4ED8\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">EKOLOJİ DÖNGÜ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">N₂ → NO₃</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Azot Fiksasyonu</text><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">AZOT DÖNGÜSÜ</text></svg>"
+    },
+    {
+      "id": "su_dongusu",
+      "label": "Su Döngüsü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M128 42 C156 80 180 100 180 124 A52 52 0 0 1 76 124 C76 100 100 80 128 42 Z\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"128\" y=\"130\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"24\" text-anchor=\"middle\" fill=\"#0369A1\">H₂O</text><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">SU DÖNGÜSÜ</text></svg>"
+    },
+    {
+      "id": "stoma_yaprak",
+      "label": "Stoma / Yaprak",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M52 142 C60 66 126 42 204 54 C194 128 134 156 52 142 Z\" fill=\"#86EFAC\" stroke=\"#15803D\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><line x1=\"60\" y1=\"136\" x2=\"188\" y2=\"66\" stroke=\"#14532D\" stroke-width=\"4\" stroke-linecap=\"round\"/><rect x=\"42\" y=\"182\" width=\"172\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#15803D\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">STOMA / YAPRAK</text></svg>"
+    },
+    {
+      "id": "cicek_anat",
+      "label": "Çiçek Yapısı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"#F472B6\" stroke=\"#FFFFFF\" stroke-width=\"3\"><circle cx=\"128\" cy=\"68\" r=\"24\"/><circle cx=\"162\" cy=\"96\" r=\"24\"/><circle cx=\"148\" cy=\"134\" r=\"24\"/><circle cx=\"108\" cy=\"134\" r=\"24\"/><circle cx=\"94\" cy=\"96\" r=\"24\"/></g><circle cx=\"128\" cy=\"102\" r=\"22\" fill=\"#FACC15\" stroke=\"#B45309\" stroke-width=\"4\"/><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DB2777\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ÇİÇEK ANAT.</text></svg>"
+    },
+    {
+      "id": "kok_iletim",
+      "label": "Ksilem / Floem",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0F766E\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">İLETİM DOKUSU</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">X | F</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Su &amp; Besin Taşıma</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">İLETİM DOKUSU</text></svg>"
+    },
+    {
+      "id": "besin_agi",
+      "label": "Besin Ağı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#0F172A\" stroke-width=\"4\"><line x1=\"78\" y1=\"136\" x2=\"128\" y2=\"68\"/><line x1=\"178\" y1=\"136\" x2=\"128\" y2=\"68\"/><line x1=\"78\" y1=\"136\" x2=\"178\" y2=\"136\"/></g><circle cx=\"128\" cy=\"68\" r=\"20\" fill=\"#EF4444\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"78\" cy=\"136\" r=\"20\" fill=\"#22C55E\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><circle cx=\"178\" cy=\"136\" r=\"20\" fill=\"#F59E0B\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"55\" y=\"182\" width=\"146\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#059669\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BESİN AĞI</text></svg>"
+    },
+    {
+      "id": "biyocesitlilik",
+      "label": "Biyoçeşitlilik",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDF4\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDF4\" stroke=\"#16A34A\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#16A34A\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">EKOSİSTEM</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">BIO</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Tür Çeşitliliği</text><rect x=\"36\" y=\"182\" width=\"184\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#16A34A\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">BİYOÇEŞİTLİLİK</text></svg>"
+    },
+    {
+      "id": "simbiyoz",
+      "label": "Simbiyoz",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"102\" r=\"38\" fill=\"#DCFCE7\" stroke=\"#15803D\" stroke-width=\"5\"/><circle cx=\"156\" cy=\"102\" r=\"38\" fill=\"#EDE9FE\" stroke=\"#7E22CE\" stroke-width=\"5\"/><text x=\"128\" y=\"109\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#0F172A\">+</text><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">SİMBİYOZ</text></svg>"
+    },
+    {
+      "id": "evrim_agaci",
+      "label": "Evrim Ağacı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#FFFFFF\" stroke-width=\"10\" stroke-linecap=\"round\"><line x1=\"128\" y1=\"158\" x2=\"128\" y2=\"108\"/><line x1=\"128\" y1=\"108\" x2=\"72\" y2=\"56\"/><line x1=\"128\" y1=\"108\" x2=\"184\" y2=\"56\"/><line x1=\"100\" y1=\"82\" x2=\"128\" y2=\"56\"/></g><g stroke=\"#B45309\" stroke-width=\"5.5\" stroke-linecap=\"round\"><line x1=\"128\" y1=\"158\" x2=\"128\" y2=\"108\"/><line x1=\"128\" y1=\"108\" x2=\"72\" y2=\"56\"/><line x1=\"128\" y1=\"108\" x2=\"184\" y2=\"56\"/><line x1=\"100\" y1=\"82\" x2=\"128\" y2=\"56\"/></g><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">EVRİM AĞACI</text></svg>"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "packName": "Oklar & Diyagram",
+  "description": "Döngüler, zihin haritası, Eisenhower matrisi ve akış okları için 14 çıkartma.",
+  "stickers": [
+    {
+      "id": "kivrimli_ok",
+      "label": "Kıvrımlı Ok",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M46 142 C72 52 146 52 198 112\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M46 142 C72 52 146 52 198 112\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"8\" stroke-linecap=\"round\"/><polyline points=\"178,112 200,114 198,92\" fill=\"none\" stroke=\"#1D4ED8\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KIVRIMLI OK</text></svg>"
+    },
+    {
+      "id": "dongu_3",
+      "label": "3'lü Döngü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"50\" fill=\"none\" stroke=\"#0F766E\" stroke-width=\"7\" stroke-dasharray=\"60 36\"/><circle cx=\"128\" cy=\"52\" r=\"11\" fill=\"#0F766E\"/><circle cx=\"171\" cy=\"127\" r=\"11\" fill=\"#14B8A6\"/><circle cx=\"85\" cy=\"127\" r=\"11\" fill=\"#2DD4BF\"/><rect x=\"54\" y=\"182\" width=\"148\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">3'LÜ DÖNGÜ</text></svg>"
+    },
+    {
+      "id": "dongu_4",
+      "label": "4'lü Döngü",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"50\" fill=\"none\" stroke=\"#6D28D9\" stroke-width=\"7\" stroke-dasharray=\"48 30\"/><circle cx=\"128\" cy=\"52\" r=\"10\" fill=\"#6D28D9\"/><circle cx=\"178\" cy=\"102\" r=\"10\" fill=\"#8B5CF6\"/><circle cx=\"128\" cy=\"152\" r=\"10\" fill=\"#A78BFA\"/><circle cx=\"78\" cy=\"102\" r=\"10\" fill=\"#C4B5FD\"/><rect x=\"54\" y=\"182\" width=\"148\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">4'LÜ DÖNGÜ</text></svg>"
+    },
+    {
+      "id": "neden_sonuc",
+      "label": "Neden → Sonuç",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"26\" y=\"76\" width=\"76\" height=\"52\" rx=\"12\" fill=\"#FFE4E6\" stroke=\"#BE123C\" stroke-width=\"4.5\"/><rect x=\"154\" y=\"76\" width=\"76\" height=\"52\" rx=\"12\" fill=\"#BE123C\"/><line x1=\"104\" y1=\"102\" x2=\"148\" y2=\"102\" stroke=\"#0F172A\" stroke-width=\"5\"/><text x=\"64\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#BE123C\">NEDEN</text><text x=\"192\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#FFFFFF\">SONUÇ</text><rect x=\"43\" y=\"182\" width=\"170\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">NEDEN → SONUÇ</text></svg>"
+    },
+    {
+      "id": "adim_123",
+      "label": "1-2-3 Adım",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"64\" cy=\"102\" r=\"24\" fill=\"#0369A1\"/><circle cx=\"128\" cy=\"102\" r=\"24\" fill=\"#0284C7\"/><circle cx=\"192\" cy=\"102\" r=\"24\" fill=\"#38BDF8\"/><g font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#FFFFFF\"><text x=\"64\" y=\"110\">1</text><text x=\"128\" y=\"110\">2</text><text x=\"192\" y=\"110\">3</text></g><rect x=\"60\" y=\"182\" width=\"136\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ADIMLAR</text></svg>"
+    },
+    {
+      "id": "arti_eksi",
+      "label": "Artı / Eksi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"34\" y=\"54\" width=\"88\" height=\"96\" rx=\"16\" fill=\"#DCFCE7\" stroke=\"#15803D\" stroke-width=\"4.5\"/><rect x=\"134\" y=\"54\" width=\"88\" height=\"96\" rx=\"16\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"4.5\"/><text x=\"78\" y=\"118\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"48\" text-anchor=\"middle\" fill=\"#15803D\">+</text><text x=\"178\" y=\"118\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"48\" text-anchor=\"middle\" fill=\"#DC2626\">−</text><rect x=\"54\" y=\"182\" width=\"148\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ARTI / EKSİ</text></svg>"
+    },
+    {
+      "id": "zihin_haritasi",
+      "label": "Zihin Haritası",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#7E22CE\" stroke-width=\"4.5\"><line x1=\"128\" y1=\"102\" x2=\"62\" y2=\"62\"/><line x1=\"128\" y1=\"102\" x2=\"194\" y2=\"62\"/><line x1=\"128\" y1=\"102\" x2=\"62\" y2=\"142\"/><line x1=\"128\" y1=\"102\" x2=\"194\" y2=\"142\"/></g><circle cx=\"128\" cy=\"102\" r=\"24\" fill=\"#7E22CE\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><g fill=\"#EDE9FE\" stroke=\"#7E22CE\" stroke-width=\"3.5\"><circle cx=\"62\" cy=\"62\" r=\"14\"/><circle cx=\"194\" cy=\"62\" r=\"14\"/><circle cx=\"62\" cy=\"142\" r=\"14\"/><circle cx=\"194\" cy=\"142\" r=\"14\"/></g><rect x=\"42\" y=\"182\" width=\"172\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ZİHİN HARİTASI</text></svg>"
+    },
+    {
+      "id": "zaman_cizgisi",
+      "label": "Zaman Çizgisi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"34\" y1=\"102\" x2=\"222\" y2=\"102\" stroke=\"#B45309\" stroke-width=\"6\" stroke-linecap=\"round\"/><g fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"5\"><circle cx=\"64\" cy=\"102\" r=\"11\"/><circle cx=\"128\" cy=\"102\" r=\"11\"/><circle cx=\"192\" cy=\"102\" r=\"11\"/></g><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ZAMAN ÇİZGİSİ</text></svg>"
+    },
+    {
+      "id": "piramit_3",
+      "label": "3'lü Piramit",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,42 94,88 162,88\" fill=\"#EA580C\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"94,88 68,128 188,128 162,88\" fill=\"#FB923C\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"68,128 44,166 212,166 188,128\" fill=\"#FDE68A\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"60\" y=\"182\" width=\"136\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PİRAMİT</text></svg>"
+    },
+    {
+      "id": "huni_semasi",
+      "label": "Huni Şeması",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"44,48 212,48 172,96 84,96\" fill=\"#0E7490\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"84,96 172,96 150,136 106,136\" fill=\"#06B6D4\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"106\" y=\"136\" width=\"44\" height=\"28\" rx=\"4\" fill=\"#67E8F9\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0E7490\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HUNİ ŞEMASI</text></svg>"
+    },
+    {
+      "id": "eisenhower",
+      "label": "Eisenhower 2x2",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"44\" y=\"44\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"3.5\"/><rect x=\"132\" y=\"44\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"3.5\"/><rect x=\"44\" y=\"108\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"3.5\"/><rect x=\"132\" y=\"108\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#F1F5F9\" stroke=\"#64748B\" stroke-width=\"3.5\"/><rect x=\"49\" y=\"182\" width=\"158\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">EISENHOWER</text></svg>"
+    },
+    {
+      "id": "konusma_balon",
+      "label": "Konuşma Balonu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 50 H212 V134 H116 L84 164 V134 H44 Z\" fill=\"#FDF2F8\" stroke=\"#DB2777\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><rect x=\"60\" y=\"182\" width=\"136\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DB2777\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">KONUŞMA</text></svg>"
+    },
+    {
+      "id": "dusunce_bulut",
+      "label": "Düşünce Bulutu",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M74 134 H184 A30 30 0 0 0 184 74 A36 36 0 0 0 116 62 A32 32 0 0 0 74 134 Z\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"5.5\" stroke-linejoin=\"round\"/><circle cx=\"96\" cy=\"154\" r=\"9\" fill=\"#E0F2FE\" stroke=\"#0284C7\" stroke-width=\"3.5\"/><rect x=\"60\" y=\"182\" width=\"136\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0284C7\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">DÜŞÜNCE</text></svg>"
+    },
+    {
+      "id": "vurgu_parantez",
+      "label": "Vurgu Parantezi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M108 42 C84 42 84 96 64 102 C84 108 84 162 108 162\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M108 42 C84 42 84 96 64 102 C84 108 84 162 108 162\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-linecap=\"round\"/><path d=\"M148 42 C172 42 172 96 192 102 C172 108 172 162 148 162\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"14\" stroke-linecap=\"round\"/><path d=\"M148 42 C172 42 172 96 192 102 C172 108 172 162 148 162\" fill=\"none\" stroke=\"#334155\" stroke-width=\"8\" stroke-linecap=\"round\"/><rect x=\"57\" y=\"182\" width=\"142\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PARANTEZ</text></svg>"
+    }
+  ]
+}

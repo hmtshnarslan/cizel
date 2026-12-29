@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "SQL & Veritabanı",
+  "description": "JOIN türleri, ER ilişkileri, anahtarlar ve ACID için 12 çıkartma.",
+  "stickers": [
+    {
+      "id": "inner_join",
+      "label": "INNER JOIN",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"102\" r=\"44\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><circle cx=\"156\" cy=\"102\" r=\"44\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"22\" fill=\"#60A5FA\"/><text x=\"74\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">A</text><text x=\"182\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">B</text><rect x=\"52\" y=\"182\" width=\"152\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">INNER JOIN</text></svg>"
+    },
+    {
+      "id": "left_join",
+      "label": "LEFT JOIN",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"102\" r=\"44\" fill=\"#5EEAD4\" stroke=\"#0F766E\" stroke-width=\"5\"/><circle cx=\"156\" cy=\"102\" r=\"44\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"22\" fill=\"#0F766E\"/><text x=\"74\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">A</text><text x=\"182\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">B</text><rect x=\"52\" y=\"182\" width=\"152\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">LEFT JOIN</text></svg>"
+    },
+    {
+      "id": "right_join",
+      "label": "RIGHT JOIN",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"102\" r=\"44\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"5\"/><circle cx=\"156\" cy=\"102\" r=\"44\" fill=\"#C4B5FD\" stroke=\"#6D28D9\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"22\" fill=\"#6D28D9\"/><text x=\"74\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">A</text><text x=\"182\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">B</text><rect x=\"52\" y=\"182\" width=\"152\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">RIGHT JOIN</text></svg>"
+    },
+    {
+      "id": "full_join",
+      "label": "FULL JOIN",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"100\" cy=\"102\" r=\"44\" fill=\"#FDA4AF\" stroke=\"#BE123C\" stroke-width=\"5\"/><circle cx=\"156\" cy=\"102\" r=\"44\" fill=\"#FDA4AF\" stroke=\"#BE123C\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"102\" r=\"22\" fill=\"#BE123C\"/><text x=\"74\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">A</text><text x=\"182\" y=\"108\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"16\" text-anchor=\"middle\" fill=\"#0F172A\">B</text><rect x=\"52\" y=\"182\" width=\"152\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">FULL JOIN</text></svg>"
+    },
+    {
+      "id": "er_1n",
+      "label": "ER 1:N İlişki",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0F9FF\" stroke=\"#0369A1\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0369A1\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ER ŞEMASI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">1 : N</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Bire Çok İlişki</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ER İLİŞKİ</text></svg>"
+    },
+    {
+      "id": "pk_key",
+      "label": "Primary Key",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#B45309\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#B45309\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">TABLO ANAHTARI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">PK</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Benzersiz Kimlik</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PRIMARY KEY</text></svg>"
+    },
+    {
+      "id": "fk_key",
+      "label": "Foreign Key",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF7ED\" stroke=\"#EA580C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#EA580C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">İLİŞKİ ANAHTARI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">FK</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Yabancı Anahtar</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#EA580C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">FOREIGN KEY</text></svg>"
+    },
+    {
+      "id": "btree_idx",
+      "label": "B-Tree İndeks",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"92\" y=\"46\" width=\"72\" height=\"34\" rx=\"8\" fill=\"#047857\"/><rect x=\"38\" y=\"114\" width=\"76\" height=\"34\" rx=\"8\" fill=\"#A7F3D0\" stroke=\"#047857\" stroke-width=\"3.5\"/><rect x=\"142\" y=\"114\" width=\"76\" height=\"34\" rx=\"8\" fill=\"#A7F3D0\" stroke=\"#047857\" stroke-width=\"3.5\"/><line x1=\"112\" y1=\"80\" x2=\"76\" y2=\"114\" stroke=\"#0F172A\" stroke-width=\"4\"/><line x1=\"144\" y1=\"80\" x2=\"180\" y2=\"114\" stroke=\"#0F172A\" stroke-width=\"4\"/><rect x=\"48\" y=\"182\" width=\"160\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">B-TREE İNDEKS</text></svg>"
+    },
+    {
+      "id": "acid",
+      "label": "ACID İlkeleri",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FAF5FF\" stroke=\"#7E22CE\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#7E22CE\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">İŞLEM GÜVENLİĞİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">ACID</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Atomik · Tutarlı</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#7E22CE\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ACID İLKELERİ</text></svg>"
+    },
+    {
+      "id": "nosql_doc",
+      "label": "NoSQL Belge",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFEFF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFEFF\" stroke=\"#0E7490\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0E7490\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">BELGE TABANI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">{JSON}</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Esnek Şema</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0E7490\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">NoSQL BELGE</text></svg>"
+    },
+    {
+      "id": "norm_3nf",
+      "label": "3NF Normal.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#334155\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">NORMALİZASYON</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">3NF</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Tekrarı Azalt</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">3NF ŞEMA</text></svg>"
+    },
+    {
+      "id": "commit_rb",
+      "label": "Commit/Roll.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDF4\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDF4\" stroke=\"#15803D\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#15803D\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">TRANSACTION</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">COMMIT</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">veya ROLLBACK</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#15803D\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">TRANSACTION</text></svg>"
+    }
+  ]
+}

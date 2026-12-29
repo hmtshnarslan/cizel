@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "Hukuk & Ekonomi",
+  "description": "Arz-talep, SWOT, kanun maddeleri ve normlar hiyerarşisi için 12 çıkartma.",
+  "stickers": [
+    {
+      "id": "arz_talep",
+      "label": "Arz–Talep",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#FFFFFF\" stroke-width=\"10\"><line x1=\"48\" y1=\"152\" x2=\"210\" y2=\"152\"/><line x1=\"48\" y1=\"152\" x2=\"48\" y2=\"42\"/></g><g stroke=\"#0F172A\" stroke-width=\"4.5\"><line x1=\"48\" y1=\"152\" x2=\"210\" y2=\"152\"/><line x1=\"48\" y1=\"152\" x2=\"48\" y2=\"42\"/></g><line x1=\"62\" y1=\"142\" x2=\"196\" y2=\"54\" stroke=\"#047857\" stroke-width=\"6\" stroke-linecap=\"round\"/><line x1=\"62\" y1=\"54\" x2=\"196\" y2=\"142\" stroke=\"#BE123C\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"129\" cy=\"98\" r=\"8\" fill=\"#1D4ED8\" stroke=\"#FFFFFF\" stroke-width=\"2.5\"/><rect x=\"50\" y=\"182\" width=\"156\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1D4ED8\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ARZ – TALEP</text></svg>"
+    },
+    {
+      "id": "gsyh",
+      "label": "Büyüme / GSYH",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#ECFDF5\" stroke=\"#047857\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#047857\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">MAKRO EKONOMİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">GSYH ↑</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Ekonomik Büyüme</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#047857\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">GSYH</text></svg>"
+    },
+    {
+      "id": "enflasyon",
+      "label": "Enflasyon",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF2F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF2F2\" stroke=\"#DC2626\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#DC2626\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">FİYAT DÜZEYİ</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">π · i</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Enflasyon &amp; Faiz</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DC2626\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">ENFLASYON</text></svg>"
+    },
+    {
+      "id": "kanun_md",
+      "label": "Kanun Maddesi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F1F5F9\" stroke=\"#334155\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#334155\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">MEVZUAT</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">§ md.</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Kanun Maddesi</text><rect x=\"60\" y=\"182\" width=\"135\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#334155\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">MADDE (§)</text></svg>"
+    },
+    {
+      "id": "karar_tokmak",
+      "label": "Karar / Hüküm",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF3C7\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FEF3C7\" stroke=\"#92400E\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#92400E\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">YARGI</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">KARAR</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Mahkeme Hükmü</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#92400E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HÜKÜM</text></svg>"
+    },
+    {
+      "id": "sozlesme",
+      "label": "Sözleşme",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#EFF6FF\" stroke=\"#1E40AF\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#1E40AF\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">BORÇLAR HUKUKU</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">SÖZLEŞME</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Taraflar · İmza</text><rect x=\"65\" y=\"182\" width=\"126\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#1E40AF\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">SÖZLEŞME</text></svg>"
+    },
+    {
+      "id": "normlar_hiyer",
+      "label": "Normlar Hiyer.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,42 94,88 162,88\" fill=\"#6D28D9\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"94,88 68,128 188,128 162,88\" fill=\"#8B5CF6\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><polygon points=\"68,128 44,166 212,166 188,128\" fill=\"#C4B5FD\" stroke=\"#FFFFFF\" stroke-width=\"3\"/><rect x=\"44\" y=\"182\" width=\"168\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#6D28D9\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">NORMLAR HİYER.</text></svg>"
+    },
+    {
+      "id": "gucler_ayri",
+      "label": "Güçler Ayr.",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#F0FDFA\" stroke=\"#0F766E\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#0F766E\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">ANAYASA</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">3 ERK</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Yasama · Yür. · Yar.</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0F766E\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">GÜÇLER AYR.</text></svg>"
+    },
+    {
+      "id": "swot",
+      "label": "SWOT Matrisi",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"44\" y=\"44\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#DCFCE7\" stroke=\"#15803D\" stroke-width=\"3.5\"/><rect x=\"132\" y=\"44\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#FEE2E2\" stroke=\"#DC2626\" stroke-width=\"3.5\"/><rect x=\"44\" y=\"108\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#DBEAFE\" stroke=\"#1D4ED8\" stroke-width=\"3.5\"/><rect x=\"132\" y=\"108\" width=\"80\" height=\"58\" rx=\"8\" fill=\"#FEF3C7\" stroke=\"#B45309\" stroke-width=\"3.5\"/><g font-family=\"Roboto\" font-weight=\"700\" font-size=\"22\" text-anchor=\"middle\" fill=\"#0F172A\"><text x=\"84\" y=\"81\">S</text><text x=\"172\" y=\"81\">W</text><text x=\"84\" y=\"145\">O</text><text x=\"172\" y=\"145\">T</text></g><rect x=\"48\" y=\"182\" width=\"160\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#0369A1\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">SWOT MATRİSİ</text></svg>"
+    },
+    {
+      "id": "gelir_gider",
+      "label": "Gelir–Gider",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFFBEB\" stroke=\"#B45309\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#B45309\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">MUHASEBE</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">+ / −</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Kâr–Zarar Tablosu</text><rect x=\"38\" y=\"182\" width=\"179\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#B45309\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">GELİR – GİDER</text></svg>"
+    },
+    {
+      "id": "pazar_payi",
+      "label": "Pazar Payı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"102\" r=\"54\" fill=\"#FBCFE8\" stroke=\"#FFFFFF\" stroke-width=\"6\"/><path d=\"M128 102 L128 48 A54 54 0 0 1 182 102 Z\" fill=\"#DB2777\"/><path d=\"M128 102 L182 102 A54 54 0 0 1 92 142 Z\" fill=\"#1D4ED8\"/><rect x=\"53\" y=\"182\" width=\"150\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#DB2777\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">PAZAR PAYI</text></svg>"
+    },
+    {
+      "id": "hukuki_sure",
+      "label": "Hukuki Süre",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#FFFFFF\" stroke-width=\"8\"/><rect x=\"38\" y=\"42\" width=\"180\" height=\"122\" rx=\"20\" fill=\"#FFF1F2\" stroke=\"#BE123C\" stroke-width=\"5\"/><rect x=\"44\" y=\"48\" width=\"168\" height=\"34\" rx=\"14\" fill=\"#BE123C\"/><text x=\"128\" y=\"71\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"14\" text-anchor=\"middle\" fill=\"#FFFFFF\">USUL HUKUKU</text><text x=\"128\" y=\"122\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"28\" text-anchor=\"middle\" fill=\"#0F172A\">SÜRE!</text><text x=\"128\" y=\"148\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"13\" text-anchor=\"middle\" fill=\"#475569\">Hak Düşürücü</text><rect x=\"50\" y=\"182\" width=\"157\" height=\"36\" rx=\"18\" fill=\"#FFFFFF\" stroke=\"#BE123C\" stroke-width=\"4\"/><text x=\"128\" y=\"206\" font-family=\"Roboto\" font-weight=\"700\" font-size=\"15\" text-anchor=\"middle\" fill=\"#0F172A\">HUKUKİ SÜRE</text></svg>"
+    }
+  ]
+}

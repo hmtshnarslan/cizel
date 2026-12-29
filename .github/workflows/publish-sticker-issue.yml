@@ -112,7 +112,7 @@ jobs:
           const packDoc = { schemaVersion: 1, packName, description: desc, stickers };
           fs.writeFileSync(path.join(packsDir, `${slug}.json`), JSON.stringify(packDoc, null, 2) + '\n', 'utf8');
 
-          const VALID_CATEGORIES = new Set(['medicine', 'biology_chem', 'engineering', 'science', 'software', 'study', 'arts_humanities', 'other']);
+          const VALID_CATEGORIES = new Set(['medicine', 'psychology', 'biology_chem', 'engineering', 'science', 'software', 'study', 'arts_humanities', 'other']);
           if (Array.isArray(indexData.categories)) {
             for (const c of indexData.categories) {
               const cid = String(c && c.id || '').trim().toLowerCase();
