@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none';">
-  <title>Çizel — Çevrimdışı Öncelikli PDF, Word, Sunum &amp; Not Defteri</title>
-  <meta name="description" content="Reklamsız, aboneliksiz, veri toplamayan çevrimdışı PDF okuyucu ve not defteri. Hızlı Word/PowerPoint dönüşümü, tıklanabilir bağlantılar. S-Pen, M-Pencil ve Android için.">
+  <title>Çizel — Bilgi Evreni, Çevrimdışı PDF, Word &amp; Not Defteri</title>
+  <meta name="description" content="Belgelerini etkileşimli yörüngelerde bağla, canlı PDF alıntıları yap ve çevrimdışı çalış. Reklamsız, aboneliksiz PDF, Word, Sunum ve not defteri. S-Pen, M-Pencil ve Android için.">
   <meta name="theme-color" content="#0D1016">
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
@@ -13,15 +13,15 @@
   <!-- Open Graph / WhatsApp / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Çizel">
-  <meta property="og:title" content="Çizel — PDF, Word, Sunum &amp; Akıcı Not Defteri">
-  <meta property="og:description" content="Hızlı çevrimdışı Word &amp; PowerPoint dönüşümü, tıklanabilir belge bağlantıları ve kağıt hissinde çizim. Reklamsız ve ücretsiz APK.">
+  <meta property="og:title" content="Çizel v1.3.0 — Bilgi Evreni, PDF, Word &amp; Not Defteri">
+  <meta property="og:description" content="Bilgi Evreni, Klasör/Etiket/Renk Galaksileri, canlı PDF alıntıları ve çevrimdışı YZ Bilgi Mimarı. Reklamsız ve ücretsiz APK.">
   <meta property="og:url" content="https://hmtshnarslan.github.io/cizel/">
   <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Çizel — PDF, Word, Sunum &amp; Akıcı Not Defteri">
-  <meta name="twitter:description" content="Hızlı çevrimdışı Word &amp; PowerPoint dönüşümü, tıklanabilir belge bağlantıları ve kağıt hissinde çizim. S-Pen, M-Pencil ve Android için.">
+  <meta name="twitter:title" content="Çizel v1.3.0 — Bilgi Evreni, PDF, Word &amp; Not Defteri">
+  <meta name="twitter:description" content="Bilgi Evreni, canlı PDF alıntıları, raptiyeler ve kağıt hissinde çizim. S-Pen, M-Pencil ve Android için.">
   <meta name="twitter:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
 
   <style>
@@ -420,6 +420,106 @@
       max-width: 600px;
     }
 
+    /* Flagship Bilgi Evreni Showcase */
+    .universe-showcase {
+      position: relative;
+      overflow: hidden;
+      border-radius: 26px;
+      padding: 28px 22px;
+      background:
+        radial-gradient(620px 360px at 88% 8%, rgba(116, 143, 252, 0.22), transparent 62%),
+        radial-gradient(540px 340px at 10% 92%, rgba(226, 190, 120, 0.16), transparent 64%),
+        #0E121B;
+      border: 1px solid rgba(226, 190, 120, 0.34);
+      color: #F6F2EA;
+      box-shadow: 0 26px 60px rgba(8, 11, 18, 0.38);
+    }
+    @media (min-width: 720px) {
+      .universe-showcase { padding: 38px 36px; }
+    }
+    .universe-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(226, 190, 120, 0.14);
+      border: 1px solid rgba(226, 190, 120, 0.38);
+      color: #E2BE78;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .universe-showcase h2 {
+      color: #F6F2EA;
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.6vw, 2.3rem);
+      letter-spacing: -0.028em;
+    }
+    .universe-intro {
+      margin: 0 0 22px;
+      max-width: 680px;
+      color: #C3CAD8;
+      font-size: 0.99rem;
+      line-height: 1.58;
+    }
+    .universe-media {
+      margin: 0 0 22px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      cursor: zoom-in;
+      transition: transform 0.18s, border-color 0.18s;
+    }
+    .universe-media:hover {
+      transform: translateY(-2px);
+      border-color: rgba(226, 190, 120, 0.46);
+    }
+    .universe-media img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      background: #0A0D14;
+    }
+    .universe-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .universe-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    .universe-item {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .universe-item h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-weight: 750;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .universe-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .universe-item p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: #B8C0D0;
+      line-height: 1.52;
+    }
+
     /* Gallery Carousel */
     .carousel-wrap {
       position: relative;
@@ -742,6 +842,7 @@
       </a>
       <div class="header-right">
         <nav class="nav-links" aria-label="Menü">
+          <a href="#universe"><span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span></a>
           <a href="#screenshots"><span class="lang-tr">Görseller</span><span class="lang-en">Screenshots</span></a>
           <a href="#features"><span class="lang-tr">Özellikler</span><span class="lang-en">Features</span></a>
           <a href="#releases"><span class="lang-tr">Sürümler</span><span class="lang-en">Releases</span></a>
@@ -761,7 +862,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-eyebrow">
-          <span id="hero-version">v1.2.0</span>
+          <span id="hero-version">v1.3.0</span>
           <span>&bull;</span>
           <span class="lang-tr">Android Tablet &amp; Telefon</span>
           <span class="lang-en">Android Tablet &amp; Phone</span>
@@ -781,10 +882,10 @@
         </p>
 
         <div class="cta-group">
-          <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.2.0/Cizel_v1.2.0.apk">
+          <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.0/Cizel_v1.3.0.apk">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.2.0 &bull; 87.9 MB)</span>
-            <span class="lang-en" id="hero-dl-label-en">Download APK (v1.2.0 &bull; 87.9 MB)</span>
+            <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.3.0 &bull; 88.6 MB)</span>
+            <span class="lang-en" id="hero-dl-label-en">Download APK (v1.3.0 &bull; 88.6 MB)</span>
           </a>
           <div class="status-badge">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
@@ -817,13 +918,13 @@
           <div class="install-body">
             <ol class="install-steps lang-tr">
               <li>Yukarıdaki <strong>APK İndir</strong> butonuna dokunup dosyayı cihazına indir.</li>
-              <li>İndirilen <code>Cizel_v1.2.0.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
+              <li>İndirilen <code>Cizel_v1.3.0.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
               <li><strong>Google Play Protect</strong> <em>&ldquo;Uygulamanın taranması öneriliyor&rdquo;</em> veya <em>&ldquo;Güvenlik kontrolüne gönderilsin mi?&rdquo;</em> sorarsa endişelenme &mdash; uygulama Google Play dışından yüklendiği için bu standart ilk-kurulum kontrolüdür. <strong>Uygulamayı tara</strong> (<em>Bu seferlik gönder</em>) diyerek birkaç saniyede taratabilir veya beklemek istemezsen <strong>Taramadan yükle</strong> (<em>Gönderme</em>) ile devam edebilirsin.</li>
               <li>Kurulumu onayla ve kullanmaya başla.</li>
             </ol>
             <ol class="install-steps lang-en">
               <li>Tap <strong>Download APK</strong> above to save the installer to your device.</li>
-              <li>Open the downloaded <code>Cizel_v1.2.0.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
+              <li>Open the downloaded <code>Cizel_v1.3.0.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
               <li>If <strong>Google Play Protect</strong> asks <em>&ldquo;App scan recommended&rdquo;</em> or <em>&ldquo;Send app for security check?&rdquo;</em>, this is a normal check for apps installed outside Google Play. Tap <strong>Scan app</strong> (<em>Send once</em>) to let it verify cleanly in seconds, or <strong>Install without scanning</strong> (<em>Don&#39;t send</em>) to proceed immediately.</li>
               <li>Confirm installation and open Cizel.</li>
             </ol>
@@ -833,6 +934,49 @@
             </p>
           </div>
         </details>
+      </div>
+    </section>
+
+    <!-- Flagship Bilgi Evreni Showcase -->
+    <section class="section" id="universe">
+      <div class="container">
+        <div class="universe-showcase">
+          <div class="universe-kicker">
+            <span class="lang-tr">v1.3.0 Amiral Gemisi Özellik</span>
+            <span class="lang-en">v1.3.0 Flagship Feature</span>
+          </div>
+          <h2>
+            <span class="lang-tr">Bilgi Evreni: Belgelerin artık canlı bir harita</span>
+            <span class="lang-en">Knowledge Universe: Your library as a living map</span>
+          </h2>
+          <p class="universe-intro">
+            <span class="lang-tr">PDF, defter, etiket ve raptiyelerini tek bir etkileşimli evrende gör. Kaynak formülleri özet defterlerine canlı pencere olarak yapıştır, sürükleyerek bağlantı kur ve kendi yapay zekanla tamamen çevrimdışı düzenle.</span>
+            <span class="lang-en">Explore your PDFs, notebooks, tags, and pins in one interactive space. Paste live-synced formulas into summary notebooks, drag to connect documents, and organize everything offline with your own AI.</span>
+          </p>
+
+          <figure class="universe-media" data-full="./assets/shot_08_universe.webp">
+            <img src="./assets/shot_08_universe.webp" loading="lazy" alt="Çizel v1.3.0 Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri görünümü">
+          </figure>
+
+          <div class="universe-grid">
+            <div class="universe-item">
+              <h3><span class="universe-dot" style="background:#748FFC"></span><span class="lang-tr">Yıldız Kümesi, Yörünge &amp; Galaksiler</span><span class="lang-en">Constellation, Orbit &amp; Galaxies</span></h3>
+              <p><span class="lang-tr">Herhangi bir belgeyi veya etiketi tek dokunuşla merkeze al; <strong>Klasöre, Etikete veya Renge Göre</strong> ayrı yörünge galaksilerinde grupla. <strong>Sürükle-Bağla</strong> ile anında ilişki kur veya kopar, istemeden değiştirirsen tek dokunuşla geri al.</span><span class="lang-en">Center any document or tag in one tap, or group your library into <strong>Folder, Tag, or Color Galaxies</strong>. Use <strong>Drag-Link</strong> to connect or unlink items instantly with one-tap undo.</span></p>
+            </div>
+            <div class="universe-item">
+              <h3><span class="universe-dot" style="background:#38D9A9"></span><span class="lang-tr">Canlı PDF Bölge Alıntısı</span><span class="lang-en">Live PDF Region Embeds</span></h3>
+              <p><span class="lang-tr">Ders kitabından bir formülü veya grafiği kement ya da kırpma ile özet defterine yapıştır. Statik ekran görüntüsü değildir: kaynak PDF üzerine sonradan not eklediğinde tüm alıntılar otomatik yenilenir; çift dokunuş seni doğrudan o satıra götürür.</span><span class="lang-en">Crop any formula or chart from a textbook into your summary notebook. It stays live-linked—annotate the source PDF later and every embed updates automatically. Double-tap to jump straight back to the source page.</span></p>
+            </div>
+            <div class="universe-item">
+              <h3><span class="universe-dot" style="background:#FCC419"></span><span class="lang-tr">Raptiye &amp; Canlı Çıkartmalar</span><span class="lang-en">Pins &amp; Live Stickers</span></h3>
+              <p><span class="lang-tr">Sayfanın tam istediğin noktasına notlu ve etiketli raptiyeler bırak. Üstelik beğendiğin çıkartmaları da başka belgelere veya sayfalara açılan etkileşimli birer geçide dönüştürebilirsin.</span><span class="lang-en">Drop spatial pins with notes and tags directly onto any page. You can even turn favorite stickers into living portals that jump straight to another document or page.</span></p>
+            </div>
+            <div class="universe-item">
+              <h3><span class="universe-dot" style="background:#B197FC"></span><span class="lang-tr">%100 Çevrimdışı YZ Bilgi Mimarı</span><span class="lang-en">100% Offline AI Architect</span></h3>
+              <p><span class="lang-tr">Bulut yüklemesi veya API anahtarı olmadan, belgelerinin içindekiler ve içerik özetleriyle hazır istem oluştur. Kendi yapay zekanın döndürdüğü etiket ve bağlantıları üstüne yazmadan, tek tek onaylayarak uygula.</span><span class="lang-en">Build a structured prompt with your documents&#39; tables of contents and excerpts—no cloud uploads or API keys. Review and approve tag and link suggestions one by one without overwriting existing work.</span></p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -862,12 +1006,20 @@
 
         <div class="carousel-wrap">
           <div class="carousel" id="gallery">
+            <figure class="slide-card" data-full="./assets/shot_08_universe.webp">
+              <img src="./assets/shot_08_universe.webp" loading="lazy" alt="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri">
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Bilgi Evreni, Yörünge &amp; Galaksiler</span>
+                <span class="lang-en">Knowledge Universe, Orbit &amp; Galaxies</span>
+                <span class="num">1 / 8</span>
+              </figcaption>
+            </figure>
             <figure class="slide-card" data-full="./assets/shot_01.webp">
               <img src="./assets/shot_01.webp" loading="lazy" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar">
               <figcaption class="slide-cap">
                 <span class="lang-tr">Dolma kalem, fosforlu &amp; sanal cetvel</span>
                 <span class="lang-en">Fountain pen, highlighter &amp; virtual ruler</span>
-                <span class="num">1 / 7</span>
+                <span class="num">2 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_02.webp">
@@ -875,7 +1027,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Sıcak Kağıt &amp; çift sayfa görünümü</span>
                 <span class="lang-en">Warm Paper &amp; two-page spread</span>
-                <span class="num">2 / 7</span>
+                <span class="num">3 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_03.webp">
@@ -883,7 +1035,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Kapatma şeridi, YZ çıkartmaları &amp; renkler</span>
                 <span class="lang-en">Masking tape, AI stickers &amp; colors</span>
-                <span class="num">3 / 7</span>
+                <span class="num">4 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_04.webp">
@@ -891,7 +1043,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Sayfa yönetimi &amp; renkli ayraçlar</span>
                 <span class="lang-en">Page management &amp; color bookmarks</span>
-                <span class="num">4 / 7</span>
+                <span class="num">5 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_05.webp">
@@ -899,7 +1051,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Klasörler, PDF, Word, PPTX, XLSX &amp; defterler</span>
                 <span class="lang-en">Folders, PDF, Word, PPTX, XLSX &amp; notebooks</span>
-                <span class="num">5 / 7</span>
+                <span class="num">6 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_06.webp">
@@ -907,7 +1059,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Çalışma profilleri &amp; canlı önizleme</span>
                 <span class="lang-en">Workspace profiles &amp; live preview</span>
-                <span class="num">6 / 7</span>
+                <span class="num">7 / 8</span>
               </figcaption>
             </figure>
             <figure class="slide-card" data-full="./assets/shot_07.webp">
@@ -915,7 +1067,7 @@
               <figcaption class="slide-cap">
                 <span class="lang-tr">Çevrimdışı öncelikli &amp; reklamsız yapı</span>
                 <span class="lang-en">Offline-first &amp; ad-free privacy</span>
-                <span class="num">7 / 7</span>
+                <span class="num">8 / 8</span>
               </figcaption>
             </figure>
           </div>
@@ -960,8 +1112,8 @@
             <div class="feat-icon">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </div>
-            <h3><span class="lang-tr">Derin Kişiselleştirme &amp; Çalışma Profilleri</span><span class="lang-en">Deep Personalization &amp; Profiles</span></h3>
-            <p><span class="lang-tr">4 arayüz teması seç; not çubuğunu 4 kenara sabitle ve yazarken tek simgeye daralan kompakt modu kullan. <strong>Favori kalemlerin</strong> çubuk küçülse bile yanında hazır kalır; ikon temalarını ve tercihlerini profillere kaydedip tek dokunuşla değiştir.</span><span class="lang-en">Choose from 4 interface themes and dock the toolbar to any of 4 edges with compact mode. Your <strong>favorite pen slots</strong> stay accessible right beside the compact pill; save everything into one-tap workspace profiles.</span></p>
+            <h3><span class="lang-tr">Derin Kişiselleştirme &amp; Özel Üst Çubuk</span><span class="lang-en">Deep Personalization &amp; Custom Top Bar</span></h3>
+            <p><span class="lang-tr">4 arayüz teması seç; <strong>okuyucu üst çubuğundaki kısayolları ikonlu listeden açıp kapat ve sırala</strong>. Not çubuğunu 4 kenara sabitle, favori kalemlerini kompakt modda yanında tut ve tüm tercihlerini tek dokunuşlu profillere kaydet.</span><span class="lang-en">Pick from 4 themes and <strong>toggle or reorder reader top-bar shortcuts from an icon list</strong>. Dock the note toolbar to any edge, keep favorite pens handy in compact mode, and save preferences into one-tap profiles.</span></p>
           </article>
 
           <article class="feat-card">
@@ -1012,11 +1164,54 @@
         </div>
 
         <div class="release-list" id="release-list">
-          <article class="release-card latest" data-tag="v1.2.0">
+          <article class="release-card latest" data-tag="v1.3.0">
+            <div class="release-top">
+              <div class="release-title-wrap">
+                <span class="ver-pill">v1.3.0</span>
+                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
+                <h3><span class="lang-tr">Bilgi Evreni, Canlı Alıntı &amp; Özel Üst Çubuk</span><span class="lang-en">Knowledge Universe, Live Embeds &amp; Custom Bar</span></h3>
+              </div>
+              <div class="release-date">
+                <span class="lang-tr">30 Aralık 2026</span>
+                <span class="lang-en">December 30, 2026</span>
+              </div>
+            </div>
+
+            <ul class="release-highlights lang-tr">
+              <li><strong>Bilgi Evreni &amp; Galaksiler:</strong> Belgelerini ve etiketlerini Yıldız Kümesi, Yörünge ve <strong>Klasör/Etiket/Renk Galaksileri</strong> görünümlerinde keşfet; Sürükle-Bağla ile tek hamlede ilişki kur ve geri al.</li>
+              <li><strong>Canlı PDF Alıntısı:</strong> Ders kitabından kement veya kırpma ile aldığın formüller kaynak PDF üzerine sonradan not eklediğinde tüm özet defterlerinde otomatik güncellenir.</li>
+              <li><strong>Raptiye &amp; Canlı Çıkartmalar:</strong> Sayfa içinde tam istediğin noktaya net geri bildirimle raptiye bırak ya da çıkartmalarını başka belgelere açılan geçitlere dönüştür.</li>
+              <li><strong>%100 Çevrimdışı Yapay Zeka Bilgi Mimarı:</strong> İçindekiler ve içerik özetleriyle hazır istem oluştur; yapay zekanın döndürdüğü etiket ve bağlantıları üstüne yazmadan tek tek onaylayarak uygula.</li>
+              <li><strong>Kişiselleştirilebilir Okuyucu Üst Çubuğu:</strong> Kısayolları Ayarlar&#39;dan ikonlu listede açıp kapat ve sürükleyip sırala; daha rahat tuş aralığı ve çok daha akıcı Yörünge performansının tadını çıkar.</li>
+            </ul>
+
+            <ul class="release-highlights lang-en">
+              <li><strong>Knowledge Universe &amp; Galaxies:</strong> Explore documents and tags in Constellation, Orbit, and <strong>Folder/Tag/Color Galaxies</strong>; use Drag-Link to create or undo relations in one gesture.</li>
+              <li><strong>Live PDF Embeds:</strong> Crop formulas or diagrams into summary notebooks as live windows that automatically refresh whenever you annotate the source PDF.</li>
+              <li><strong>Pins &amp; Live Stickers:</strong> Place spatial pins reliably on the very first tap with clear visual feedback, or turn stickers into living portals jumping to another document.</li>
+              <li><strong>100% Offline AI Knowledge Architect:</strong> Generate prompts with tables of contents and excerpts, then review and approve tag and link suggestions without overwriting existing work.</li>
+              <li><strong>Customizable Reader Top Bar:</strong> Toggle and reorder toolbar icons right in Settings, with comfortable anti-mistap button spacing and noticeably smoother Orbit rendering.</li>
+            </ul>
+
+            <div class="release-footer">
+              <div class="checksum-box">
+                <span>SHA-256:</span>
+                <code id="sha256-v130">c8f53a79ed4664c3f16ff5b282603cd23a682fec37aa19f6350ca8d4833d31ae</code>
+                <button type="button" class="copy-btn" data-copy="c8f53a79ed4664c3f16ff5b282603cd23a682fec37aa19f6350ca8d4833d31ae">
+                  <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
+                </button>
+              </div>
+              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.0/Cizel_v1.3.0.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Cizel_v1.3.0.apk (88.6 MB)</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="release-card" data-tag="v1.2.0">
             <div class="release-top">
               <div class="release-title-wrap">
                 <span class="ver-pill">v1.2.0</span>
-                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
                 <h3><span class="lang-tr">Hızlı Word/PPTX, Bağlantılar &amp; Mağaza</span><span class="lang-en">Fast Word/PPTX, Links &amp; Store</span></h3>
               </div>
               <div class="release-date">
@@ -1221,8 +1416,8 @@
         html.setAttribute('data-lang', currentLang);
         html.setAttribute('lang', currentLang);
         document.title = currentLang === 'en'
-          ? 'Cizel — Offline-First PDF Reader & Notes'
-          : 'Çizel — Çevrimdışı Öncelikli PDF Okuyucu ve Not Defteri';
+          ? 'Cizel — Knowledge Universe, Offline PDF & Notes'
+          : 'Çizel — Bilgi Evreni, Çevrimdışı PDF & Not Defteri';
         langBtns.forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-set-lang') === currentLang);
         });
@@ -1261,7 +1456,7 @@
       var lightbox = document.getElementById('lightbox');
       var lightboxImg = document.getElementById('lightbox-img');
       var lightboxClose = document.getElementById('lightbox-close');
-      document.querySelectorAll('.slide-card').forEach(function (card) {
+      document.querySelectorAll('.slide-card, .universe-media').forEach(function (card) {
         card.addEventListener('click', function () {
           var src = card.getAttribute('data-full');
           var img = card.querySelector('img');
