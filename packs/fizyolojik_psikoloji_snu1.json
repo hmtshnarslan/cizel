@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "packName": "Fizyolojik Psikoloji",
+  "description": "El Çizimi stilinde 16 adet çıkartma",
+  "stickers": [
+    {
+      "id": "noron_hucresi",
+      "label": "Nöron",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M76 92 L42 62 M66 118 L28 118 M84 148 L48 184 M104 156 L86 202\"/><path d=\"M124 128 L194 128\"/><path d=\"M194 128 L220 96 M194 128 L228 128 M194 128 L218 162\"/><circle cx=\"104\" cy=\"124\" r=\"32\"/></g><g stroke=\"#242933\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><path d=\"M76 92 L42 62 M66 118 L28 118 M84 148 L48 184 M104 156 L86 202\"/><path d=\"M124 128 L194 128\"/><path d=\"M194 128 L220 96 M194 128 L228 128 M194 128 L218 162\"/></g><circle cx=\"104\" cy=\"124\" r=\"32\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"5\"/><circle cx=\"104\" cy=\"124\" r=\"11\" fill=\"#e76f51\" stroke=\"#242933\" stroke-width=\"3\"/><circle cx=\"220\" cy=\"96\" r=\"8\" fill=\"#2a9d8f\" stroke=\"#ffffff\" stroke-width=\"3\"/><circle cx=\"228\" cy=\"128\" r=\"8\" fill=\"#2a9d8f\" stroke=\"#ffffff\" stroke-width=\"3\"/><circle cx=\"218\" cy=\"162\" r=\"8\" fill=\"#2a9d8f\" stroke=\"#ffffff\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "id": "sinaps_baglantisi",
+      "label": "Sinaps",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M32 96 Q92 86 112 118 Q84 144 32 134 Z\" fill=\"#e9c46a\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M32 96 Q92 86 112 118 Q84 144 32 134 Z\" fill=\"#e9c46a\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M224 102 Q168 112 146 132 Q172 162 224 156 Z\" fill=\"#90be6d\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linejoin=\"round\"/><path d=\"M224 102 Q168 112 146 132 Q172 162 224 156 Z\" fill=\"#90be6d\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"124\" cy=\"112\" r=\"7\" fill=\"#e76f51\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"134\" cy=\"132\" r=\"7\" fill=\"#4ea8de\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"118\" cy=\"144\" r=\"6\" fill=\"#f4a261\" stroke=\"#ffffff\" stroke-width=\"4\"/><circle cx=\"124\" cy=\"112\" r=\"7\" fill=\"#e76f51\" stroke=\"#242933\" stroke-width=\"2\"/><circle cx=\"134\" cy=\"132\" r=\"7\" fill=\"#4ea8de\" stroke=\"#242933\" stroke-width=\"2\"/><circle cx=\"118\" cy=\"144\" r=\"6\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "aksiyon_potansiyeli",
+      "label": "Aksiyon Potansiyeli",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 184 L68 184 L88 176 L112 42 L134 212 L156 156 L232 156\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M24 184 L68 184 L88 176 L112 42 L134 212 L156 156 L232 156\" fill=\"none\" stroke=\"#e63946\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"112\" cy=\"42\" r=\"8\" fill=\"#ffb703\" stroke=\"#242933\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "id": "beyin_loblar",
+      "label": "Serebral Korteks",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M62 174 C36 168 26 134 40 106 C38 72 68 48 104 52 C122 32 162 34 182 56 C214 58 232 88 222 122 C232 150 212 182 180 186 L156 212 L130 212 L124 188 L88 188 Z\" fill=\"#f2a59b\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M62 174 C36 168 26 134 40 106 C38 72 68 48 104 52 C122 32 162 34 182 56 C214 58 232 88 222 122 C232 150 212 182 180 186 L156 212 L130 212 L124 188 L88 188 Z\" fill=\"#f2a59b\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M128 46 L128 176 M60 118 Q106 110 128 130 M198 112 Q158 116 128 136 M82 82 Q108 92 122 76 M174 84 Q152 94 136 78\" fill=\"none\" stroke=\"#242933\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "hipokampus_yayi",
+      "label": "Hipokampus",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M144 46 C192 48 220 92 212 144 C204 196 156 220 106 208 C64 198 40 162 48 124 C56 90 92 78 124 94 C144 104 148 134 132 148 C118 160 98 152 98 136\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"24\" stroke-linecap=\"round\"/><path d=\"M144 46 C192 48 220 92 212 144 C204 196 156 220 106 208 C64 198 40 162 48 124 C56 90 92 78 124 94 C144 104 148 134 132 148 C118 160 98 152 98 136\" fill=\"none\" stroke=\"#9b5de5\" stroke-width=\"13\" stroke-linecap=\"round\"/><path d=\"M144 46 C192 48 220 92 212 144 C204 196 156 220 106 208 C64 198 40 162 48 124 C56 90 92 78 124 94 C144 104 148 134 132 148 C118 160 98 152 98 136\" fill=\"none\" stroke=\"#242933\" stroke-width=\"4\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "amigdala_cekirdek",
+      "label": "Amigdala",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"128\" cy=\"128\" rx=\"86\" ry=\"52\" transform=\"rotate(-18 128 128)\" fill=\"#e76f51\" stroke=\"#ffffff\" stroke-width=\"14\"/><ellipse cx=\"128\" cy=\"128\" rx=\"86\" ry=\"52\" transform=\"rotate(-18 128 128)\" fill=\"#e76f51\" stroke=\"#242933\" stroke-width=\"5\"/><ellipse cx=\"122\" cy=\"130\" rx=\"44\" ry=\"24\" transform=\"rotate(-18 122 130)\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"3\"/><circle cx=\"120\" cy=\"130\" r=\"10\" fill=\"#e63946\"/></svg>"
+    },
+    {
+      "id": "miyelin_kilifi",
+      "label": "Miyelin Kılıfı",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><line x1=\"20\" y1=\"128\" x2=\"236\" y2=\"128\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"20\" y1=\"128\" x2=\"236\" y2=\"128\" stroke=\"#242933\" stroke-width=\"6\" stroke-linecap=\"round\"/><rect x=\"40\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#ffffff\" stroke-width=\"8\"/><rect x=\"40\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#242933\" stroke-width=\"4\"/><rect x=\"107\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#ffffff\" stroke-width=\"8\"/><rect x=\"107\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#242933\" stroke-width=\"4\"/><rect x=\"174\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#ffffff\" stroke-width=\"8\"/><rect x=\"174\" y=\"96\" width=\"42\" height=\"64\" rx=\"16\" fill=\"#4ea8de\" stroke=\"#242933\" stroke-width=\"4\"/></svg>"
+    },
+    {
+      "id": "eeg_dalgalari",
+      "label": "EEG Dalgası",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 128 Q44 68 64 128 T104 128 T144 128 T184 128 T232 128\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\"/><path d=\"M24 128 Q44 68 64 128 T104 128 T144 128 T184 128 T232 128\" fill=\"none\" stroke=\"#2a9d8f\" stroke-width=\"7\" stroke-linecap=\"round\"/><circle cx=\"64\" cy=\"68\" r=\"7\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "id": "adrenal_bez",
+      "label": "Adrenal Bez",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M40 162 C44 96 92 56 128 56 C164 56 212 96 216 162 C186 188 152 192 128 176 C104 192 70 188 40 162 Z\" fill=\"#e9c46a\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M40 162 C44 96 92 56 128 56 C164 56 212 96 216 162 C186 188 152 192 128 176 C104 192 70 188 40 162 Z\" fill=\"#e9c46a\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M68 154 C76 112 104 86 128 86 C152 86 180 112 188 154\" fill=\"none\" stroke=\"#e76f51\" stroke-width=\"14\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "dopamin_molekulu",
+      "label": "Dopamin",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\" fill=\"none\"><polygon points=\"92,72 136,98 136,150 92,176 48,150 48,98\"/><line x1=\"136\" y1=\"124\" x2=\"176\" y2=\"102\"/><line x1=\"176\" y1=\"102\" x2=\"210\" y2=\"126\"/></g><polygon points=\"92,72 136,98 136,150 92,176 48,150 48,98\" fill=\"#a8dadc\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><line x1=\"136\" y1=\"124\" x2=\"176\" y2=\"102\" stroke=\"#242933\" stroke-width=\"5\"/><line x1=\"176\" y1=\"102\" x2=\"210\" y2=\"126\" stroke=\"#242933\" stroke-width=\"5\"/><circle cx=\"212\" cy=\"128\" r=\"16\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"4\"/><circle cx=\"92\" cy=\"124\" r=\"12\" fill=\"#457b9d\"/></svg>"
+    },
+    {
+      "id": "uyku_evresi",
+      "label": "Uyku &amp; REM",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M164 42 C106 42 58 88 58 144 C58 192 98 220 148 216 C116 198 102 164 108 128 C114 92 138 64 164 42 Z\" fill=\"#ffd166\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M164 42 C106 42 58 88 58 144 C58 192 98 220 148 216 C116 198 102 164 108 128 C114 92 138 64 164 42 Z\" fill=\"#ffd166\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><polyline points=\"168,78 204,78 172,110 208,110\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"10\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><polyline points=\"168,78 204,78 172,110 208,110\" fill=\"none\" stroke=\"#264653\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "kalp_ritmi",
+      "label": "Otonom Nabız",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M128 212 C128 212 36 154 36 92 C36 62 60 42 88 42 C108 42 122 54 128 68 C134 54 148 42 168 42 C196 42 220 62 220 92 C220 154 128 212 128 212 Z\" fill=\"#e63946\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M128 212 C128 212 36 154 36 92 C36 62 60 42 88 42 C108 42 122 54 128 68 C134 54 148 42 168 42 C196 42 220 62 220 92 C220 154 128 212 128 212 Z\" fill=\"#e63946\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><polyline points=\"56,120 94,120 110,88 130,158 148,112 166,120 200,120\" fill=\"none\" stroke=\"#ffffff\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "goz_refleksi",
+      "label": "Görsel Korteks",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24 128 Q128 42 232 128 Q128 214 24 128 Z\" fill=\"#f8f9fa\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M24 128 Q128 42 232 128 Q128 214 24 128 Z\" fill=\"#f8f9fa\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><circle cx=\"128\" cy=\"128\" r=\"38\" fill=\"#457b9d\" stroke=\"#242933\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"128\" r=\"16\" fill=\"#242933\"/><circle cx=\"114\" cy=\"114\" r=\"7\" fill=\"#ffffff\"/></svg>"
+    },
+    {
+      "id": "omurilik_yolu",
+      "label": "Omurilik",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"98\" y=\"28\" width=\"60\" height=\"200\" rx=\"26\" fill=\"#f4a261\" stroke=\"#ffffff\" stroke-width=\"14\"/><rect x=\"98\" y=\"28\" width=\"60\" height=\"200\" rx=\"26\" fill=\"#f4a261\" stroke=\"#242933\" stroke-width=\"5\"/><path d=\"M52 72 L98 84 M204 72 L158 84 M44 128 L98 128 M212 128 L158 128 M52 184 L98 172 M204 184 L158 172\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linecap=\"round\"/><path d=\"M52 72 L98 84 M204 72 L158 84 M44 128 L98 128 M212 128 L158 128 M52 184 L98 172 M204 184 L158 172\" stroke=\"#242933\" stroke-width=\"5\" stroke-linecap=\"round\"/></svg>"
+    },
+    {
+      "id": "ayna_hucre",
+      "label": "Ayna Nöron",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#bde0fe\" stroke=\"#ffffff\" stroke-width=\"14\"/><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#bde0fe\" stroke=\"#242933\" stroke-width=\"5\"/><circle cx=\"128\" cy=\"128\" r=\"52\" fill=\"none\" stroke=\"#242933\" stroke-width=\"4\" stroke-dasharray=\"12 10\"/><circle cx=\"128\" cy=\"128\" r=\"20\" fill=\"#ff758f\" stroke=\"#242933\" stroke-width=\"4\"/></svg>"
+    },
+    {
+      "id": "homeostaz_dengesi",
+      "label": "Homeostaz",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><polygon points=\"128,112 96,216 160,216\" fill=\"#6c757d\" stroke=\"#ffffff\" stroke-width=\"12\" stroke-linejoin=\"round\"/><polygon points=\"128,112 96,216 160,216\" fill=\"#6c757d\" stroke=\"#242933\" stroke-width=\"5\" stroke-linejoin=\"round\"/><line x1=\"36\" y1=\"112\" x2=\"220\" y2=\"112\" stroke=\"#ffffff\" stroke-width=\"14\" stroke-linecap=\"round\"/><line x1=\"36\" y1=\"112\" x2=\"220\" y2=\"112\" stroke=\"#242933\" stroke-width=\"6\" stroke-linecap=\"round\"/><circle cx=\"56\" cy=\"88\" r=\"22\" fill=\"#2a9d8f\" stroke=\"#ffffff\" stroke-width=\"6\"/><circle cx=\"56\" cy=\"88\" r=\"22\" fill=\"#2a9d8f\" stroke=\"#242933\" stroke-width=\"4\"/><circle cx=\"200\" cy=\"88\" r=\"22\" fill=\"#e9c46a\" stroke=\"#ffffff\" stroke-width=\"6\"/><circle cx=\"200\" cy=\"88\" r=\"22\" fill=\"#e9c46a\" stroke=\"#242933\" stroke-width=\"4\"/></svg>"
+    }
+  ]
+}
