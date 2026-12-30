@@ -2064,17 +2064,6 @@
       document.getElementById('opt-sort-liked').textContent = isEn ? 'Most Liked' : 'En Çok Beğenilen';
       document.getElementById('opt-sort-cnt').textContent = isEn ? 'Most Stickers' : 'En Çok Çıkartma';
       document.getElementById('opt-sort-az').textContent = 'A–Z';
-      const totalStickers = packs.reduce((acc, p) => acc + (Number(p?.stickerCount || (p?.stickers || []).length) || 0), 0);
-      const statsEl = document.getElementById('store-stats');
-      if (packs.length > 0) {
-        const isFiltered = activeCategory !== 'all' || Boolean(searchQuery.trim());
-        statsEl.textContent = isFiltered
-          ? (isEn ? `${filtered.length} / ${packs.length} packs` : `${filtered.length} / ${packs.length} paket`)
-          : (isEn ? `${packs.length} packs · ${totalStickers} stickers` : `${packs.length} paket · ${totalStickers} çıkartma`);
-        statsEl.style.display = 'inline-flex';
-      } else {
-        statsEl.style.display = 'none';
-      }
       document.getElementById('surprise-btn').textContent = isEn
         ? '✨ Surprise Me'
         : '✨ Sürpriz Öner';
@@ -2210,6 +2199,17 @@ SOFTWARE.`;
         isEn,
         packStats,
       );
+      const totalStickers = packs.reduce((acc, p) => acc + (Number(p?.stickerCount || (p?.stickers || []).length) || 0), 0);
+      const statsEl = document.getElementById('store-stats');
+      if (packs.length > 0) {
+        const isFiltered = activeCategory !== 'all' || Boolean(searchQuery.trim());
+        statsEl.textContent = isFiltered
+          ? (isEn ? `${filtered.length} / ${packs.length} packs` : `${filtered.length} / ${packs.length} paket`)
+          : (isEn ? `${packs.length} packs · ${totalStickers} stickers` : `${packs.length} paket · ${totalStickers} çıkartma`);
+        statsEl.style.display = 'inline-flex';
+      } else {
+        statsEl.style.display = 'none';
+      }
       const grid = document.getElementById('pack-grid');
       if (catalogState === 'loading') {
         grid.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card"><div class="skeleton-bar" style="width:62%;"></div><div class="skeleton-bar" style="width:40%;"></div><div class="skeleton-box"></div><div class="skeleton-bar" style="width:88%;"></div></div>').join('');
