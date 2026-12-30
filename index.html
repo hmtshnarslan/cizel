@@ -2267,9 +2267,9 @@
       try {
         var saved = localStorage.getItem('cizel_site_lang') || localStorage.getItem('cizel_lang');
         if (saved === 'en' || saved === 'tr') setLang(saved);
-        else setLang('tr');
+        else setLang((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
       } catch (_) {
-        setLang('tr');
+        setLang((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
       }
 
       langBtns.forEach(function (btn) {

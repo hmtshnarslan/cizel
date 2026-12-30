@@ -2297,6 +2297,8 @@ SOFTWARE.`;
         const savedLang = localStorage.getItem('cizel_site_lang');
         if (savedLang === 'en' || savedLang === 'tr') {
           isEn = savedLang === 'en';
+        } else {
+          isEn = (navigator.language || 'tr').toLowerCase().indexOf('tr') !== 0;
         }
       } catch {}
       const navMenuBtn = document.getElementById('nav-menu-btn');
