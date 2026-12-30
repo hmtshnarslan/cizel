@@ -1,8 +1,8 @@
 {
-  "latestVersion": "1.3.0",
+  "latestVersion": "1.3.1",
   "releasePageUrl": "https://hmtshnarslan.github.io/cizel/",
   "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
-  "updateSummaryTr": "Bilgi Evreni, Klasör/Etiket/Renk Galaksileri, canlı PDF alıntıları ve özelleştirilebilir okuyucu üst çubuğu.",
-  "updateSummaryEn": "Knowledge Universe, Folder/Tag/Color Galaxies, live PDF embeds & customizable reader top bar.",
+  "updateSummaryTr": "Keskin vektör alan silgili PDF dışa aktarma, .cizelbackup ilerleme çubuğu, daha akıcı yazım ve bölünmüş ekran kararlılığı.",
+  "updateSummaryEn": "Sharp vector area-erased PDF export, .cizelbackup progress bar, smoother writing, and split-view stability.",
   "announcement": null
 }
