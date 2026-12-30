@@ -103,6 +103,68 @@
     .card .actions button[data-action="copy"],
     .card .actions button[data-action="download"] { flex: 1 1 0; min-width: 0; }
     .card .actions .btn-icon { flex: 0 0 38px; min-width: 38px; padding: 8px 0; }
+    .card-engage {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-top: 2px; font-size: 0.8rem; color: var(--muted);
+    }
+    .engage-stat {
+      display: inline-flex; align-items: center; gap: 4px; font-weight: 600;
+      color: var(--muted); white-space: nowrap;
+    }
+    .engage-actions {
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .engage-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted);
+      border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700;
+      min-height: 30px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+    .engage-btn:hover { border-color: var(--accent); color: var(--text); }
+    .engage-btn.liked {
+      color: #e11d48; border-color: rgba(225, 29, 72, 0.35); background: rgba(225, 29, 72, 0.09);
+    }
+    .engage-btn.favd {
+      color: #d97706; border-color: rgba(217, 119, 6, 0.38); background: rgba(245, 158, 11, 0.11);
+    }
+    :root[data-theme="dark"] .engage-btn.liked { color: #fb7185; border-color: rgba(251, 113, 133, 0.38); background: rgba(244, 63, 94, 0.16); }
+    :root[data-theme="dark"] .engage-btn.favd { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(245, 158, 11, 0.16); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .engage-btn.liked { color: #fb7185; border-color: rgba(251, 113, 133, 0.38); background: rgba(244, 63, 94, 0.16); }
+      :root:not([data-theme="light"]) .engage-btn.favd { color: #fbbf24; border-color: rgba(251, 191, 36, 0.4); background: rgba(245, 158, 11, 0.16); }
+    }
+    .detail-controls-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 10px;
+    }
+    .detail-controls-row .paper-bar { margin-top: 0; }
+    .detail-hint { font-size: 0.78rem; color: var(--muted); }
+    .single-sticker-bar {
+      margin-top: 10px; padding: 10px 12px; border-radius: 14px;
+      background: var(--surface-alt); border: 1px solid var(--accent);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .single-sticker-bar .ss-name {
+      font-weight: 700; font-size: 0.86rem; color: var(--text);
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 190px;
+    }
+    .single-sticker-bar .ss-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .single-sticker-bar button { min-height: 32px; padding: 5px 10px; font-size: 0.78rem; border-radius: 10px; }
+    .detail-item { cursor: pointer; transition: border-color 0.14s ease, box-shadow 0.14s ease; }
+    .detail-item:hover { border-color: var(--accent); }
+    .detail-item.selected { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+    .count-row { display: flex; align-items: center; gap: 8px; }
+    .count-row input[type="number"] {
+      width: 78px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--input-bg); color: var(--text); font: inherit; font-size: 0.9rem;
+    }
+    .count-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+    .count-chip {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      border-radius: 999px; padding: 3px 9px; font-size: 0.76rem; font-weight: 700;
+      min-height: 28px; cursor: pointer;
+    }
+    .count-chip.active { background: #2563eb; color: #fff; border-color: #2563eb; }
     .cat-bar {
       display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
     }
@@ -385,6 +447,8 @@
       <input id="pack-search" type="search" placeholder="Paket veya çıkartma ara..." aria-label="Paket ara" />
       <select id="sort-select" aria-label="Sıralama">
         <option id="opt-sort-rec" value="recommended">Önerilen</option>
+        <option id="opt-sort-pop" value="popular">En Popüler</option>
+        <option id="opt-sort-liked" value="liked">En Çok Beğenilen</option>
         <option id="opt-sort-cnt" value="count">En Çok Çıkartma</option>
         <option id="opt-sort-az" value="alpha">A–Z</option>
       </select>
@@ -409,15 +473,31 @@
       <button type="button" id="detail-close">Kapat</button>
     </div>
     <p id="detail-desc" class="sub" style="margin-top:8px;"></p>
-    <div class="paper-bar" role="group" aria-label="Kağıt rengi önizleme">
-      <span id="paper-lbl" style="padding-left:6px;font-weight:600;">Kağıt:</span>
-      <button type="button" class="paper-chip active" data-paper="light"><span class="paper-dot light"></span><span id="paper-light-lbl">Açık</span></button>
-      <button type="button" class="paper-chip" data-paper="warm"><span class="paper-dot warm"></span><span id="paper-warm-lbl">Sıcak</span></button>
-      <button type="button" class="paper-chip" data-paper="dark"><span class="paper-dot dark"></span><span id="paper-dark-lbl">Koyu</span></button>
+    <div class="detail-controls-row">
+      <div class="paper-bar" role="group" aria-label="Kağıt rengi önizleme">
+        <span id="paper-lbl" style="padding-left:6px;font-weight:600;">Kağıt:</span>
+        <button type="button" class="paper-chip active" data-paper="light"><span class="paper-dot light"></span><span id="paper-light-lbl">Açık</span></button>
+        <button type="button" class="paper-chip" data-paper="warm"><span class="paper-dot warm"></span><span id="paper-warm-lbl">Sıcak</span></button>
+        <button type="button" class="paper-chip" data-paper="dark"><span class="paper-dot dark"></span><span id="paper-dark-lbl">Koyu</span></button>
+      </div>
+      <span id="detail-hint" class="detail-hint">Tek çıkartma almak için üzerine dokun</span>
     </div>
     <div id="detail-grid" class="detail-grid paper-light"></div>
+    <div id="single-sticker-bar" class="single-sticker-bar" style="display:none;">
+      <span id="ss-name" class="ss-name"></span>
+      <div class="ss-actions">
+        <button type="button" class="btn-primary" id="ss-copy-btn">Kodu Kopyala</button>
+        <button type="button" id="ss-json-btn">JSON</button>
+        <button type="button" id="ss-raw-btn">SVG İndir</button>
+        <button type="button" id="ss-close-btn" aria-label="Kapat">✕</button>
+      </div>
+    </div>
     <div class="actions" style="margin-top:14px;justify-content:space-between;">
-      <button type="button" id="detail-link-btn">🔗 Bağlantıyı Kopyala</button>
+      <div class="actions" style="gap:6px;">
+        <button type="button" id="detail-link-btn">🔗 Bağlantıyı Kopyala</button>
+        <button type="button" class="engage-btn" id="detail-like-btn" aria-pressed="false">♡ 0</button>
+        <button type="button" class="engage-btn" id="detail-fav-btn" aria-pressed="false">☆</button>
+      </div>
       <div class="actions">
         <button type="button" id="detail-download-btn">JSON İndir</button>
         <button type="button" class="btn-primary" id="detail-copy-btn">Kodu Kopyala</button>
@@ -433,6 +513,16 @@
       </div>
       <button type="button" id="ai-close">Kapat</button>
     </div>
+    <label id="ai-lbl-mode">Çıktı Türü</label>
+    <select id="ai-mode">
+      <option id="ai-opt-new" value="new_pack">Yeni Paket Oluştur</option>
+      <option id="ai-opt-append" value="append_pack">Mevcut Pakete Ekle (Tek / Az Çıkartma)</option>
+    </select>
+    <div id="ai-target-wrap" style="display:none;">
+      <label id="ai-lbl-target">Hedef Paket Adı (isteğe bağlı)</label>
+      <input id="ai-target-pack" type="text" maxlength="20" placeholder="ör. Fizyolojik Psikoloji" />
+      <div id="ai-target-note" class="meta" style="margin-top:4px;">Bu format bugünkü Çizel'de tek çıkartmalık paket olarak çalışır; sonraki güncellemede doğrudan mevcut pakete ekleme desteği hazır olur.</div>
+    </div>
     <label id="ai-lbl-topic">Konu</label>
     <input id="ai-topic" type="text" maxlength="80" placeholder="ör. Klinik psikoloji ve terapi notları" />
     <div class="chip-row" id="ai-chips"></div>
@@ -447,21 +537,25 @@
         </select>
       </div>
       <div>
-        <label id="ai-lbl-count">Çıkartma Adedi</label>
-        <select id="ai-count">
-          <option value="12">12</option>
-          <option value="16" selected>16</option>
-          <option value="20">20</option>
-          <option value="24">24</option>
-          <option value="30">30</option>
+        <label id="ai-lbl-lang">Çıkartma Dili</label>
+        <select id="ai-out-lang">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
         </select>
       </div>
     </div>
-    <label id="ai-lbl-lang">Çıkartma Dili</label>
-    <select id="ai-out-lang">
-      <option value="tr">Türkçe</option>
-      <option value="en">English</option>
-    </select>
+    <label id="ai-lbl-count">Çıkartma Adedi (1–30)</label>
+    <div class="count-row">
+      <input id="ai-count" type="number" min="1" max="30" value="16" />
+      <div class="count-chips" id="ai-count-chips">
+        <button type="button" class="count-chip" data-count="1">1</button>
+        <button type="button" class="count-chip" data-count="3">3</button>
+        <button type="button" class="count-chip" data-count="6">6</button>
+        <button type="button" class="count-chip" data-count="12">12</button>
+        <button type="button" class="count-chip active" data-count="16">16</button>
+        <button type="button" class="count-chip" data-count="24">24</button>
+      </div>
+    </div>
     <label id="ai-lbl-preview">Hazır İstem</label>
     <textarea id="ai-prompt-out" readonly style="min-height:150px;"></textarea>
     <div class="actions" style="margin-top:14px;justify-content:space-between;">
@@ -648,11 +742,15 @@
       return /^[a-z0-9_-]{2,64}$/.test(id) ? id : null;
     }
 
-    function buildAiPromptText({ topic, style, count, lang }) {
+    function buildAiPromptText({ topic, style, count, lang, mode = 'new_pack', targetPackName = '' }) {
       const isEnOut = lang === 'en';
-      const safeCount = Math.max(12, Math.min(30, Number(count) || 16));
-      const cleanTopic = String(topic ?? '').trim() || (isEnOut ? 'Study notes and productivity' : 'Ders notları ve verimli çalışma');
-      const packNameHint = cleanTopic.replace(/\s+/g, ' ').trim().slice(0, 20);
+      const isAppend = mode === 'append_pack';
+      const rawCount = Number(count);
+      const fallbackCount = isAppend ? 1 : 16;
+      const safeCount = Math.max(1, Math.min(30, Number.isFinite(rawCount) && rawCount > 0 ? Math.round(rawCount) : fallbackCount));
+      const cleanTopic = stripControlChars(topic) || (isEnOut ? 'Study notes and productivity' : 'Ders notları ve verimli çalışma');
+      const packNameHint = cleanTopic.slice(0, 20);
+      const safeTarget = stripControlChars(targetPackName).slice(0, 20);
       const styleMapEn = {
         'Minimal Çizgi': 'Minimal Line',
         'Pastel Dolgulu': 'Pastel Filled',
@@ -660,10 +758,55 @@
         'El Çizimi': 'Hand-Drawn',
       };
       const safeStyle = isEnOut ? (styleMapEn[style] || style || 'Minimal Line') : (style || 'Minimal Çizgi');
+      const extraFields = isAppend
+        ? `\n  "importMode": "append",${safeTarget ? `\n  "targetPackName": ${JSON.stringify(safeTarget)},` : ''}`
+        : '';
       if (isEnOut) {
-        return `Create a sticker pack for the Cizel app with ${safeCount} transparent vector stickers on the theme "${cleanTopic}" in "${safeStyle}" style.\n\nOutput rule:\n- Respond with ONLY a single JSON code block (or downloadable .json file), no extra text.\n- Use this exact schema:\n{\n  "schemaVersion": 1,\n  "packName": "${packNameHint}",\n  "description": "${safeCount} stickers in ${safeStyle} style",\n  "stickers": [\n    {\n      "id": "example_1",\n      "label": "Short Label",\n      "svg": "<svg viewBox=\\"0 0 256 256\\" xmlns=\\"http://www.w3.org/2000/svg\\">...</svg>"\n    }\n  ]\n}\n\nSVG rules:\n1. Keep "packName" at most 20 characters.\n2. Use viewBox="0 0 256 256" and keep >= 16px edge padding.\n3. Transparent background (no full-canvas background rect).\n4. Use ONLY solid hex colors (no url(#...) gradients or filters) and crisp white halos around dark outlines so stickers work on light, warm, and dark paper.\n5. Only use: <g>, <rect>, <circle>, <ellipse>, <line>, <polyline>, <polygon>, <path>, <text>. Never use <script>, <foreignObject>, <image>, or external links.\n6. Escape & as &amp; inside XML text. Unique lowercase snake_case ids.`;
+        const noun = safeCount === 1 ? '1 transparent vector sticker' : `${safeCount} transparent vector stickers`;
+        const intro = isAppend
+          ? `Create ${noun} to add to an existing Cizel sticker pack${safeTarget ? ` ("${safeTarget}")` : ''}, on the theme "${cleanTopic}" in "${safeStyle}" style.`
+          : `Create a sticker pack for the Cizel app with ${noun} on the theme "${cleanTopic}" in "${safeStyle}" style.`;
+        const desc = safeCount === 1
+          ? `1 sticker in ${safeStyle} style`
+          : `${safeCount} stickers in ${safeStyle} style`;
+        return `${intro}\n\nOutput rule:\n- Respond with ONLY a single JSON code block (or downloadable .json file), no extra text.\n- Use this exact schema:\n{\n  "schemaVersion": 1,${extraFields}\n  "packName": "${packNameHint}",\n  "description": "${desc}",\n  "stickers": [\n    {\n      "id": "example_1",\n      "label": "Short Label",\n      "svg": "<svg viewBox=\\"0 0 256 256\\" xmlns=\\"http://www.w3.org/2000/svg\\">...</svg>"\n    }\n  ]\n}\n\nSVG rules:\n1. Keep "packName" at most 20 characters.\n2. Use viewBox="0 0 256 256" and keep >= 16px edge padding.\n3. Transparent background (no full-canvas background rect).\n4. Use ONLY solid hex colors (no url(#...) gradients or filters) and crisp white halos around dark outlines so stickers work on light, warm, and dark paper.\n5. Only use: <g>, <rect>, <circle>, <ellipse>, <line>, <polyline>, <polygon>, <path>, <text>. Never use <script>, <foreignObject>, <image>, or external links.\n6. Escape & as &amp; inside XML text. Unique lowercase snake_case ids.`;
       }
-      return `Çizel uygulaması için "${cleanTopic}" temalı, "${safeStyle}" stilinde ${safeCount} adet şeffaf arka planlı vektör çıkartmadan oluşan bir paket üret.\n\nÇıktı kuralı:\n- Yanıtında YALNIZCA tek bir JSON kod bloğu (veya indirilebilir .json dosyası) ver; ekstra açıklama yazma.\n- Şema tam olarak şöyle olmalıdır:\n{\n  "schemaVersion": 1,\n  "packName": "${packNameHint}",\n  "description": "${safeStyle} stilinde ${safeCount} adet çıkartma",\n  "stickers": [\n    {\n      "id": "ornek_1",\n      "label": "Kısa Türkçe Ad",\n      "svg": "<svg viewBox=\\"0 0 256 256\\" xmlns=\\"http://www.w3.org/2000/svg\\">...</svg>"\n    }\n  ]\n}\n\nSVG teknik kuralları:\n1. "packName" değeri EN FAZLA 20 karakter olsun.\n2. Her çıkartmada viewBox="0 0 256 256" kullan ve kenarlardan en az 16 px boşluk bırak.\n3. Arka plan ŞEFFAF olsun; tüm tuvali kaplayan arka plan <rect> koyma.\n4. Açık, sıcak ve koyu kağıtta net görünmesi için düz hex renkler kullan (url(#...) gradyan veya filtre KULLANMA) ve koyu çizgilerin altına beyaz dış çizgi ekle.\n5. Yalnızca şu öğeleri kullan: <g>, <rect>, <circle>, <ellipse>, <line>, <polyline>, <polygon>, <path>, <text>. <script>, <foreignObject>, <image> veya harici bağlantı KULLANMA.\n6. Metinlerde & yerine &amp; yaz. "id" değerleri benzersiz, küçük harf ve alt çizgili olsun.`;
+      const trIntro = isAppend
+        ? `Çizel uygulamasındaki mevcut bir çıkartma paketine${safeTarget ? ` ("${safeTarget}")` : ''} eklenmek üzere "${cleanTopic}" temalı, "${safeStyle}" stilinde ${safeCount} adet şeffaf arka planlı vektör çıkartma üret.`
+        : `Çizel uygulaması için "${cleanTopic}" temalı, "${safeStyle}" stilinde ${safeCount} adet şeffaf arka planlı vektör çıkartmadan oluşan bir paket üret.`;
+      return `${trIntro}\n\nÇıktı kuralı:\n- Yanıtında YALNIZCA tek bir JSON kod bloğu (veya indirilebilir .json dosyası) ver; ekstra açıklama yazma.\n- Şema tam olarak şöyle olmalıdır:\n{\n  "schemaVersion": 1,${extraFields}\n  "packName": "${packNameHint}",\n  "description": "${safeStyle} stilinde ${safeCount} adet çıkartma",\n  "stickers": [\n    {\n      "id": "ornek_1",\n      "label": "Kısa Türkçe Ad",\n      "svg": "<svg viewBox=\\"0 0 256 256\\" xmlns=\\"http://www.w3.org/2000/svg\\">...</svg>"\n    }\n  ]\n}\n\nSVG teknik kuralları:\n1. "packName" değeri EN FAZLA 20 karakter olsun.\n2. Her çıkartmada viewBox="0 0 256 256" kullan ve kenarlardan en az 16 px boşluk bırak.\n3. Arka plan ŞEFFAF olsun; tüm tuvali kaplayan arka plan <rect> koyma.\n4. Açık, sıcak ve koyu kağıtta net görünmesi için düz hex renkler kullan (url(#...) gradyan veya filtre KULLANMA) ve koyu çizgilerin altına beyaz dış çizgi ekle.\n5. Yalnızca şu öğeleri kullan: <g>, <rect>, <circle>, <ellipse>, <line>, <polyline>, <polygon>, <path>, <text>. <script>, <foreignObject>, <image> veya harici bağlantı KULLANMA.\n6. Metinlerde & yerine &amp; yaz. "id" değerleri benzersiz, küçük harf ve alt çizgili olsun.`;
+    }
+
+    function buildSingleStickerPackJson(pack, sticker, en) {
+      if (!sticker || typeof sticker !== 'object') return '';
+      const rawId = stripControlChars(sticker.id || 'sticker').toLowerCase().replace(/[^a-z0-9_]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 32) || 'sticker';
+      const label = stripControlChars(sticker.label || rawId).slice(0, 40) || rawId;
+      let cleanSticker = null;
+      if (typeof sticker.svg === 'string' && sticker.svg.trim().toLowerCase().startsWith('<svg')) {
+        const cleanSvg = sanitizeSvgMarkup(sticker.svg);
+        if (!cleanSvg) return '';
+        cleanSticker = { id: rawId, label, svg: cleanSvg };
+      } else if (typeof sticker.imageBase64 === 'string' && sticker.imageBase64.trim().length > 0) {
+        const rawMime = typeof sticker.mimeType === 'string' ? sticker.mimeType.trim().toLowerCase() : '';
+        const mime = /^image\/(png|webp|jpeg)$/.test(rawMime) ? rawMime : (rawMime ? '' : 'image/png');
+        if (!mime) return '';
+        const b64 = sticker.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
+        if (!b64 || b64.length > MAX_IMAGE_B64_CHARS || !/^[A-Za-z0-9+/=]+$/.test(b64)) return '';
+        cleanSticker = { id: rawId, label, mimeType: mime, imageBase64: b64 };
+      }
+      if (!cleanSticker) return '';
+      const targetName = stripControlChars(en ? (pack?.nameEn || pack?.nameTr || '') : (pack?.nameTr || pack?.nameEn || '')).slice(0, 20);
+      const doc = {
+        schemaVersion: 1,
+        importMode: 'append',
+        ...(targetName ? { targetPackName: targetName } : {}),
+        packName: label.slice(0, 20) || (en ? 'Single Sticker' : 'Tek Çıkartma'),
+        description: en
+          ? `Single sticker from ${targetName || 'Cizel Store'}`
+          : `${targetName || 'Çizel Mağazası'} paketinden tek çıkartma`,
+        stickers: [cleanSticker],
+      };
+      return JSON.stringify(doc, null, 2);
     }
 
     const FALLBACK_PACKS = [];
@@ -1025,8 +1168,16 @@
       return badges;
     }
 
-    function filterPacks(list, { category = 'all', query = '' } = {}) {
-      const byCat = filterPacksByCategory(list, category);
+    function filterPacks(list, { category = 'all', query = '', favoriteIds = null } = {}) {
+      let byCat;
+      if (String(category ?? '').trim().toLowerCase() === 'favorites') {
+        const favSet = favoriteIds instanceof Set
+          ? favoriteIds
+          : new Set(Array.isArray(favoriteIds) ? favoriteIds : []);
+        byCat = Array.isArray(list) ? list.filter((p) => p && favSet.has(p.id)) : [];
+      } else {
+        byCat = filterPacksByCategory(list, category);
+      }
       const q = normalizeTurkishText(query).trim();
       if (!q) return byCat;
       const tokens = q.split(/\s+/).filter(Boolean);
@@ -1050,8 +1201,78 @@
       return pool[idx];
     }
 
-    function sortPacks(list, mode, en) {
+    function getPackEngagement(packId, statsMap) {
+      const rec = statsMap && packId ? statsMap[packId] : null;
+      return {
+        uses: Math.max(0, Number(rec?.uses) || 0),
+        likes: Math.max(0, Number(rec?.likes) || 0),
+      };
+    }
+
+    function computeRecommendedScore(pack, statsMap, originalIdx, total) {
+      const rawBadges = Array.isArray(pack?.badges) ? pack.badges : [];
+      let score = 0;
+      if (rawBadges.includes('editor_pick')) score += 18;
+      if (rawBadges.includes('seasonal')) score += 14;
+      if (rawBadges.includes('new')) score += 10;
+      const { uses, likes } = getPackEngagement(pack?.id, statsMap);
+      score += Math.log1p(uses) * 6 + Math.log1p(likes) * 9;
+      score += Math.min(Number(pack?.stickerCount || 0), 30) * 0.15;
+      score += (Math.max(1, total) - originalIdx) * 0.001;
+      return score;
+    }
+
+    function diversifyRecommendedOrder(scoredItems) {
+      const remaining = scoredItems.slice().sort((a, b) => b.score - a.score);
+      const result = [];
+      while (remaining.length > 0) {
+        const last1 = result.length >= 1 ? result[result.length - 1].category : null;
+        const last2 = result.length >= 2 ? result[result.length - 2].category : null;
+        let pickIdx = 0;
+        for (let i = 0; i < remaining.length; i++) {
+          const cat = remaining[i].category;
+          if (cat !== last1 && cat !== last2) {
+            pickIdx = i;
+            break;
+          }
+        }
+        result.push(remaining.splice(pickIdx, 1)[0]);
+      }
+      return result.map((item) => item.pack);
+    }
+
+    function sortPacks(list, mode, en, statsMap = {}) {
       const arr = Array.isArray(list) ? list.slice() : [];
+      if (mode === 'recommended') {
+        const scored = arr.map((pack, idx) => ({
+          pack,
+          category: normalizeCategory(pack?.category),
+          score: computeRecommendedScore(pack, statsMap, idx, arr.length),
+        }));
+        const distinctCats = new Set(scored.map((item) => item.category));
+        if (distinctCats.size > 1) {
+          return diversifyRecommendedOrder(scored);
+        }
+        return scored.sort((a, b) => b.score - a.score).map((item) => item.pack);
+      }
+      if (mode === 'popular') {
+        return arr
+          .map((pack, idx) => {
+            const { uses, likes } = getPackEngagement(pack?.id, statsMap);
+            return { pack, idx, pop: uses + likes * 2, uses, likes };
+          })
+          .sort((a, b) => (b.pop - a.pop) || (b.uses - a.uses) || (b.likes - a.likes) || (a.idx - b.idx))
+          .map((x) => x.pack);
+      }
+      if (mode === 'liked') {
+        return arr
+          .map((pack, idx) => {
+            const { uses, likes } = getPackEngagement(pack?.id, statsMap);
+            return { pack, idx, uses, likes };
+          })
+          .sort((a, b) => (b.likes - a.likes) || (b.uses - a.uses) || (a.idx - b.idx))
+          .map((x) => x.pack);
+      }
       if (mode === 'count') {
         arr.sort((a, b) => (Number(b?.stickerCount || 0) - Number(a?.stickerCount || 0)));
       } else if (mode === 'alpha') {
@@ -1073,7 +1294,14 @@
     let paperMode = 'light';
     let lastSurpriseId = '';
     let activeDetailIdx = -1;
+    let activeDetailStickers = [];
+    let selectedStickerIdx = -1;
     let packs = FALLBACK_PACKS.slice();
+    let packStats = {};
+    let statsLoaded = false;
+    const sessionUsedIds = new Set();
+    let favoritePackIds = new Set();
+    let likedPackIds = new Set();
     const fullPackCache = new Map();
     const downloadingPackIndices = new Set();
     let currentValidated = null;
@@ -1159,14 +1387,211 @@
       });
     }
 
+    function saveIdSet(storageKey, idSet) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(Array.from(idSet)));
+      } catch {}
+    }
+
+    function loadIdSet(storageKey) {
+      try {
+        const raw = localStorage.getItem(storageKey);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          return new Set(parsed.map((x) => String(x)).filter((x) => validatePackIdParam(x)));
+        }
+      } catch {}
+      return new Set();
+    }
+
+    async function loadStoreStats() {
+      if (!SUBMIT_ENDPOINT || !SUBMIT_ENDPOINT.startsWith('https://')) return;
+      try {
+        const res = await fetch(`${SUBMIT_ENDPOINT}/stats`, { cache: 'no-cache' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && data.ok && data.stats && typeof data.stats === 'object' && !Array.isArray(data.stats)) {
+          packStats = data.stats;
+          statsLoaded = Boolean(data.configured);
+          render();
+          syncDetailEngageButtons();
+        }
+      } catch {}
+    }
+
+    function recordPackUse(packId) {
+      const safeId = validatePackIdParam(packId);
+      if (!safeId) return;
+      if (!sessionUsedIds.has(safeId)) {
+        sessionUsedIds.add(safeId);
+        const prev = getPackEngagement(safeId, packStats);
+        packStats[safeId] = { uses: prev.uses + 1, likes: prev.likes };
+        render();
+      }
+      if (!SUBMIT_ENDPOINT || !SUBMIT_ENDPOINT.startsWith('https://')) return;
+      fetch(`${SUBMIT_ENDPOINT}/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'use', packId: safeId }),
+        keepalive: true,
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.ok && data.configured && data.stats) {
+            packStats[safeId] = {
+              uses: Math.max(0, Number(data.stats.uses) || 0),
+              likes: Math.max(0, Number(data.stats.likes) || 0),
+            };
+            statsLoaded = true;
+            render();
+            syncDetailEngageButtons();
+          }
+        })
+        .catch(() => {});
+    }
+
+    function togglePackLike(packId) {
+      const safeId = validatePackIdParam(packId);
+      if (!safeId) return;
+      const nowLiked = !likedPackIds.has(safeId);
+      if (nowLiked) likedPackIds.add(safeId);
+      else likedPackIds.delete(safeId);
+      saveIdSet('cizel_store_likes', likedPackIds);
+      const prev = getPackEngagement(safeId, packStats);
+      packStats[safeId] = {
+        uses: prev.uses,
+        likes: nowLiked ? prev.likes + 1 : Math.max(0, prev.likes - 1),
+      };
+      render();
+      syncDetailEngageButtons();
+      if (!SUBMIT_ENDPOINT || !SUBMIT_ENDPOINT.startsWith('https://')) return;
+      fetch(`${SUBMIT_ENDPOINT}/event`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: nowLiked ? 'like' : 'unlike', packId: safeId }),
+      })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data && data.ok && data.configured && data.stats) {
+            packStats[safeId] = {
+              uses: Math.max(0, Number(data.stats.uses) || 0),
+              likes: Math.max(0, Number(data.stats.likes) || 0),
+            };
+            statsLoaded = true;
+            render();
+            syncDetailEngageButtons();
+          }
+        })
+        .catch(() => {});
+    }
+
+    function togglePackFavorite(packId) {
+      const safeId = validatePackIdParam(packId);
+      if (!safeId) return;
+      if (favoritePackIds.has(safeId)) {
+        favoritePackIds.delete(safeId);
+        showToast(isEn ? 'Removed from favorites.' : 'Favorilerden çıkarıldı.');
+      } else {
+        favoritePackIds.add(safeId);
+        showToast(isEn ? 'Saved to favorites!' : 'Favorilere kaydedildi!');
+      }
+      saveIdSet('cizel_store_favorites', favoritePackIds);
+      render();
+      syncDetailEngageButtons();
+    }
+
+    function syncDetailEngageButtons() {
+      const likeBtn = document.getElementById('detail-like-btn');
+      const favBtn = document.getElementById('detail-fav-btn');
+      if (!likeBtn || !favBtn) return;
+      const p = activeDetailIdx >= 0 ? packs[activeDetailIdx] : null;
+      if (!p) return;
+      const { likes } = getPackEngagement(p.id, packStats);
+      const isLiked = likedPackIds.has(p.id);
+      const isFav = favoritePackIds.has(p.id);
+      likeBtn.classList.toggle('liked', isLiked);
+      likeBtn.setAttribute('aria-pressed', String(isLiked));
+      likeBtn.textContent = `${isLiked ? '♥' : '♡'} ${likes}`;
+      favBtn.classList.toggle('favd', isFav);
+      favBtn.setAttribute('aria-pressed', String(isFav));
+      favBtn.textContent = isFav ? '★' : '☆';
+      favBtn.title = isEn ? (isFav ? 'Remove favorite' : 'Save to favorites') : (isFav ? 'Favorilerden çıkar' : 'Favorilere kaydet');
+    }
+
+    function syncSingleStickerBar() {
+      const bar = document.getElementById('single-sticker-bar');
+      if (!bar) return;
+      const sticker = (selectedStickerIdx >= 0 && selectedStickerIdx < activeDetailStickers.length)
+        ? activeDetailStickers[selectedStickerIdx]
+        : null;
+      if (!sticker) {
+        bar.style.display = 'none';
+        return;
+      }
+      document.getElementById('ss-name').textContent = sticker.label || sticker.id || (isEn ? 'Sticker' : 'Çıkartma');
+      document.getElementById('ss-copy-btn').textContent = isEn ? 'Copy Code' : 'Kodu Kopyala';
+      document.getElementById('ss-json-btn').textContent = 'JSON';
+      const isSvg = typeof sticker.svg === 'string' && sticker.svg.trim().toLowerCase().startsWith('<svg');
+      document.getElementById('ss-raw-btn').textContent = isSvg
+        ? (isEn ? 'Download SVG' : 'SVG İndir')
+        : (isEn ? 'Download Image' : 'Görsel İndir');
+      bar.style.display = 'flex';
+      document.querySelectorAll('#detail-grid .detail-item').forEach((el) => {
+        el.classList.toggle('selected', Number(el.getAttribute('data-sticker-idx')) === selectedStickerIdx);
+      });
+    }
+
+    function downloadRawStickerFile(sticker) {
+      if (!sticker) return;
+      const baseName = sanitizeFilename(sticker.id || sticker.label || 'sticker').replace(/\.json$/, '');
+      if (typeof sticker.svg === 'string' && sticker.svg.trim().toLowerCase().startsWith('<svg')) {
+        const cleanSvg = sanitizeSvgMarkup(sticker.svg);
+        if (!cleanSvg) return;
+        const blob = new Blob([cleanSvg], { type: 'image/svg+xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.svg`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return;
+      }
+      if (typeof sticker.imageBase64 === 'string' && sticker.imageBase64.trim().length > 0) {
+        const rawMime = typeof sticker.mimeType === 'string' ? sticker.mimeType.trim().toLowerCase() : 'image/png';
+        const mime = /^image\/(png|webp|jpeg)$/.test(rawMime) ? rawMime : 'image/png';
+        const ext = mime === 'image/webp' ? 'webp' : (mime === 'image/jpeg' ? 'jpg' : 'png');
+        const b64 = sticker.imageBase64.trim().replace(/^data:[^;]+;base64,/, '').replace(/\s+/g, '');
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const blob = new Blob([bytes], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${baseName}.${ext}`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    }
+
     function updateAiPromptPreview() {
       const out = document.getElementById('ai-prompt-out');
       if (!out) return;
+      const mode = document.getElementById('ai-mode').value;
+      const targetWrap = document.getElementById('ai-target-wrap');
+      if (targetWrap) targetWrap.style.display = mode === 'append_pack' ? 'block' : 'none';
+      const countInput = document.getElementById('ai-count');
+      const countVal = Math.max(1, Math.min(30, Number(countInput.value) || (mode === 'append_pack' ? 1 : 16)));
+      document.querySelectorAll('#ai-count-chips .count-chip').forEach((chip) => {
+        chip.classList.toggle('active', Number(chip.getAttribute('data-count')) === countVal);
+      });
       out.value = buildAiPromptText({
         topic: document.getElementById('ai-topic').value,
         style: document.getElementById('ai-style').value,
-        count: document.getElementById('ai-count').value,
+        count: countVal,
         lang: document.getElementById('ai-out-lang').value,
+        mode,
+        targetPackName: document.getElementById('ai-target-pack').value,
       });
     }
 
@@ -1205,15 +1630,26 @@
       document.getElementById('paper-warm-lbl').textContent = isEn ? 'Warm' : 'Sıcak';
       document.getElementById('paper-dark-lbl').textContent = isEn ? 'Dark' : 'Koyu';
       document.getElementById('detail-link-btn').textContent = isEn ? '🔗 Copy Link' : '🔗 Bağlantıyı Kopyala';
+      document.getElementById('detail-hint').textContent = isEn
+        ? 'Tap any sticker to grab it individually'
+        : 'Tek çıkartma almak için üzerine dokun';
       document.getElementById('ai-title').textContent = isEn ? '✨ Generate Stickers with AI' : '✨ Yapay Zeka ile Çıkartma Üret';
       document.getElementById('ai-sub').textContent = isEn
         ? 'Pick a topic, copy the prompt, paste it into your AI chat, and import or share the JSON.'
         : 'Konunu seç, istemi kopyala ve kullandığın yapay zekaya yapıştır; çıkan JSON dosyasını Çizel\'e ekle veya mağazada paylaş.';
       document.getElementById('ai-close').textContent = isEn ? 'Close' : 'Kapat';
+      document.getElementById('ai-lbl-mode').textContent = isEn ? 'Output Mode' : 'Çıktı Türü';
+      document.getElementById('ai-opt-new').textContent = isEn ? 'Create New Pack' : 'Yeni Paket Oluştur';
+      document.getElementById('ai-opt-append').textContent = isEn ? 'Add to Existing Pack (Single / Few Stickers)' : 'Mevcut Pakete Ekle (Tek / Az Çıkartma)';
+      document.getElementById('ai-lbl-target').textContent = isEn ? 'Target Pack Name (optional)' : 'Hedef Paket Adı (isteğe bağlı)';
+      document.getElementById('ai-target-pack').placeholder = isEn ? 'e.g. Physiological Psychology' : 'ör. Fizyolojik Psikoloji';
+      document.getElementById('ai-target-note').textContent = isEn
+        ? 'Works as a single-sticker pack in Cizel today; ready for direct append in a future app update.'
+        : 'Bu format bugünkü Çizel\'de tek çıkartmalık paket olarak çalışır; sonraki güncellemede doğrudan mevcut pakete ekleme desteği hazır olur.';
       document.getElementById('ai-lbl-topic').textContent = isEn ? 'Topic' : 'Konu';
       document.getElementById('ai-topic').placeholder = isEn ? 'e.g. Clinical psychology notes' : 'ör. Klinik psikoloji ve terapi notları';
       document.getElementById('ai-lbl-style').textContent = isEn ? 'Style' : 'Görsel Stil';
-      document.getElementById('ai-lbl-count').textContent = isEn ? 'Sticker Count' : 'Çıkartma Adedi';
+      document.getElementById('ai-lbl-count').textContent = isEn ? 'Sticker Count (1–30)' : 'Çıkartma Adedi (1–30)';
       document.getElementById('ai-lbl-lang').textContent = isEn ? 'Sticker Language' : 'Çıkartma Dili';
       document.getElementById('ai-lbl-preview').textContent = isEn ? 'Ready Prompt' : 'Hazır İstem';
       document.getElementById('ai-goto-share').textContent = isEn ? 'Share Generated Pack →' : 'Ürettiğin Paketi Paylaş →';
@@ -1232,6 +1668,8 @@
         ? 'Search packs or stickers...'
         : 'Paket veya çıkartma ara...';
       document.getElementById('opt-sort-rec').textContent = isEn ? 'Recommended' : 'Önerilen';
+      document.getElementById('opt-sort-pop').textContent = isEn ? 'Most Popular' : 'En Popüler';
+      document.getElementById('opt-sort-liked').textContent = isEn ? 'Most Liked' : 'En Çok Beğenilen';
       document.getElementById('opt-sort-cnt').textContent = isEn ? 'Most Stickers' : 'En Çok Çıkartma';
       document.getElementById('opt-sort-az').textContent = 'A–Z';
       const totalStickers = packs.reduce((acc, p) => acc + (Number(p?.stickerCount || (p?.stickers || []).length) || 0), 0);
@@ -1355,23 +1793,41 @@ SOFTWARE.`;
 
       const catBar = document.getElementById('cat-bar');
       catBar.setAttribute('aria-label', isEn ? 'Categories' : 'Kategoriler');
-      catBar.innerHTML = CATEGORIES.map((c) => {
+      const favCount = packs.filter((p) => p && favoritePackIds.has(p.id)).length;
+      const pills = [];
+      for (const c of CATEGORIES) {
         const count = c.id === 'all'
           ? packs.length
           : filterPacksByCategory(packs, c.id).length;
         const activeCls = activeCategory === c.id ? ' active' : '';
         const label = isEn ? c.nameEn : c.nameTr;
         const iconPrefix = c.icon ? `${escapeHtml(c.icon)} ` : '';
-        return `<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${escapeHtml(c.id)}">${iconPrefix}${escapeHtml(label)} (${count})</button>`;
-      }).join('');
+        pills.push(`<button type="button" class="cat-pill${activeCls}" role="tab" aria-selected="${activeCategory === c.id}" data-cat="${escapeHtml(c.id)}">${iconPrefix}${escapeHtml(label)} (${count})</button>`);
+        if (c.id === 'all') {
+          const favActive = activeCategory === 'favorites' ? ' active' : '';
+          pills.push(`<button type="button" class="cat-pill${favActive}" role="tab" aria-selected="${activeCategory === 'favorites'}" data-cat="favorites">⭐ ${isEn ? 'Favorites' : 'Favorilerim'} (${favCount})</button>`);
+        }
+      }
+      catBar.innerHTML = pills.join('');
 
       const filtered = sortPacks(
-        filterPacks(packs, { category: activeCategory, query: searchQuery }),
+        filterPacks(packs, { category: activeCategory, query: searchQuery, favoriteIds: favoritePackIds }),
         sortMode,
         isEn,
+        packStats,
       );
       const grid = document.getElementById('pack-grid');
       if (filtered.length === 0) {
+        if (activeCategory === 'favorites' && !searchQuery.trim()) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <div style="font-weight:700;font-size:1rem;">${isEn ? 'No favorite packs yet' : 'Henüz favori paketin yok'}</div>
+              <div class="meta">${isEn ? 'Tap the star icon on any pack card to save it here on this device.' : 'Beğendiğin paket kartlarındaki yıldız simgesine dokunarak bu cihazda kaydedebilirsin.'}</div>
+              <button type="button" data-action="clear-filters">${isEn ? 'Browse All Packs' : 'Tüm Paketleri Gör'}</button>
+            </div>
+          `;
+          return;
+        }
         if (searchQuery.trim()) {
           grid.innerHTML = `
             <div class="empty-state">
@@ -1405,6 +1861,13 @@ SOFTWARE.`;
         const cardAccent = badges.some((b) => b.id === 'seasonal')
           ? ' card-seasonal'
           : (badges.some((b) => b.id === 'editor_pick') ? ' card-featured' : '');
+        const { uses, likes } = getPackEngagement(p.id, packStats);
+        const isLiked = likedPackIds.has(p.id);
+        const isFav = favoritePackIds.has(p.id);
+        const showUses = statsLoaded || uses > 0;
+        const useTitle = isEn ? 'Copies & downloads' : 'Kopyalama ve indirme';
+        const likeTitle = isEn ? (isLiked ? 'Unlike pack' : 'Like pack') : (isLiked ? 'Beğeniyi geri al' : 'Paketi beğen');
+        const favTitle = isEn ? (isFav ? 'Remove from favorites' : 'Save to favorites') : (isFav ? 'Favorilerden çıkar' : 'Favorilere kaydet');
         return `
         <div class="card${cardAccent}">
           <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;">
@@ -1417,6 +1880,13 @@ SOFTWARE.`;
           ${badgesHtml}
           <div class="preview clickable" role="button" tabindex="0" data-action="preview" data-idx="${idx}" aria-label="${escapeHtml(isEn ? 'View all stickers' : 'Tüm çıkartmaları gör')}">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
           <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
+          <div class="card-engage">
+            <span class="engage-stat" title="${escapeHtml(useTitle)}">${showUses ? `↓ ${uses}` : ''}</span>
+            <div class="engage-actions">
+              <button type="button" class="engage-btn${isLiked ? ' liked' : ''}" data-action="like" data-id="${escapeHtml(p.id)}" aria-pressed="${isLiked}" title="${escapeHtml(likeTitle)}" aria-label="${escapeHtml(likeTitle)}">${isLiked ? '♥' : '♡'} ${likes}</button>
+              <button type="button" class="engage-btn${isFav ? ' favd' : ''}" data-action="fav" data-id="${escapeHtml(p.id)}" aria-pressed="${isFav}" title="${escapeHtml(favTitle)}" aria-label="${escapeHtml(favTitle)}">${isFav ? '★' : '☆'}</button>
+            </div>
+          </div>
           <div class="actions">
             <button class="btn-primary" type="button" data-action="copy" data-idx="${idx}">${isEn ? 'Copy Code' : 'Kodu Kopyala'}</button>
             <button type="button" data-action="download" data-idx="${idx}">${isEn ? 'Download JSON' : 'JSON İndir'}</button>
@@ -1524,6 +1994,7 @@ SOFTWARE.`;
       try {
         const text = await loadFullPackJson(p);
         triggerDownload(sanitizeFilename(p.id || p.nameTr || 'pack'), text);
+        recordPackUse(p.id);
         showToast(isEn ? 'JSON downloaded!' : 'JSON indirildi!');
       } catch {
         showToast(isEn ? 'Download failed.' : 'İndirilemedi.');
@@ -1538,6 +2009,7 @@ SOFTWARE.`;
       try {
         const text = await loadFullPackJson(p);
         await navigator.clipboard.writeText(text);
+        recordPackUse(p.id);
         showToast(isEn ? 'Code copied! Paste inside Cizel.' : 'Kod kopyalandı! Çizel\'de yapıştır.');
       } catch {
         showToast(isEn ? 'Copy failed — try Download JSON.' : 'Kopyalanamadı — JSON İndir seçeneğini deneyin.');
@@ -1665,6 +2137,7 @@ SOFTWARE.`;
       const p = packs[idx];
       if (!p) return;
       activeDetailIdx = idx;
+      selectedStickerIdx = -1;
       const dlg = document.getElementById('pack-detail-dialog');
       document.getElementById('detail-title').textContent = isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn);
       const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : (p.previewStickers || []).length)) || 0;
@@ -1675,19 +2148,23 @@ SOFTWARE.`;
       document.getElementById('detail-badges').innerHTML = badges
         .map((b) => `<span class="pack-badge tone-${ALLOWED_BADGE_TONES.has(b.tone) ? b.tone : 'new'}">${escapeHtml(b.label)}</span>`)
         .join('');
+      syncDetailEngageButtons();
+      syncSingleStickerBar();
+      const renderDetailItems = (items) => {
+        activeDetailStickers = Array.isArray(items) ? items : [];
+        return activeDetailStickers
+          .map((s, i) => `<div class="detail-item" role="button" tabindex="0" data-sticker-idx="${i}">${renderStickerPreviewHtml(s)}<span>${escapeHtml(s.label || s.id || '')}</span></div>`)
+          .join('');
+      };
       const detailGrid = document.getElementById('detail-grid');
       const initialList = p.previewStickers || p.stickers || [];
-      detailGrid.innerHTML = initialList
-        .map((s) => `<div class="detail-item">${renderStickerPreviewHtml(s)}<span>${escapeHtml(s.label || s.id || '')}</span></div>`)
-        .join('');
+      detailGrid.innerHTML = renderDetailItems(initialList);
       dlg.showModal();
       try {
         const raw = await loadFullPackJson(p);
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.stickers) && activeDetailIdx === idx) {
-          detailGrid.innerHTML = parsed.stickers
-            .map((s) => `<div class="detail-item">${renderStickerPreviewHtml(s)}<span>${escapeHtml(s.label || s.id || '')}</span></div>`)
-            .join('');
+          detailGrid.innerHTML = renderDetailItems(parsed.stickers);
         }
       } catch {}
     }
@@ -1699,6 +2176,8 @@ SOFTWARE.`;
           themeMode = savedTheme;
         }
       } catch {}
+      favoritePackIds = loadIdSet('cizel_store_favorites');
+      likedPackIds = loadIdSet('cizel_store_likes');
       document.getElementById('theme-btn').onclick = () => {
         const order = { system: 'light', light: 'dark', dark: 'system' };
         applyTheme(order[themeMode] || 'system');
@@ -1708,10 +2187,25 @@ SOFTWARE.`;
         document.getElementById('ai-prompt-dialog').showModal();
       };
       document.getElementById('ai-close').onclick = () => document.getElementById('ai-prompt-dialog').close();
-      ['ai-topic', 'ai-style', 'ai-count', 'ai-out-lang'].forEach((id) => {
+      document.getElementById('ai-mode').onchange = (e) => {
+        const countEl = document.getElementById('ai-count');
+        if (e.target.value === 'append_pack' && Number(countEl.value) === 16) {
+          countEl.value = '1';
+        } else if (e.target.value === 'new_pack' && Number(countEl.value) === 1) {
+          countEl.value = '16';
+        }
+        updateAiPromptPreview();
+      };
+      ['ai-topic', 'ai-target-pack', 'ai-style', 'ai-count', 'ai-out-lang'].forEach((id) => {
         const el = document.getElementById(id);
         el.oninput = updateAiPromptPreview;
         el.onchange = updateAiPromptPreview;
+      });
+      document.getElementById('ai-count-chips').addEventListener('click', (e) => {
+        const chip = e.target.closest('button[data-count]');
+        if (!chip) return;
+        document.getElementById('ai-count').value = chip.getAttribute('data-count') || '16';
+        updateAiPromptPreview();
       });
       document.getElementById('ai-chips').addEventListener('click', (e) => {
         const chip = e.target.closest('button[data-topic]');
@@ -1734,13 +2228,78 @@ SOFTWARE.`;
       document.getElementById('detail-link-btn').onclick = () => {
         if (activeDetailIdx >= 0 && packs[activeDetailIdx]) copyPackDeepLink(packs[activeDetailIdx].id);
       };
+      document.getElementById('detail-like-btn').onclick = () => {
+        if (activeDetailIdx >= 0 && packs[activeDetailIdx]) togglePackLike(packs[activeDetailIdx].id);
+      };
+      document.getElementById('detail-fav-btn').onclick = () => {
+        if (activeDetailIdx >= 0 && packs[activeDetailIdx]) togglePackFavorite(packs[activeDetailIdx].id);
+      };
+      document.getElementById('detail-grid').addEventListener('click', (e) => {
+        const item = e.target.closest('.detail-item[data-sticker-idx]');
+        if (!item) return;
+        const sIdx = Number(item.getAttribute('data-sticker-idx'));
+        if (!Number.isInteger(sIdx) || sIdx < 0) return;
+        selectedStickerIdx = selectedStickerIdx === sIdx ? -1 : sIdx;
+        syncSingleStickerBar();
+      });
+      document.getElementById('detail-grid').addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const item = e.target.closest('.detail-item[data-sticker-idx]');
+        if (!item) return;
+        e.preventDefault();
+        const sIdx = Number(item.getAttribute('data-sticker-idx'));
+        if (!Number.isInteger(sIdx) || sIdx < 0) return;
+        selectedStickerIdx = selectedStickerIdx === sIdx ? -1 : sIdx;
+        syncSingleStickerBar();
+      });
+      document.getElementById('ss-close-btn').onclick = () => {
+        selectedStickerIdx = -1;
+        syncSingleStickerBar();
+        document.querySelectorAll('#detail-grid .detail-item.selected').forEach((el) => el.classList.remove('selected'));
+      };
+      document.getElementById('ss-copy-btn').onclick = async () => {
+        const p = activeDetailIdx >= 0 ? packs[activeDetailIdx] : null;
+        const s = (selectedStickerIdx >= 0 && selectedStickerIdx < activeDetailStickers.length) ? activeDetailStickers[selectedStickerIdx] : null;
+        if (!p || !s) return;
+        const json = buildSingleStickerPackJson(p, s, isEn);
+        if (!json) return;
+        try {
+          await navigator.clipboard.writeText(json);
+          recordPackUse(p.id);
+          showToast(isEn ? 'Single sticker code copied!' : 'Tek çıkartma kodu kopyalandı!');
+        } catch {
+          showToast(isEn ? 'Copy failed — try JSON download.' : 'Kopyalanamadı — JSON indirmeyi deneyin.');
+        }
+      };
+      document.getElementById('ss-json-btn').onclick = () => {
+        const p = activeDetailIdx >= 0 ? packs[activeDetailIdx] : null;
+        const s = (selectedStickerIdx >= 0 && selectedStickerIdx < activeDetailStickers.length) ? activeDetailStickers[selectedStickerIdx] : null;
+        if (!p || !s) return;
+        const json = buildSingleStickerPackJson(p, s, isEn);
+        if (!json) return;
+        triggerDownload(sanitizeFilename(s.id || s.label || 'sticker'), json);
+        recordPackUse(p.id);
+        showToast(isEn ? 'Single sticker JSON downloaded!' : 'Tek çıkartma JSON indirildi!');
+      };
+      document.getElementById('ss-raw-btn').onclick = () => {
+        const p = activeDetailIdx >= 0 ? packs[activeDetailIdx] : null;
+        const s = (selectedStickerIdx >= 0 && selectedStickerIdx < activeDetailStickers.length) ? activeDetailStickers[selectedStickerIdx] : null;
+        if (!p || !s) return;
+        downloadRawStickerFile(s);
+        recordPackUse(p.id);
+        showToast(isEn ? 'Sticker file downloaded!' : 'Çıkartma dosyası indirildi!');
+      };
       document.querySelectorAll('.paper-chip[data-paper]').forEach((btn) => {
         btn.onclick = () => applyPaperPreview(btn.getAttribute('data-paper'));
       });
-      document.getElementById('lang-btn').onclick = () => { isEn = !isEn; render(); };
+      document.getElementById('lang-btn').onclick = () => { isEn = !isEn; render(); syncDetailEngageButtons(); syncSingleStickerBar(); };
       document.getElementById('submit-open-btn').onclick = () => document.getElementById('submit-dialog').showModal();
       document.getElementById('dlg-cancel').onclick = () => document.getElementById('submit-dialog').close();
-      document.getElementById('detail-close').onclick = () => document.getElementById('pack-detail-dialog').close();
+      document.getElementById('detail-close').onclick = () => {
+        selectedStickerIdx = -1;
+        syncSingleStickerBar();
+        document.getElementById('pack-detail-dialog').close();
+      };
       document.getElementById('detail-copy-btn').onclick = () => { if (activeDetailIdx >= 0) copyPack(activeDetailIdx); };
       document.getElementById('detail-download-btn').onclick = () => { if (activeDetailIdx >= 0) downloadPack(activeDetailIdx); };
       document.getElementById('pack-search').oninput = (e) => {
@@ -1836,6 +2395,16 @@ SOFTWARE.`;
           copyPackDeepLink(linkBtn.getAttribute('data-id'));
           return;
         }
+        const likeBtn = e.target.closest('button[data-action="like"][data-id]');
+        if (likeBtn) {
+          togglePackLike(likeBtn.getAttribute('data-id'));
+          return;
+        }
+        const favBtn = e.target.closest('button[data-action="fav"][data-id]');
+        if (favBtn) {
+          togglePackFavorite(favBtn.getAttribute('data-id'));
+          return;
+        }
         const previewEl = e.target.closest('[data-action="preview"][data-idx]');
         if (!previewEl) return;
         e.preventDefault();
@@ -1868,6 +2437,16 @@ SOFTWARE.`;
           copyPackDeepLink(linkBtn.getAttribute('data-id'));
           return;
         }
+        const likeBtn = e.target.closest('button[data-action="like"][data-id]');
+        if (likeBtn) {
+          togglePackLike(likeBtn.getAttribute('data-id'));
+          return;
+        }
+        const favBtn = e.target.closest('button[data-action="fav"][data-id]');
+        if (favBtn) {
+          togglePackFavorite(favBtn.getAttribute('data-id'));
+          return;
+        }
         const previewEl = e.target.closest('[data-action="preview"][data-idx]');
         if (previewEl) {
           const pIdx = Number(previewEl.getAttribute('data-idx'));
@@ -1886,6 +2465,7 @@ SOFTWARE.`;
       });
 
       render();
+      loadStoreStats();
       loadCatalog().finally(() => {
         maybeLoadPreviewBanner();
         const params = new URLSearchParams(window.location.search);

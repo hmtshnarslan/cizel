@@ -829,6 +829,82 @@
     /* Language switching */
     html[data-lang="tr"] .lang-en { display: none !important; }
     html[data-lang="en"] .lang-tr { display: none !important; }
+
+    /* Dismissible Sticker Store Announcement */
+    .store-banner-wrap {
+      padding: 14px 20px 0;
+    }
+    .store-banner {
+      max-width: 1020px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.4;
+      box-shadow: var(--shadow-sm);
+    }
+    .store-banner[hidden] { display: none !important; }
+    .store-banner-text {
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .store-banner-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .store-banner-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .store-banner-link:hover { background: var(--btn-hover); }
+    .store-banner-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .store-banner-close:hover { color: var(--text); border-color: var(--gold-border); }
+    @media (max-width: 640px) {
+      .store-banner-wrap { padding: 10px 14px 0; }
+      .store-banner {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px 12px;
+        font-size: 0.82rem;
+      }
+      .store-banner-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
   </style>
 </head>
 <body>
@@ -856,6 +932,22 @@
       </div>
     </div>
   </header>
+
+  <div class="store-banner-wrap">
+    <div class="store-banner" id="store-banner" role="region" aria-label="Çıkartma Mağazası Duyurusu">
+      <div class="store-banner-text">
+        <span class="lang-tr">✨ <strong>Yeni:</strong> Çıkartma Mağazası yenilendi — 36+ ücretsiz paket, YZ ile tek çıkartma üretimi ve beğeni sıralaması</span>
+        <span class="lang-en">✨ <strong>New:</strong> Sticker Store refreshed — 36+ free packs, AI single-sticker generator &amp; popularity sorting</span>
+      </div>
+      <div class="store-banner-actions">
+        <a class="store-banner-link" href="./stickers.html">
+          <span class="lang-tr">Keşfet →</span>
+          <span class="lang-en">Explore →</span>
+        </a>
+        <button type="button" class="store-banner-close" id="dismiss-store-banner" aria-label="Duyuruyu kapat">&times;</button>
+      </div>
+    </div>
+  </div>
 
   <main id="top">
     <!-- Hero -->
@@ -1538,6 +1630,21 @@
           }).catch(function () {});
         });
       });
+
+      // Optional dismissible Sticker Store announcement banner
+      try {
+        var storeBanner = document.getElementById('store-banner');
+        var dismissBannerBtn = document.getElementById('dismiss-store-banner');
+        if (storeBanner && localStorage.getItem('cizel_home_store_banner_v2') === '1') {
+          storeBanner.hidden = true;
+        }
+        if (storeBanner && dismissBannerBtn) {
+          dismissBannerBtn.addEventListener('click', function () {
+            storeBanner.hidden = true;
+            try { localStorage.setItem('cizel_home_store_banner_v2', '1'); } catch (_) {}
+          });
+        }
+      } catch (_) {}
 
       // Optional progressive enhancement: sync newer GitHub Releases automatically
       function esc(s) {
