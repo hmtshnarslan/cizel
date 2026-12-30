@@ -58,6 +58,51 @@
   ],
   "packs": [
     {
+      "id": "microelectronics",
+      "category": "engineering",
+      "nameTr": "Microelectronics",
+      "nameEn": "Microelectronics",
+      "author": "hmtshnarslan",
+      "descTr": "16 stickers in Minimal Line style",
+      "descEn": "16 stickers in Minimal Line style",
+      "stickerCount": 16,
+      "format": "svg",
+      "sizeKb": 15,
+      "file": "./packs/microelectronics.json",
+      "previewStickers": [
+        {
+          "id": "resistor_axial",
+          "label": "Axial Resistor",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"24\" y1=\"128\" x2=\"76\" y2=\"128\"/><line x1=\"180\" y1=\"128\" x2=\"232\" y2=\"128\"/><rect x=\"76\" y=\"92\" width=\"104\" height=\"72\" rx=\"16\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"24\" y1=\"128\" x2=\"76\" y2=\"128\"/><line x1=\"180\" y1=\"128\" x2=\"232\" y2=\"128\"/><rect x=\"76\" y=\"92\" width=\"104\" height=\"72\" rx=\"16\" fill=\"#f59e0b\"/><line x1=\"102\" y1=\"92\" x2=\"102\" y2=\"164\" stroke=\"#dc2626\" stroke-width=\"7\"/><line x1=\"128\" y1=\"92\" x2=\"128\" y2=\"164\" stroke=\"#1d4ed8\" stroke-width=\"7\"/><line x1=\"154\" y1=\"92\" x2=\"154\" y2=\"164\" stroke=\"#eab308\" stroke-width=\"7\"/></g></svg>"
+        },
+        {
+          "id": "capacitor_ceramic",
+          "label": "Ceramic Cap",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"104\" y1=\"24\" x2=\"104\" y2=\"96\"/><line x1=\"152\" y1=\"24\" x2=\"152\" y2=\"96\"/><ellipse cx=\"128\" cy=\"148\" rx=\"56\" ry=\"64\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"104\" y1=\"24\" x2=\"104\" y2=\"96\"/><line x1=\"152\" y1=\"24\" x2=\"152\" y2=\"96\"/><ellipse cx=\"128\" cy=\"148\" rx=\"56\" ry=\"64\" fill=\"#fbbf24\"/><circle cx=\"128\" cy=\"148\" r=\"10\" fill=\"#18181b\"/></g></svg>"
+        },
+        {
+          "id": "capacitor_electrolytic",
+          "label": "Electrolytic Cap",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"96\" y1=\"196\" x2=\"96\" y2=\"232\"/><line x1=\"160\" y1=\"196\" x2=\"160\" y2=\"232\"/><rect x=\"68\" y=\"48\" width=\"120\" height=\"148\" rx=\"16\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"96\" y1=\"196\" x2=\"96\" y2=\"232\"/><line x1=\"160\" y1=\"196\" x2=\"160\" y2=\"232\"/><rect x=\"68\" y=\"48\" width=\"120\" height=\"148\" rx=\"16\" fill=\"#3b82f6\"/><rect x=\"148\" y=\"48\" width=\"40\" height=\"148\" rx=\"8\" fill=\"#e2e8f0\"/><line x1=\"168\" y1=\"76\" x2=\"168\" y2=\"104\" stroke=\"#18181b\" stroke-width=\"5\"/><line x1=\"154\" y1=\"90\" x2=\"182\" y2=\"90\" stroke=\"#18181b\" stroke-width=\"5\"/></g></svg>"
+        },
+        {
+          "id": "inductor_toroid",
+          "label": "Toroid Inductor",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"18\" stroke-linecap=\"round\" fill=\"none\"><circle cx=\"128\" cy=\"128\" r=\"76\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" fill=\"none\"><circle cx=\"128\" cy=\"128\" r=\"76\" fill=\"#e2e8f0\"/><circle cx=\"128\" cy=\"128\" r=\"36\" fill=\"#ffffff\"/></g><g stroke=\"#d97706\" stroke-width=\"8\" stroke-linecap=\"round\" fill=\"none\"><path d=\"M 64 92 L 100 108\"/><path d=\"M 52 128 L 92 128\"/><path d=\"M 64 164 L 100 148\"/><path d=\"M 156 108 L 192 92\"/><path d=\"M 164 128 L 204 128\"/><path d=\"M 156 148 L 192 164\"/><path d=\"M 92 56 L 108 94\"/><path d=\"M 148 94 L 164 56\"/></g></svg>"
+        },
+        {
+          "id": "diode_led",
+          "label": "LED Diode",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"100\" y1=\"168\" x2=\"100\" y2=\"232\"/><line x1=\"156\" y1=\"168\" x2=\"156\" y2=\"232\"/><path d=\"M 68 168 L 68 116 A 60 60 0 0 1 188 116 L 188 168 Z\"/><line x1=\"176\" y1=\"48\" x2=\"206\" y2=\"28\"/><line x1=\"196\" y1=\"66\" x2=\"226\" y2=\"46\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"100\" y1=\"168\" x2=\"100\" y2=\"232\"/><line x1=\"156\" y1=\"168\" x2=\"156\" y2=\"232\"/><path d=\"M 68 168 L 68 116 A 60 60 0 0 1 188 116 L 188 168 Z\" fill=\"#ef4444\"/><line x1=\"176\" y1=\"48\" x2=\"206\" y2=\"28\" stroke=\"#f59e0b\"/><line x1=\"196\" y1=\"66\" x2=\"226\" y2=\"46\" stroke=\"#f59e0b\"/></g></svg>"
+        },
+        {
+          "id": "ic_dip_chip",
+          "label": "DIP IC Chip",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke=\"#ffffff\" stroke-width=\"16\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><rect x=\"64\" y=\"48\" width=\"128\" height=\"160\" rx=\"10\"/><line x1=\"32\" y1=\"76\" x2=\"64\" y2=\"76\"/><line x1=\"32\" y1=\"112\" x2=\"64\" y2=\"112\"/><line x1=\"32\" y1=\"148\" x2=\"64\" y2=\"148\"/><line x1=\"32\" y1=\"184\" x2=\"64\" y2=\"184\"/><line x1=\"192\" y1=\"76\" x2=\"224\" y2=\"76\"/><line x1=\"192\" y1=\"112\" x2=\"224\" y2=\"112\"/><line x1=\"192\" y1=\"148\" x2=\"224\" y2=\"148\"/><line x1=\"192\" y1=\"184\" x2=\"224\" y2=\"184\"/></g><g stroke=\"#18181b\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" fill=\"none\"><line x1=\"32\" y1=\"76\" x2=\"64\" y2=\"76\"/><line x1=\"32\" y1=\"112\" x2=\"64\" y2=\"112\"/><line x1=\"32\" y1=\"148\" x2=\"64\" y2=\"148\"/><line x1=\"32\" y1=\"184\" x2=\"64\" y2=\"184\"/><line x1=\"192\" y1=\"76\" x2=\"224\" y2=\"76\"/><line x1=\"192\" y1=\"112\" x2=\"224\" y2=\"112\"/><line x1=\"192\" y1=\"148\" x2=\"224\" y2=\"148\"/><line x1=\"192\" y1=\"184\" x2=\"224\" y2=\"184\"/><rect x=\"64\" y=\"48\" width=\"128\" height=\"160\" rx=\"10\" fill=\"#27272a\"/><path d=\"M 110 48 A 18 18 0 0 0 146 48\" fill=\"#ffffff\"/><circle cx=\"92\" cy=\"80\" r=\"8\" fill=\"#a1a1aa\" stroke=\"none\"/></g></svg>"
+        }
+      ]
+    },
+    {
       "id": "fizyolojik_psikoloji_snu1",
       "category": "psychology",
       "nameTr": "Fizyolojik Psikoloji",
