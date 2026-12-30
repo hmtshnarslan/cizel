@@ -6,8 +6,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
   <title>Neden Çizel? — Dürüst, Çevrimdışı ve Reklamsız</title>
   <meta name="description" content="Çizel'i diğer not uygulamalarından gerçekten ayıran yönler: canlı PDF alıntısı, Bilgi Evreni, çevrimdışı Office desteği, aboneliksiz ve reklamsız yapı.">
-  <meta name="theme-color" content="#0D1016">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#0D1016">
   <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Çizel">
+  <meta property="og:title" content="Neden Çizel? — Dürüst, Çevrimdışı ve Reklamsız">
+  <meta property="og:description" content="Canlı PDF alıntısı, Bilgi Evreni, çevrimdışı Office desteği ve aboneliksiz not deneyimi.">
+  <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
   <style>
     :root {
       color-scheme: light;
@@ -22,9 +30,9 @@
       --btn-bg: #2B4BC8;
       --btn-hover: #213BA6;
       --btn-fg: #FFFFFF;
-      --gold: #9A6D1F;
-      --gold-soft: rgba(154, 109, 31, 0.11);
-      --gold-border: rgba(154, 109, 31, 0.30);
+      --gold: #7C5312;
+      --gold-soft: rgba(124, 83, 18, 0.10);
+      --gold-border: rgba(124, 83, 18, 0.30);
       --border: #E5DEC9;
       --header-bg: rgba(250, 247, 240, 0.88);
       --shadow-sm: 0 6px 18px rgba(22, 24, 31, 0.05);
@@ -106,9 +114,10 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
+      overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(920px 520px at 85% -8%, var(--glow-a), transparent 62%),
@@ -118,6 +127,10 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
+    :is(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    section[id], #trademarks { scroll-margin-top: 82px; }
+    h1, h2, h3 { text-wrap: balance; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     a { color: inherit; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -160,14 +173,20 @@
       padding: 6px 11px; border-radius: 999px; transition: background 0.15s, color 0.15s;
     }
     .nav-links a:hover, .nav-links a.active { background: var(--pill-bg); color: var(--text); }
-    @media (min-width: 780px) { .nav-links { display: flex; } }
+    @media (min-width: 720px) { .nav-links { display: flex; } .menu-btn { display: none; } }
+    .header-theme-btn {
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .header-theme-btn:hover { border-color: var(--gold-border); }
     .lang-switch {
       display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
       background: var(--card); overflow: hidden; flex-shrink: 0;
     }
     .lang-switch button {
       border: 0; background: transparent; color: var(--muted);
-      padding: 6px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      min-width: 40px; min-height: 40px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
     .lang-switch button.active { background: var(--btn-bg); color: var(--btn-fg); }
 
@@ -181,17 +200,18 @@
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
       width: min(300px, 84vw); background: var(--card); border-right: 1px solid var(--border);
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.24);
-      transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-104%); visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto;
     }
-    .site-drawer.open { transform: translateX(0); }
+    .site-drawer.open { transform: translateX(0); visibility: visible; }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
       padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .drawer-close {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-soft); color: var(--text); font-size: 1.2rem; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--text); font-size: 1.35rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .drawer-section-title {
@@ -206,6 +226,7 @@
     }
     .drawer-nav a:hover { background: var(--pill-bg); }
     .drawer-nav a.active { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .drawer-nav a svg { flex-shrink: 0; opacity: 0.86; }
     .drawer-footer {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
@@ -266,11 +287,13 @@
       text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
     }
     .demo-head h2 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.65rem); letter-spacing: -0.02em; }
-    .demo-desc { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; max-width: 640px; }
-    .demo-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .demo-desc { margin: 6px 0 0; color: var(--muted); font-size: 0.94rem; max-width: 58ch; }
+    .demo-controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+    .ctrl-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .ctrl-lbl { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-right: 2px; }
     .pill-btn {
       border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
-      border-radius: 999px; padding: 7px 13px; font-size: 0.82rem; font-weight: 700;
+      border-radius: 999px; min-height: 40px; min-width: 40px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700;
       cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s;
     }
     .pill-btn:hover { border-color: var(--accent); }
@@ -279,27 +302,24 @@
     /* Demo 1: Live PDF Region Embed */
     .live-stage {
       display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center;
-      padding: 18px; border-radius: 18px; background: var(--card-soft); border: 1px solid var(--border);
+      padding: 18px; border-radius: 18px; background: var(--card-soft); border: 0;
     }
     @media (max-width: 720px) {
       .live-stage { grid-template-columns: 1fr; }
-      .sync-connector { transform: rotate(90deg); margin: 0 auto; }
+      .sync-connector { flex-direction: row; justify-content: center; gap: 8px; }
+      .sync-pulse { width: 8px; height: 28px; }
     }
     .mini-doc {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px; box-shadow: var(--shadow-sm); position: relative;
+      padding: 14px; position: relative;
     }
     .mini-doc-title {
       font-size: 0.74rem; font-weight: 800; color: var(--muted); text-transform: uppercase;
       letter-spacing: 0.06em; margin-bottom: 10px; display: flex; justify-content: space-between;
     }
     .crop-box {
-      border: 2px dashed #38D9A9; background: rgba(56, 217, 169, 0.08);
+      border: 2px dashed #12b886; background: rgba(56, 217, 169, 0.08);
       border-radius: 10px; padding: 10px; position: relative;
-    }
-    .formula-text {
-      font-family: ui-serif, Georgia, serif; font-weight: 700; font-size: 1.05rem;
-      text-align: center; color: var(--text); letter-spacing: 0.01em;
     }
     .doc-line { height: 7px; border-radius: 4px; background: var(--border); margin-top: 8px; }
     .doc-line.short { width: 65%; }
@@ -309,7 +329,7 @@
     .live-stage.annotated .live-ink-overlay { opacity: 1; }
     .sync-connector {
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      color: #12b886; font-size: 0.72rem; font-weight: 800;
+      color: var(--ok-text); font-size: 0.76rem; font-weight: 800;
     }
     .sync-pulse {
       width: 44px; height: 8px; border-radius: 999px;
@@ -337,24 +357,25 @@
     }
     .uni-physics-canvas { width: 100%; height: 290px; display: block; cursor: grab; touch-action: none; }
     .uni-physics-canvas:active { cursor: grabbing; }
-    .uni-drag-hint {
-      position: absolute; left: 12px; bottom: 10px; pointer-events: none;
-      font-size: 0.72rem; font-weight: 700; color: rgba(235, 240, 250, 0.74);
-      background: rgba(14, 18, 27, 0.72); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 999px; padding: 3px 10px;
+    .uni-meta-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 6px 12px; padding: 8px 14px 10px;
+      border-top: 1px solid rgba(255,255,255,0.08); background: rgba(14,18,27,0.72);
     }
-    .uni-legend {
-      position: absolute; right: 12px; bottom: 10px; pointer-events: none;
-      font-size: 0.7rem; font-weight: 700; color: rgba(235, 240, 250, 0.78);
-      background: rgba(14, 18, 27, 0.76); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 999px; padding: 3px 10px; white-space: nowrap;
-    }
+    .uni-drag-hint { font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.78); }
+    .uni-legend { font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.84); white-space: nowrap; }
     .why-ink-canvas { width: 100%; max-width: 440px; height: 112px; display: block; }
     .fn-ref {
-      font-size: 0.68em; vertical-align: super; opacity: 0.76; text-decoration: none;
-      margin-left: 1px; font-weight: 700; color: var(--gold);
+      font-size: 0.72em; vertical-align: super; text-decoration: none;
+      margin-left: 2px; padding: 2px; font-weight: 700; color: var(--gold);
     }
-    .fn-ref:hover { opacity: 1; text-decoration: underline; }
+    .fn-ref:hover { text-decoration: underline; }
+    .closing-cta {
+      margin-top: 10px; padding: 28px 24px; border-radius: 22px; text-align: center;
+      background: var(--card); border: 1px solid var(--gold-border); box-shadow: var(--shadow-sm);
+    }
+    .closing-cta h2 { margin: 0 0 8px; font-size: 1.4rem; }
+    .closing-cta p { margin: 0 auto 18px; max-width: 520px; color: var(--muted); font-size: 0.94rem; }
     .trademarks-block {
       max-width: 780px; margin: 14px auto 0; padding-top: 12px;
       border-top: 1px solid var(--border);
@@ -364,22 +385,13 @@
 
     /* Demo 3: Paper Feel & 4-Edge Dock */
     .paper-stage {
-      border-radius: 18px; border: 1px solid var(--border); padding: 18px;
-      position: relative; min-height: 210px; display: flex; align-items: center; justify-content: center;
+      border-radius: 18px; border: 1px solid var(--border); padding: 48px 52px;
+      position: relative; min-height: 220px; display: flex; align-items: center; justify-content: center;
       transition: background 0.3s ease, color 0.3s ease;
     }
     .paper-stage[data-paper="light"] { background: #FFFFFF; color: #16181F; }
     .paper-stage[data-paper="warm"] { background: #F5EBD4; color: #3D311E; border-color: #DAC69E; }
     .paper-stage[data-paper="dark"] { background: #141923; color: #F1F5F9; border-color: #2A3242; }
-    .stroke-anim {
-      stroke-dasharray: 420; stroke-dashoffset: 420;
-      animation: drawStroke 4.2s ease-in-out infinite;
-    }
-    @keyframes drawStroke {
-      0%, 8% { stroke-dashoffset: 420; }
-      52%, 82% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 420; }
-    }
     @keyframes arrowFlow {
       0%, 100% { transform: translateX(0); opacity: 0.55; }
       50% { transform: translateX(4px); opacity: 1; }
@@ -399,8 +411,8 @@
     .f-arrow { display: inline-block; animation: arrowFlow 2.2s ease-in-out infinite; }
     .f-chip.ok { animation: okGlow 3.6s ease-in-out infinite; }
     html.has-reveal .reveal {
-      opacity: 0; transform: translateY(14px);
-      transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0; transform: translateY(10px);
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     html.has-reveal .reveal.is-visible { opacity: 1; transform: none; }
     .demo-dock {
@@ -431,13 +443,27 @@
     .f-arrow { color: var(--gold); font-weight: 800; }
 
     /* Comparison Table */
-    .compare-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--border); }
-    table.compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 560px; }
+    .compare-wrap { border-radius: 16px; border: 1px solid var(--border); overflow: hidden; }
+    table.compare { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     table.compare th, table.compare td {
       padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border);
     }
     table.compare thead th { background: var(--card-soft); font-weight: 800; font-size: 0.85rem; }
     table.compare tbody tr:last-child td { border-bottom: 0; }
+    @media (max-width: 640px) {
+      table.compare thead { display: none; }
+      table.compare, table.compare tbody, table.compare tr, table.compare td, table.compare th { display: block; width: 100%; }
+      table.compare tr { border-bottom: 1px solid var(--border); padding: 10px 14px; }
+      table.compare tbody tr:last-child { border-bottom: 0; }
+      table.compare td, table.compare th { border-bottom: 0; padding: 4px 0; }
+      table.compare td[data-label-tr]::before {
+        content: attr(data-label-tr) ": ";
+        font-weight: 700; color: var(--text);
+      }
+      html[data-lang="en"] table.compare td[data-label-en]::before {
+        content: attr(data-label-en) ": ";
+      }
+    }
     .honest-box {
       margin-top: 16px; padding: 18px 20px; border-radius: 16px;
       background: var(--warn-bg); border: 1px solid var(--warn-border);
@@ -451,16 +477,16 @@
       text-align: center; color: var(--muted); font-size: 0.88rem;
     }
     .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-bottom: 12px; }
-    .footer-links a { text-decoration: none; font-weight: 650; color: var(--text); }
+    .footer-links a { text-decoration: none; font-weight: 650; color: var(--text); padding: 6px 4px; }
     .footer-links a:hover { color: var(--accent); }
 
     html[data-lang="tr"] .lang-en { display: none !important; }
     html[data-lang="en"] .lang-tr { display: none !important; }
 
     @media (prefers-reduced-motion: reduce) {
-      .sync-pulse::after, .stroke-anim, .hero .eyebrow, .hero h1, .hero-sub, .cta-row, .f-arrow, .f-chip.ok { animation: none !important; }
-      .stroke-anim { stroke-dashoffset: 0 !important; }
-      .u-node, .demo-dock, .live-ink-overlay { transition: none !important; }
+      html { scroll-behavior: auto; }
+      .sync-pulse::after, .hero .eyebrow, .hero h1, .hero-sub, .cta-row, .f-arrow, .f-chip.ok { animation: none !important; }
+      .demo-dock, .live-ink-overlay { transition: none !important; }
       html.has-reveal .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
   </style>
@@ -469,62 +495,89 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-left">
-        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="site-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" data-aria-tr="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <a class="brand" href="./index.html">
-          <img src="./assets/icon.png" alt="Çizel">
+          <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
           <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
         </a>
       </div>
       <div class="header-right">
-        <nav class="nav-links" aria-label="Menü">
+        <nav class="nav-links" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation">
           <a href="./index.html"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span></a>
           <a href="./why-cizel.html" class="active" aria-current="page"><span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
           <a href="./stickers.html"><span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
           <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Dil / Language">
-          <button type="button" data-set-lang="tr" class="active">TR</button>
-          <button type="button" data-set-lang="en">EN</button>
+        <button type="button" class="header-theme-btn" id="header-theme-btn" aria-label="Tema: Sistem" title="Tema değiştir">
+          <svg id="header-theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
   </header>
 
   <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
-  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true">
+  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" data-aria-tr="Site Menüsü" data-aria-en="Site Menu" aria-hidden="true" inert>
     <div class="drawer-head">
       <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" alt="Çizel">
+        <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
         <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
       </a>
-      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
     </div>
     <div class="drawer-section-title"><span class="lang-tr">Sayfalar</span><span class="lang-en">Pages</span></div>
     <nav class="drawer-nav">
-      <a href="./index.html">🏠 <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span></a>
-      <a href="./why-cizel.html" class="active" aria-current="page">✨ <span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
-      <a href="./stickers.html">🧩 <span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
-      <a href="./privacy-policy.html">🔒 <span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+      <a href="./index.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span>
+      </a>
+      <a href="./why-cizel.html" class="active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span>
+      </a>
+      <a href="./stickers.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span>
+      </a>
+      <a href="./privacy-policy.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span>
+      </a>
     </nav>
     <div class="drawer-section-title"><span class="lang-tr">Hızlı Erişim</span><span class="lang-en">Quick Jump</span></div>
     <nav class="drawer-nav">
-      <a href="./index.html#universe">🌌 <span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span></a>
-      <a href="./index.html#screenshots">🖼️ <span class="lang-tr">Ekran Görüntüleri</span><span class="lang-en">Screenshots</span></a>
-      <a href="./index.html#features">⭐ <span class="lang-tr">Öne Çıkan Özellikler</span><span class="lang-en">Highlights</span></a>
-      <a href="./index.html#releases">📦 <span class="lang-tr">Sürümler &amp; APK</span><span class="lang-en">Releases &amp; APK</span></a>
+      <a href="./index.html#universe">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+        <span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span>
+      </a>
+      <a href="./index.html#screenshots">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span class="lang-tr">Ekran Görüntüleri</span><span class="lang-en">Screenshots</span>
+      </a>
+      <a href="./index.html#features">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
+        <span class="lang-tr">Öne Çıkan Özellikler</span><span class="lang-en">Highlights</span>
+      </a>
+      <a href="./index.html#releases">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <span class="lang-tr">Sürümler &amp; APK</span><span class="lang-en">Releases &amp; APK</span>
+      </a>
     </nav>
     <div class="drawer-footer">
       <div class="drawer-pref-row">
         <span class="lang-tr">Tema</span><span class="lang-en">Theme</span>
-        <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">◐ Sistem</button>
+        <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">Sistem</button>
       </div>
       <div class="drawer-pref-row">
         <span class="lang-tr">Dil</span><span class="lang-en">Language</span>
-        <div class="lang-switch" role="group">
-          <button type="button" data-set-lang="tr" class="active">TR</button>
-          <button type="button" data-set-lang="en">EN</button>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
@@ -568,7 +621,7 @@
               <span class="lang-en">When you paste a formula from a textbook into your summary notebook, the link stays alive. Annotate the source PDF later and every embed updates automatically; double-tap jumps straight back.</span>
             </p>
           </div>
-          <button type="button" class="btn-primary" id="demo-live-toggle">
+          <button type="button" class="btn-secondary" id="demo-live-toggle" aria-pressed="false">
             <span class="lang-tr">Kaynak PDF&#39;e Not Ekle</span>
             <span class="lang-en">Annotate Source PDF</span>
           </button>
@@ -579,12 +632,12 @@
               <span><span class="lang-tr">Kaynak PDF &bull; Sf. 42</span><span class="lang-en">Source PDF &bull; p. 42</span></span>
             </div>
             <div class="crop-box">
-              <svg viewBox="0 0 220 62" width="100%" aria-hidden="true">
-                <text x="16" y="34" fill="currentColor" font-family="Georgia, serif" font-size="20" font-weight="700">E = mc² + p²c²</text>
+              <svg viewBox="0 0 240 62" width="100%" aria-hidden="true">
+                <text x="14" y="34" fill="currentColor" font-family="Georgia, serif" font-size="18" font-weight="700">E² = (mc²)² + (pc)²</text>
                 <g class="live-ink-overlay">
-                  <rect x="10" y="16" width="152" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
-                  <path d="M14 48 Q68 58 148 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-                  <text x="168" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
+                  <rect x="8" y="16" width="174" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
+                  <path d="M12 48 Q74 58 168 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+                  <text x="188" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
                 </g>
               </svg>
             </div>
@@ -602,12 +655,12 @@
             </div>
             <div class="doc-line short" style="margin-top:0;margin-bottom:8px;"></div>
             <div class="crop-box">
-              <svg viewBox="0 0 220 62" width="100%" aria-hidden="true">
-                <text x="16" y="34" fill="currentColor" font-family="Georgia, serif" font-size="20" font-weight="700">E = mc² + p²c²</text>
+              <svg viewBox="0 0 240 62" width="100%" aria-hidden="true">
+                <text x="14" y="34" fill="currentColor" font-family="Georgia, serif" font-size="18" font-weight="700">E² = (mc²)² + (pc)²</text>
                 <g class="live-ink-overlay">
-                  <rect x="10" y="16" width="152" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
-                  <path d="M14 48 Q68 58 148 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-                  <text x="168" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
+                  <rect x="8" y="16" width="174" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
+                  <path d="M12 48 Q74 58 168 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+                  <text x="188" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
                 </g>
               </svg>
             </div>
@@ -626,17 +679,20 @@
               <span class="lang-en">Instead of getting lost in deep folder trees, view your PDFs, notebooks, tags, and pins in Constellation, Orbit, or Galaxy views.</span>
             </p>
           </div>
-          <div class="demo-controls" role="group" aria-label="Görünüm modu">
-            <button type="button" class="pill-btn active" data-graph-mode="constellation"><span class="lang-tr">Yıldız Kümesi</span><span class="lang-en">Constellation</span></button>
-            <button type="button" class="pill-btn" data-graph-mode="orbit"><span class="lang-tr">Yörünge</span><span class="lang-en">Orbit</span></button>
-            <button type="button" class="pill-btn" data-graph-mode="galaxy"><span class="lang-tr">Galaksiler</span><span class="lang-en">Galaxies</span></button>
+          <div class="demo-controls" role="group" aria-label="Görünüm modu" data-aria-tr="Görünüm modu" data-aria-en="Layout mode">
+            <button type="button" class="pill-btn active" data-graph-mode="constellation" aria-pressed="true"><span class="lang-tr">Yıldız Kümesi</span><span class="lang-en">Constellation</span></button>
+            <button type="button" class="pill-btn" data-graph-mode="orbit" aria-pressed="false"><span class="lang-tr">Yörünge</span><span class="lang-en">Orbit</span></button>
+            <button type="button" class="pill-btn" data-graph-mode="galaxy" aria-pressed="false"><span class="lang-tr">Galaksiler</span><span class="lang-en">Galaxies</span></button>
           </div>
         </div>
         <div class="universe-stage">
-          <canvas class="uni-physics-canvas" id="why-universe-canvas" aria-label="Etkileşimli Bilgi Evreni fizik demosu"></canvas>
-          <div class="uni-drag-hint"><span class="lang-tr">Düğümleri sürükle</span><span class="lang-en">Drag nodes</span></div>
-          <div class="uni-legend"><span class="lang-tr">● Belge &nbsp; ◆ Etiket &nbsp; ◉ Raptiye</span><span class="lang-en">● Doc &nbsp; ◆ Tag &nbsp; ◉ Pin</span></div>
+          <canvas class="uni-physics-canvas" id="why-universe-canvas" aria-label="Etkileşimli Bilgi Evreni fizik demosu" data-aria-tr="Etkileşimli Bilgi Evreni fizik demosu" data-aria-en="Interactive Knowledge Universe physics demo"></canvas>
+          <div class="uni-meta-bar">
+            <span class="uni-drag-hint"><span class="lang-tr">Düğümleri sürükle</span><span class="lang-en">Drag nodes</span></span>
+            <span class="uni-legend"><span class="lang-tr">● Belge &nbsp; ◆ Etiket &nbsp; ◉ Raptiye</span><span class="lang-en">● Doc &nbsp; ◆ Tag &nbsp; ◉ Pin</span></span>
+          </div>
         </div>
+        <div class="sr-only" id="why-uni-live" aria-live="polite"></div>
       </article>
 
       <!-- Demo 3: Paper Feel & 4-Edge Dock -->
@@ -651,13 +707,19 @@
             </p>
           </div>
           <div class="demo-controls">
-            <button type="button" class="pill-btn active" data-demo-paper="light"><span class="lang-tr">Açık</span><span class="lang-en">Light</span></button>
-            <button type="button" class="pill-btn" data-demo-paper="warm"><span class="lang-tr">Sıcak</span><span class="lang-en">Warm</span></button>
-            <button type="button" class="pill-btn" data-demo-paper="dark"><span class="lang-tr">Koyu</span><span class="lang-en">Dark</span></button>
-            <button type="button" class="pill-btn active" data-demo-dock="bottom">↓</button>
-            <button type="button" class="pill-btn" data-demo-dock="top">↑</button>
-            <button type="button" class="pill-btn" data-demo-dock="left">←</button>
-            <button type="button" class="pill-btn" data-demo-dock="right">→</button>
+            <div class="ctrl-group" role="group" aria-label="Kağıt rengi" data-aria-tr="Kağıt rengi" data-aria-en="Paper mode">
+              <span class="ctrl-lbl"><span class="lang-tr">Kağıt</span><span class="lang-en">Paper</span></span>
+              <button type="button" class="pill-btn active" data-demo-paper="light" aria-pressed="true"><span class="lang-tr">Açık</span><span class="lang-en">Light</span></button>
+              <button type="button" class="pill-btn" data-demo-paper="warm" aria-pressed="false"><span class="lang-tr">Sıcak</span><span class="lang-en">Warm</span></button>
+              <button type="button" class="pill-btn" data-demo-paper="dark" aria-pressed="false"><span class="lang-tr">Koyu</span><span class="lang-en">Dark</span></button>
+            </div>
+            <div class="ctrl-group" role="group" aria-label="Araç çubuğu konumu" data-aria-tr="Araç çubuğu konumu" data-aria-en="Toolbar edge">
+              <span class="ctrl-lbl"><span class="lang-tr">Kenar</span><span class="lang-en">Dock</span></span>
+              <button type="button" class="pill-btn active" data-demo-dock="bottom" aria-pressed="true" aria-label="Alt kenar" data-aria-tr="Alt kenar" data-aria-en="Dock bottom">↓</button>
+              <button type="button" class="pill-btn" data-demo-dock="top" aria-pressed="false" aria-label="Üst kenar" data-aria-tr="Üst kenar" data-aria-en="Dock top">↑</button>
+              <button type="button" class="pill-btn" data-demo-dock="left" aria-pressed="false" aria-label="Sol kenar" data-aria-tr="Sol kenar" data-aria-en="Dock left">←</button>
+              <button type="button" class="pill-btn" data-demo-dock="right" aria-pressed="false" aria-label="Sağ kenar" data-aria-tr="Sağ kenar" data-aria-en="Dock right">→</button>
+            </div>
           </div>
         </div>
         <div class="paper-stage" id="paper-demo-stage" data-paper="light" data-dock="bottom">
@@ -717,38 +779,39 @@
         </div>
         <div class="compare-wrap">
           <table class="compare">
+            <caption class="sr-only"><span class="lang-tr">Çizel ile abonelikli not uygulamalarının karşılaştırması</span><span class="lang-en">Comparison of Cizel vs subscription note apps</span></caption>
             <thead>
               <tr>
-                <th><span class="lang-tr">Özellik</span><span class="lang-en">Feature</span></th>
-                <th><span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span></th>
-                <th><span class="lang-tr">Tipik Abonelikli Not Uygulamaları</span><span class="lang-en">Typical Subscription Note Apps</span></th>
+                <th scope="col"><span class="lang-tr">Özellik</span><span class="lang-en">Feature</span></th>
+                <th scope="col"><span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span></th>
+                <th scope="col"><span class="lang-tr">Tipik Abonelikli Not Uygulamaları</span><span class="lang-en">Typical Subscription Note Apps</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong><span class="lang-tr">Ücret &amp; Reklam</span><span class="lang-en">Pricing &amp; Ads</span></strong></td>
-                <td><span class="lang-tr">Ücretsiz, reklamsız, aboneliksiz</span><span class="lang-en">Free, no ads, no subscription</span></td>
-                <td><span class="lang-tr">Aylık / yıllık ücret veya kilitli özellikler</span><span class="lang-en">Recurring fee or locked features</span></td>
+                <th scope="row"><strong><span class="lang-tr">Ücret &amp; Reklam</span><span class="lang-en">Pricing &amp; Ads</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Ücretsiz, reklamsız, aboneliksiz</span><span class="lang-en">Free, no ads, no subscription</span></td>
+                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Aylık / yıllık ücret veya kilitli özellikler</span><span class="lang-en">Recurring fee or locked features</span></td>
               </tr>
               <tr>
-                <td><strong><span class="lang-tr">Hesap &amp; Gizlilik</span><span class="lang-en">Account &amp; Privacy</span></strong></td>
-                <td><span class="lang-tr">Hesap gerekmez, veri toplanmaz</span><span class="lang-en">No account, zero data collection</span></td>
-                <td><span class="lang-tr">Çoğunlukla hesap ve kullanım analitiği</span><span class="lang-en">Often requires sign-in &amp; analytics</span></td>
+                <th scope="row"><strong><span class="lang-tr">Hesap &amp; Gizlilik</span><span class="lang-en">Account &amp; Privacy</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Hesap gerekmez, veri toplanmaz</span><span class="lang-en">No account, zero data collection</span></td>
+                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Çoğunlukla hesap ve kullanım analitiği</span><span class="lang-en">Often requires sign-in &amp; analytics</span></td>
               </tr>
               <tr>
-                <td><strong><span class="lang-tr">Ofis Belgeleri</span><span class="lang-en">Office Files</span></strong></td>
-                <td><span class="lang-tr">Çevrimdışı PDF, DOCX, PPTX, XLSX</span><span class="lang-en">Offline PDF, DOCX, PPTX, XLSX</span></td>
-                <td><span class="lang-tr">Genellikle PDF ağırlıklı veya bulut dönüşümlü</span><span class="lang-en">Often PDF-only or cloud-converted</span></td>
+                <th scope="row"><strong><span class="lang-tr">Ofis Belgeleri</span><span class="lang-en">Office Files</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Çevrimdışı PDF, DOCX, PPTX, XLSX</span><span class="lang-en">Offline PDF, DOCX, PPTX, XLSX</span></td>
+                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Genellikle PDF ağırlıklı veya bulut dönüşümlü</span><span class="lang-en">Often PDF-only or cloud-converted</span></td>
               </tr>
               <tr>
-                <td><strong><span class="lang-tr">Canlı Alıntı &amp; Bilgi Haritası</span><span class="lang-en">Live Embeds &amp; Map</span></strong></td>
-                <td><span class="lang-tr">Kaynakla eşitlenen alıntılar ve etkileşimli harita</span><span class="lang-en">Auto-refreshing embeds &amp; interactive map</span></td>
-                <td><span class="lang-tr">Çoğunlukla statik kopyala-yapıştır</span><span class="lang-en">Mostly static copy-paste</span></td>
+                <th scope="row"><strong><span class="lang-tr">Canlı Alıntı &amp; Bilgi Haritası</span><span class="lang-en">Live Embeds &amp; Map</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Kaynakla eşitlenen alıntılar ve etkileşimli harita</span><span class="lang-en">Auto-refreshing embeds &amp; interactive map</span></td>
+                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Çoğunlukla statik kopyala-yapıştır</span><span class="lang-en">Mostly static copy-paste</span></td>
               </tr>
               <tr>
-                <td><strong><span class="lang-tr">Yedekleme</span><span class="lang-en">Backups</span></strong></td>
-                <td><span class="lang-tr">Tek dosyalık çevrimdışı <code>.cizelbackup</code></span><span class="lang-en">Single offline <code>.cizelbackup</code> archive</span></td>
-                <td><span class="lang-tr">Kendi bulutuna bağımlı olabiliyor</span><span class="lang-en">Can lock data in proprietary cloud</span></td>
+                <th scope="row"><strong><span class="lang-tr">Yedekleme</span><span class="lang-en">Backups</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Tek dosyalık çevrimdışı <code>.cizelbackup</code></span><span class="lang-en">Single offline <code>.cizelbackup</code> archive</span></td>
+                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Kendi bulutuna bağımlı olabiliyor</span><span class="lang-en">Can lock data in proprietary cloud</span></td>
               </tr>
             </tbody>
           </table>
@@ -765,6 +828,15 @@
           </ul>
         </div>
       </article>
+
+      <section class="closing-cta">
+        <h2><span class="lang-tr">Hazırsan Çizel&#39;i ücretsiz dene</span><span class="lang-en">Ready to try Cizel free?</span></h2>
+        <p><span class="lang-tr">Hesap açmadan indir, ilk PDF&#39;ini saniyeler içinde aç ve reklamsız çalışmaya başla.</span><span class="lang-en">Download with no account, open your first PDF in seconds, and study distraction-free.</span></p>
+        <div class="cta-row">
+          <a class="btn-primary" href="./index.html#releases"><span class="lang-tr">Sürümler &amp; Ücretsiz APK</span><span class="lang-en">Releases &amp; Free APK</span></a>
+          <a class="btn-secondary" href="./privacy-policy.html"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -782,13 +854,11 @@
         <div class="lang-tr">
           <p><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
           <p><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
-          <p><strong>³</strong> GitHub, GitHub, Inc.&#39;in tescilli ticari markasıdır.</p>
           <p>Çizel bağımsız bir uygulamadır; yukarıda adı geçen şirket ve markalarla resmi bir ortaklığı, sponsorluğu veya bağlantısı yoktur.</p>
         </div>
         <div class="lang-en">
           <p><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
           <p><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
-          <p><strong>³</strong> GitHub is a registered trademark of GitHub, Inc.</p>
           <p>Cizel is an independent application and is not officially affiliated with, endorsed by, or sponsored by any of the companies listed above.</p>
         </div>
       </div>
@@ -808,47 +878,78 @@
         return html.getAttribute('data-lang') === 'en' ? 'en' : 'tr';
       }
 
+      var metaThemeColor = document.getElementById('meta-theme-color');
+      var headerThemeBtn = document.getElementById('header-theme-btn');
+      var headerThemeIcon = document.getElementById('header-theme-icon');
+      var themeIcons = {
+        system: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/>',
+        light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      };
+      function syncThemeMeta() {
+        if (!metaThemeColor) return;
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        metaThemeColor.setAttribute('content', (themeMode === 'dark' || (themeMode === 'system' && prefersDark)) ? '#0D1016' : '#FAF7F0');
+      }
       function applyTheme(mode) {
         themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
         if (themeMode === 'system') html.removeAttribute('data-theme');
         else html.setAttribute('data-theme', themeMode);
         try { localStorage.setItem('cizel_store_theme', themeMode); } catch (_) {}
+        var en = getLang() === 'en';
+        var map = { system: en ? 'System' : 'Sistem', light: en ? 'Light' : 'Açık', dark: en ? 'Dark' : 'Koyu' };
         var tBtn = document.getElementById('drawer-theme-btn');
-        if (tBtn) {
-          var en = getLang() === 'en';
-          var map = {
-            system: en ? '◐ System' : '◐ Sistem',
-            light: en ? '☀️ Light' : '☀️ Açık',
-            dark: en ? '🌙 Dark' : '🌙 Koyu'
-          };
-          tBtn.textContent = map[themeMode];
+        if (tBtn) tBtn.textContent = map[themeMode];
+        if (headerThemeBtn) {
+          var lbl = (en ? 'Theme: ' : 'Tema: ') + map[themeMode];
+          headerThemeBtn.setAttribute('aria-label', lbl);
+          headerThemeBtn.setAttribute('title', lbl);
         }
+        if (headerThemeIcon) headerThemeIcon.innerHTML = themeIcons[themeMode] || themeIcons.system;
+        syncThemeMeta();
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeMeta);
+      }
+
+      function syncLiveToggleLabel() {
+        var stage = document.getElementById('live-demo-stage');
+        var btn = document.getElementById('demo-live-toggle');
+        if (!stage || !btn) return;
+        var on = stage.classList.contains('annotated');
+        btn.setAttribute('aria-pressed', String(on));
+        btn.innerHTML = on
+          ? '<span class="lang-tr">Notu Temizle</span><span class="lang-en">Clear Annotation</span>'
+          : '<span class="lang-tr">Kaynak PDF&#39;e Not Ekle</span><span class="lang-en">Annotate Source PDF</span>';
       }
 
       function setLang(lang) {
         var safe = lang === 'en' ? 'en' : 'tr';
+        var en = safe === 'en';
         html.setAttribute('data-lang', safe);
         html.lang = safe;
-        try { localStorage.setItem('cizel_site_lang', safe); } catch (_) {}
+        try {
+          localStorage.setItem('cizel_site_lang', safe);
+          localStorage.setItem('cizel_lang', safe);
+        } catch (_) {}
         document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-set-lang') === safe);
+          var active = b.getAttribute('data-set-lang') === safe;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
         });
-        document.title = safe === 'en'
+        document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach(function (el) {
+          el.setAttribute('aria-label', en ? el.getAttribute('data-aria-en') : el.getAttribute('data-aria-tr'));
+        });
+        document.title = en
           ? 'Why Cizel? — Honest, Offline & Ad-Free'
           : 'Neden Çizel? — Dürüst, Çevrimdışı ve Reklamsız';
-        var nodeLabels = safe === 'en'
-          ? ['Physics', 'Summary', 'Tag', 'Med', 'Note', 'Pin']
-          : ['Fizik', 'Özet', 'Etiket', 'Tıp', 'Not', 'Pin'];
-        nodeLabels.forEach(function (txt, idx) {
-          var el = document.getElementById('ul-' + idx);
-          if (el) el.textContent = txt;
-        });
+        syncLiveToggleLabel();
         applyTheme(themeMode);
       }
 
       var initialLang = 'tr';
       try {
-        var savedLang = localStorage.getItem('cizel_site_lang');
+        var savedLang = localStorage.getItem('cizel_site_lang') || localStorage.getItem('cizel_lang');
         if (savedLang === 'tr' || savedLang === 'en') initialLang = savedLang;
         else initialLang = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
       } catch (_) {}
@@ -857,40 +958,70 @@
       document.querySelectorAll('[data-set-lang]').forEach(function (b) {
         b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
       });
-      var dThemeBtn = document.getElementById('drawer-theme-btn');
-      if (dThemeBtn) {
-        dThemeBtn.addEventListener('click', function () {
-          var next = { system: 'light', light: 'dark', dark: 'system' };
-          applyTheme(next[themeMode] || 'system');
-        });
+      function cycleTheme() {
+        var next = { system: 'light', light: 'dark', dark: 'system' };
+        applyTheme(next[themeMode] || 'system');
       }
+      var dThemeBtn = document.getElementById('drawer-theme-btn');
+      if (dThemeBtn) dThemeBtn.addEventListener('click', cycleTheme);
+      if (headerThemeBtn) headerThemeBtn.addEventListener('click', cycleTheme);
 
-      // Unified Left Drawer
+      // Accessible Left Drawer
       var menuBtn = document.getElementById('nav-menu-btn');
       var drawer = document.getElementById('site-drawer');
       var backdrop = document.getElementById('site-drawer-backdrop');
       var closeBtn = document.getElementById('drawer-close-btn');
+      var drawerOpener = null;
+      function getFocusable(root) {
+        return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter(function (el) { return el.offsetParent !== null; });
+      }
       function setDrawer(open) {
+        if (open) drawerOpener = document.activeElement;
         drawer.classList.toggle('open', open);
         backdrop.classList.toggle('open', open);
         drawer.setAttribute('aria-hidden', String(!open));
         menuBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          drawer.removeAttribute('inert');
+          document.body.style.overflow = 'hidden';
+          setTimeout(function () { closeBtn.focus(); }, 20);
+        } else {
+          drawer.setAttribute('inert', '');
+          document.body.style.overflow = '';
+          if (drawerOpener && typeof drawerOpener.focus === 'function') {
+            drawerOpener.focus();
+            drawerOpener = null;
+          }
+        }
       }
       menuBtn.addEventListener('click', function () { setDrawer(true); });
       closeBtn.addEventListener('click', function () { setDrawer(false); });
       backdrop.addEventListener('click', function () { setDrawer(false); });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+        if (!drawer.classList.contains('open')) return;
+        if (e.key === 'Escape') { setDrawer(false); return; }
+        if (e.key === 'Tab') {
+          var items = getFocusable(drawer);
+          if (!items.length) return;
+          if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
+        }
       });
 
-      // Demo 1: Live PDF Embed Toggle
+      // Demo 1: Live PDF Embed Toggle (label & aria-pressed always synced)
       var liveStage = document.getElementById('live-demo-stage');
       var liveToggle = document.getElementById('demo-live-toggle');
       liveToggle.addEventListener('click', function () {
         liveStage.classList.toggle('annotated');
+        syncLiveToggleLabel();
       });
+      syncLiveToggleLabel();
       if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        setTimeout(function () { liveStage.classList.add('annotated'); }, 900);
+        setTimeout(function () {
+          liveStage.classList.add('annotated');
+          syncLiveToggleLabel();
+        }, 900);
       }
 
       // Demo 2: Interactive Spring-Physics Knowledge Universe
@@ -984,7 +1115,7 @@
                 ctx.beginPath(); ctx.arc(n.x, n.y, 2.2, 0, Math.PI * 2); ctx.fillStyle = '#FFFFFF'; ctx.fill();
               }
             }
-            ctx.font = '650 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            ctx.font = '650 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
             ctx.fillStyle = 'rgba(241, 245, 249, 0.94)';
             ctx.fillText(isEn ? n.en : n.tr, n.x, n.y + n.r + 5);
           });
@@ -1056,13 +1187,30 @@
         uResize();
         uNodes.forEach(function (n, idx) { var t = uTarget(idx); n.x = t.x; n.y = t.y; });
         uDraw();
-        whyUni = { redraw: uDraw, setMode: function (m) { uMode = m; uWake(); } };
+        whyUni = {
+          redraw: uDraw,
+          setMode: function (m) {
+            uMode = m;
+            if (uReduced) {
+              uNodes.forEach(function (n, idx) { var t = uTarget(idx); n.x = t.x; n.y = t.y; n.vx = 0; n.vy = 0; });
+              uDraw();
+            } else {
+              uWake();
+            }
+          }
+        };
       }
+      var whyUniLive = document.getElementById('why-uni-live');
       document.querySelectorAll('[data-graph-mode]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var m = btn.getAttribute('data-graph-mode');
           if (whyUni) whyUni.setMode(m);
-          document.querySelectorAll('[data-graph-mode]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+          document.querySelectorAll('[data-graph-mode]').forEach(function (x) {
+            var active = x === btn;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
+          });
+          if (whyUniLive) whyUniLive.textContent = btn.textContent.trim();
         });
       });
       document.querySelectorAll('[data-set-lang]').forEach(function (b) {
@@ -1117,9 +1265,6 @@
       if (whyInkCanvas) {
         renderWhyInk();
         window.addEventListener('resize', renderWhyInk);
-        document.querySelectorAll('[data-demo-paper]').forEach(function (btn) {
-          btn.addEventListener('click', function () { setTimeout(renderWhyInk, 20); });
-        });
       }
 
       // Demo 3: Paper Color & 4-Edge Dock
@@ -1129,8 +1274,11 @@
           var p = btn.getAttribute('data-demo-paper');
           paperStage.setAttribute('data-paper', p);
           document.querySelectorAll('[data-demo-paper]').forEach(function (x) {
-            x.classList.toggle('active', x === btn);
+            var active = x === btn;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
           });
+          renderWhyInk();
         });
       });
       document.querySelectorAll('[data-demo-dock]').forEach(function (btn) {
@@ -1138,17 +1286,20 @@
           var d = btn.getAttribute('data-demo-dock');
           paperStage.setAttribute('data-dock', d);
           document.querySelectorAll('[data-demo-dock]').forEach(function (x) {
-            x.classList.toggle('active', x === btn);
+            var active = x === btn;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
           });
         });
       });
 
-      // Scroll reveal (never leaves content hidden)
+      // Scroll reveal (fast, never leaves content hidden)
       (function initReveal() {
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var targets = document.querySelectorAll('.reveal');
+        function showAll() { targets.forEach(function (el) { el.classList.add('is-visible'); }); }
         if (reduced || !('IntersectionObserver' in window) || !targets.length) {
-          targets.forEach(function (el) { el.classList.add('is-visible'); });
+          showAll();
           return;
         }
         html.classList.add('has-reveal');
@@ -1159,8 +1310,13 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-        targets.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.01, rootMargin: '80px 0px 0px 0px' });
+        targets.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight + 80) el.classList.add('is-visible');
+          else io.observe(el);
+        });
+        window.addEventListener('hashchange', showAll);
       })();
     })();
   </script>

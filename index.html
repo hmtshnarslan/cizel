@@ -6,7 +6,9 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none';">
   <title>Çizel — Bilgi Evreni, Çevrimdışı PDF, Word &amp; Not Defteri</title>
   <meta name="description" content="Belgelerini etkileşimli yörüngelerde bağla, canlı PDF alıntıları yap ve çevrimdışı çalış. Reklamsız, aboneliksiz PDF, Word, Sunum ve not defteri. S-Pen, M-Pencil ve Android için.">
-  <meta name="theme-color" content="#0D1016">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#0D1016">
   <link rel="icon" type="image/png" href="./assets/icon.png">
   <link rel="apple-touch-icon" href="./assets/icon.png">
 
@@ -38,9 +40,13 @@
       --btn-bg: #2B4BC8;
       --btn-hover: #213BA6;
       --btn-fg: #FFFFFF;
-      --gold: #9A6D1F;
-      --gold-soft: rgba(154, 109, 31, 0.11);
-      --gold-border: rgba(154, 109, 31, 0.30);
+      --gold: #7C5312;
+      --gold-soft: rgba(124, 83, 18, 0.10);
+      --gold-border: rgba(124, 83, 18, 0.30);
+      --fmt-pdf: #B91C1C;
+      --fmt-docx: #1D4ED8;
+      --fmt-pptx: #B45309;
+      --fmt-xlsx: #15803D;
       --border: #E5DEC9;
       --header-bg: rgba(250, 247, 240, 0.86);
       --shadow-sm: 0 6px 18px rgba(22, 24, 31, 0.05);
@@ -70,6 +76,10 @@
         --gold: #E2BE78;
         --gold-soft: rgba(226, 190, 120, 0.12);
         --gold-border: rgba(226, 190, 120, 0.34);
+        --fmt-pdf: #F87171;
+        --fmt-docx: #93C5FD;
+        --fmt-pptx: #FDBA74;
+        --fmt-xlsx: #86EFAC;
         --border: #252C38;
         --header-bg: rgba(13, 16, 22, 0.86);
         --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
@@ -100,6 +110,10 @@
       --gold: #E2BE78;
       --gold-soft: rgba(226, 190, 120, 0.12);
       --gold-border: rgba(226, 190, 120, 0.34);
+      --fmt-pdf: #F87171;
+      --fmt-docx: #93C5FD;
+      --fmt-pptx: #FDBA74;
+      --fmt-xlsx: #86EFAC;
       --border: #252C38;
       --header-bg: rgba(13, 16, 22, 0.86);
       --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
@@ -115,11 +129,11 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; overflow-x: hidden; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
     body {
       margin: 0;
       width: 100%;
-      overflow-x: hidden;
+      overflow-x: clip;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background:
         radial-gradient(960px 560px at 82% -8%, var(--glow-a), transparent 62%),
@@ -128,6 +142,28 @@
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+    }
+
+    :is(a, button, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    section[id], #trademarks, #top {
+      scroll-margin-top: 82px;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     a { color: inherit; }
@@ -207,7 +243,23 @@
     }
     @media (min-width: 720px) {
       .nav-links { display: flex; }
+      .menu-btn { display: none; }
     }
+    .header-theme-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.16s, background 0.16s;
+    }
+    .header-theme-btn:hover { border-color: var(--gold-border); }
     .lang-switch {
       display: inline-flex;
       border: 1px solid var(--border);
@@ -220,6 +272,8 @@
       border: 0;
       background: transparent;
       color: var(--muted);
+      min-width: 40px;
+      min-height: 40px;
       padding: 6px 12px;
       font-size: 0.82rem;
       font-weight: 700;
@@ -233,11 +287,110 @@
 
     /* Hero */
     .hero {
-      padding: 46px 0 34px;
+      padding: 36px 0 30px;
       text-align: center;
     }
-    @media (min-width: 720px) {
-      .hero { padding: 68px 0 46px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy {
+      min-width: 0;
+    }
+    .hero-visual {
+      margin: 0 auto;
+      max-width: 460px;
+      width: 100%;
+    }
+    .hero-shot-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--card);
+      box-shadow: var(--shadow-md);
+      cursor: zoom-in;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .hero-shot-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-border);
+    }
+    .hero-shot-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-shot-cap {
+      margin: 10px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .hero-meta-line {
+      margin: 0 auto 18px;
+      max-width: 680px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 10px;
+    }
+    .hero-meta-line a {
+      color: var(--accent);
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .hero-store-note {
+      margin: 14px auto 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .hero-store-note a {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hero-store-note a:hover { text-decoration: underline; }
+    .download-toast {
+      margin: 10px auto 0;
+      max-width: 640px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+      font-size: 0.85rem;
+      font-weight: 650;
+      text-align: center;
+    }
+    @media (min-width: 900px) {
+      .hero { padding: 54px 0 42px; text-align: left; }
+      .hero-grid {
+        grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+        gap: 36px;
+      }
+      .hero h1, .hero-sub, .hero-meta-line, .cta-group, .trust-row, .hero-store-note, .download-toast {
+        margin-left: 0;
+        margin-right: 0;
+        justify-content: flex-start;
+      }
+      .hero-visual { max-width: 100%; }
+      .install-details { margin-top: 22px; max-width: 100%; }
     }
     .hero-eyebrow {
       display: inline-flex;
@@ -455,13 +608,10 @@
       overflow: hidden;
       border-radius: 26px;
       padding: 28px 22px;
-      background:
-        radial-gradient(620px 360px at 88% 8%, rgba(116, 143, 252, 0.22), transparent 62%),
-        radial-gradient(540px 340px at 10% 92%, rgba(226, 190, 120, 0.16), transparent 64%),
-        #0E121B;
-      border: 1px solid rgba(226, 190, 120, 0.34);
+      background: #0E121B;
+      border: 1px solid rgba(226, 190, 120, 0.30);
       color: #F6F2EA;
-      box-shadow: 0 26px 60px rgba(8, 11, 18, 0.38);
+      box-shadow: 0 22px 48px rgba(8, 11, 18, 0.32);
     }
     @media (min-width: 720px) {
       .universe-showcase { padding: 38px 36px; }
@@ -522,10 +672,10 @@
       .universe-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
     .universe-item {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 16px;
-      padding: 18px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 0;
+      border-radius: 14px;
+      padding: 16px 18px;
     }
     .universe-item h3 {
       margin: 0 0 6px;
@@ -562,8 +712,8 @@
       gap: 8px;
     }
     .icon-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -573,9 +723,11 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s, background 0.15s;
+      font-size: 1.25rem;
+      transition: border-color 0.15s, background 0.15s, opacity 0.15s;
     }
-    .icon-btn:hover { border-color: var(--gold-border); }
+    .icon-btn:hover:not(:disabled) { border-color: var(--gold-border); }
+    .icon-btn:disabled { opacity: 0.38; cursor: not-allowed; }
     .carousel {
       display: flex;
       gap: 16px;
@@ -584,10 +736,37 @@
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scroll-snap-type: x mandatory;
-      scroll-padding-left: 4px;
-      padding: 4px 2px 14px;
+      scroll-padding-left: 0;
+      padding: 4px 0 14px;
       scrollbar-width: thin;
       scrollbar-color: var(--border) transparent;
+    }
+    .carousel-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: width 0.18s ease, background 0.18s ease;
+    }
+    .carousel-dot::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
+    }
+    .carousel-dot.active {
+      width: 24px;
+      background: var(--accent);
     }
     .slide-card {
       flex: 0 0 86%;
@@ -597,12 +776,21 @@
       border-radius: 20px;
       overflow: hidden;
       box-shadow: var(--shadow-md);
-      cursor: zoom-in;
+      margin: 0;
       transition: transform 0.18s, border-color 0.18s;
     }
     .slide-card:hover {
       transform: translateY(-2px);
       border-color: var(--gold-border);
+    }
+    .slide-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: zoom-in;
+      text-align: left;
     }
     @media (min-width: 640px) {
       .slide-card { flex: 0 0 64%; }
@@ -639,33 +827,71 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(7, 9, 13, 0.92);
+      z-index: 120;
+      background: rgba(7, 9, 13, 0.94);
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 12px;
       padding: 20px;
       backdrop-filter: blur(8px);
     }
     .lightbox.open { display: flex; }
+    .lightbox-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: min(1240px, 95vw);
+      width: 100%;
+    }
     .lightbox img {
-      max-width: min(1200px, 95vw);
-      max-height: 86vh;
+      max-width: min(1120px, 84vw);
+      max-height: 78vh;
       border-radius: 14px;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
     }
+    .lightbox-caption {
+      color: #E2E8F0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      max-width: 720px;
+    }
+    .lightbox-close,
+    .lightbox-nav {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(20, 24, 33, 0.86);
+      color: #FFFFFF;
+      font-size: 1.45rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
     .lightbox-close {
       position: absolute;
-      top: 18px;
-      right: 18px;
-      width: 44px;
-      height: 44px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(20, 24, 33, 0.78);
-      color: #FFFFFF;
-      font-size: 1.4rem;
-      cursor: pointer;
+      top: 16px;
+      right: 16px;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .lightbox-nav.prev { left: 4px; }
+    .lightbox-nav.next { right: 4px; }
+    @media (max-width: 640px) {
+      .lightbox img { max-width: 92vw; }
+      .lightbox-nav { top: auto; bottom: -56px; transform: none; }
+      .lightbox-nav.prev { left: calc(50% - 58px); }
+      .lightbox-nav.next { right: calc(50% - 58px); }
+      .lightbox-caption { margin-top: 52px; font-size: 0.84rem; }
     }
 
     /* Features Grid */
@@ -807,17 +1033,34 @@
       border: 1px solid var(--border);
       background: var(--card-soft);
       color: var(--text);
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 650;
-      padding: 4px 10px;
+      min-height: 36px;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
+      position: relative;
+    }
+    .copy-btn::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
     }
     .copy-btn:hover { border-color: var(--gold-border); }
+    .checksum-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .copy-err {
+      color: var(--fmt-pdf);
+      font-size: 0.78rem;
+      font-weight: 650;
+    }
     .rel-dl {
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      min-height: 40px;
       padding: 9px 16px;
       border-radius: 999px;
       background: var(--btn-bg);
@@ -825,8 +1068,18 @@
       text-decoration: none;
       font-size: 0.88rem;
       font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
     }
     .rel-dl:hover { background: var(--btn-hover); }
+    .rel-dl.secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .rel-dl.secondary:hover {
+      background: var(--card-soft);
+      border-color: var(--gold-border);
+    }
 
     /* Footer */
     .site-footer {
@@ -867,6 +1120,9 @@
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; transition: border-color 0.15s;
     }
+    @media (min-width: 720px) {
+      .menu-btn { display: none; }
+    }
     .menu-btn:hover { border-color: var(--gold-border); }
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 90;
@@ -878,17 +1134,18 @@
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
       width: min(300px, 84vw); background: var(--card); border-right: 1px solid var(--border);
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.24);
-      transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-104%); visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto;
     }
-    .site-drawer.open { transform: translateX(0); }
+    .site-drawer.open { transform: translateX(0); visibility: visible; }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
       padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .drawer-close {
-      width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--card-soft); color: var(--text); font-size: 1.2rem; cursor: pointer;
+      width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--card-soft); color: var(--text); font-size: 1.35rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
     }
     .drawer-section-title {
@@ -903,6 +1160,10 @@
     }
     .drawer-nav a:hover { background: var(--pill-bg); }
     .drawer-nav a.active { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .drawer-nav a svg {
+      flex-shrink: 0;
+      opacity: 0.86;
+    }
     .drawer-footer {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
@@ -957,16 +1218,21 @@
     }
     .ink-clear-btn {
       border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      border-radius: 6px; padding: 2px 7px; font-size: 0.65rem; font-weight: 700;
-      cursor: pointer; line-height: 1.3;
+      border-radius: 7px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; line-height: 1.2; position: relative; min-height: 26px;
     }
+    .ink-clear-btn::after { content: ""; position: absolute; inset: -6px -4px; }
     .ink-clear-btn:hover { color: var(--text); border-color: var(--accent); }
+    .ink-draw-cue {
+      position: absolute; left: 10px; bottom: 8px; z-index: 2; pointer-events: none;
+      font-size: 0.75rem; font-weight: 600; color: var(--muted); opacity: 0.85;
+    }
     .ruler-overlay {
       position: absolute; right: 10px; bottom: 8px; z-index: 3;
-      width: 148px; height: 26px; padding: 0; border-radius: 5px;
-      border: 1px solid rgba(154, 109, 31, 0.42);
-      background: linear-gradient(180deg, rgba(255, 250, 235, 0.86), rgba(240, 228, 198, 0.78));
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      width: 148px; height: 30px; padding: 0; border-radius: 6px;
+      border: 1px solid rgba(124, 83, 18, 0.45);
+      background: linear-gradient(180deg, rgba(255, 250, 235, 0.92), rgba(240, 228, 198, 0.86));
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.7);
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       cursor: pointer; display: flex; flex-direction: column; justify-content: space-between;
       overflow: hidden;
@@ -988,43 +1254,34 @@
     .ruler-ticks { width: 100%; height: 9px; display: block; color: var(--gold); }
     .ruler-angle {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.62rem; font-weight: 800; color: var(--gold);
-      text-align: right; padding: 0 6px 2px; line-height: 1;
+      font-size: 0.72rem; font-weight: 800; color: var(--gold);
+      text-align: right; padding: 0 6px 3px; line-height: 1;
     }
 
     /* Interactive Feature Mini-Widgets */
     .feat-visual {
-      min-height: 122px; display: flex; flex-direction: column; justify-content: center;
+      min-height: 126px; display: flex; flex-direction: column; justify-content: center;
       position: relative; padding: 12px; gap: 8px;
+      border-radius: 14px; background: var(--card-soft); border: 0;
     }
-    .feat-visual button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .demo-paper-dotgrid {
       background-color: var(--card);
       background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
       background-size: 12px 12px;
-      border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 10px; position: relative; overflow: hidden; min-height: 98px;
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 10px; position: relative; overflow: hidden; min-height: 104px;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .ink-top-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; position: relative; z-index: 2; }
-    .ink-swatches { display: inline-flex; align-items: center; gap: 6px; }
+    .ink-swatches { display: inline-flex; align-items: center; gap: 10px; }
     .ink-swatch {
-      width: 20px; height: 20px; border-radius: 999px; border: 2px solid var(--card);
-      box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0;
+      width: 22px; height: 22px; border-radius: 999px; border: 2px solid var(--card);
+      box-shadow: 0 0 0 1px var(--border); cursor: pointer; padding: 0; position: relative;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
-    .ink-swatch:hover { transform: scale(1.1); }
-    .ink-swatch.active { box-shadow: 0 0 0 2px var(--text); transform: scale(1.08); }
-    .ruler-btn {
-      position: absolute; right: 12px; bottom: 10px; z-index: 3;
-      border: 1px solid var(--gold-border); background: var(--gold-soft);
-      color: var(--gold); border-radius: 6px; padding: 4px 10px;
-      font-size: 0.7rem; font-weight: 800; cursor: pointer; letter-spacing: 0.02em;
-      backdrop-filter: blur(4px);
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.15s ease;
-    }
-    .ruler-btn:hover { background: var(--card); }
+    .ink-swatch::after { content: ""; position: absolute; inset: -10px; }
+    .ink-swatch:hover { transform: scale(1.08); }
+    .ink-swatch.active { box-shadow: 0 0 0 2px var(--text); transform: scale(1.06); }
 
     /* Card 2: Peelable Masking Tape & Sticker */
     .tape-layout { display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
@@ -1043,17 +1300,20 @@
     }
     .tape-cover {
       position: absolute; inset: 0; z-index: 2;
-      background: repeating-linear-gradient(-45deg, #f59e0b, #f59e0b 8px, #d97706 8px, #d97706 16px);
-      color: #fff; font-family: inherit; font-size: 0.72rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center; letter-spacing: 0.02em;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      background: repeating-linear-gradient(-45deg, #F59E0B, #F59E0B 8px, #FBBF24 8px, #FBBF24 16px);
+      color: #1F1400; font-family: inherit; font-size: 0.76rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; letter-spacing: 0.01em;
       transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .tape-btn.peeled .tape-cover { transform: translateX(96%); }
     .pinned-chip {
-      border-radius: 9px; padding: 6px 10px; font-size: 0.78rem; font-weight: 700;
-      background: var(--ok-bg); border: 1px solid var(--ok-border); color: var(--ok-text);
+      padding: 4px 2px; font-size: 0.78rem; font-weight: 650;
+      background: transparent; border: 0; color: var(--muted);
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .pinned-chip-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.75rem; font-weight: 700; color: var(--ok-text);
     }
 
     /* Card 3: Faithful 4-Theme Mini Preview (from app_visual_theme.dart tokens) */
@@ -1159,87 +1419,149 @@
     :root[data-theme="dark"] .mini-tablet[data-mini-theme="bento"] .mt-card:nth-child(2) { background: #3b2f1b; }
     :root[data-theme="dark"] .mini-tablet[data-mini-theme="bento"] .mt-card-line { background: #f8fafc; }
 
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] { background: linear-gradient(135deg, #0a1020, #141c30); border-color: rgba(255,255,255,0.2); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] .mt-sidebar,
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] .mt-topbar { background: rgba(22,30,48,0.78); border-color: rgba(255,255,255,0.16); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] .mt-card { background: rgba(30,40,62,0.76); border-color: rgba(255,255,255,0.2); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] .mt-card-lip { background: rgba(255,255,255,0.22); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="crystal"] .mt-card-line { background: #f1f5f9; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] { background: #1d1914; border-color: rgba(235,214,182,0.18); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] .mt-sidebar,
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] .mt-topbar { background: #241f19; border-color: rgba(235,214,182,0.14); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] .mt-card { background: #2a241e; border-color: rgba(235,214,182,0.18); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] .mt-card-lip { background: #6b583f; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="atelier"] .mt-card-line { background: #f5ece0; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] { background: #111111; border-color: rgba(255,255,255,0.34); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-sidebar,
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-topbar { background: #161616; border-color: rgba(255,255,255,0.26); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-pill,
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-sb-dot.active { background: #f5f5f5; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-card { background: #161616; border-color: rgba(255,255,255,0.3); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-card:first-child { background: #f5f5f5; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-card:first-child .mt-card-line { background: #0d0d0d; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="monochrome"] .mt-card-line { background: #f5f5f5; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] { background: #10131c; border-color: rgba(255,255,255,0.1); }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] .mt-sidebar,
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] .mt-topbar { background: #181c28; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] .mt-card { background: #1e2d4a; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] .mt-card:nth-child(2) { background: #3b2f1b; }
+      :root:not([data-theme="light"]) .mini-tablet[data-mini-theme="bento"] .mt-card-line { background: #f8fafc; }
+    }
+
     /* Interactive Physics Knowledge Universe Showcase */
     .uni-tabs-row {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; margin-bottom: 12px;
     }
     .uni-tab-group { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-    .uni-pill-btn {
-      border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06);
-      color: #D7DCE8; border-radius: 999px; padding: 6px 13px; font-size: 0.8rem;
-      font-weight: 700; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    .uni-view-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      gap: 2px;
     }
-    .uni-pill-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
-    .uni-pill-btn.active { background: #4263EB; border-color: #5c7cfa; color: #fff; }
+    .uni-view-btn {
+      border: 0;
+      background: transparent;
+      color: #D7DCE8;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .uni-view-btn.active {
+      background: #4263EB;
+      color: #FFFFFF;
+    }
+    .uni-pill-btn {
+      border: 1px solid rgba(255,255,255,0.18); background: transparent;
+      color: #CBD5E1; border-radius: 999px; padding: 6px 13px; font-size: 0.8rem;
+      font-weight: 650; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .uni-pill-btn:hover { background: rgba(255,255,255,0.09); color: #fff; }
+    .uni-pill-btn.active { background: rgba(226, 190, 120, 0.18); border-color: rgba(226, 190, 120, 0.56); color: #FDE68A; }
     .uni-physics-box {
       position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 22px;
       border: 1px solid rgba(226, 190, 120, 0.28);
-      background: radial-gradient(600px 280px at 22% 18%, rgba(66,99,235,0.16), transparent 65%), #0A0D14;
+      background: #0A0D14;
+      padding: 6px 0 0;
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
     }
     .uni-physics-canvas {
       width: 100%; height: 290px; display: block; cursor: grab; touch-action: none;
     }
     .uni-physics-canvas:active { cursor: grabbing; }
+    .uni-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 12px;
+      padding: 8px 14px 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(14, 18, 27, 0.72);
+    }
     .uni-drag-hint {
-      position: absolute; left: 12px; bottom: 10px; pointer-events: none;
-      font-size: 0.72rem; font-weight: 700; color: rgba(235, 240, 250, 0.72);
-      background: rgba(14, 18, 27, 0.72); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 999px; padding: 3px 10px;
+      font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.78);
     }
     .uni-legend {
-      position: absolute; right: 12px; bottom: 10px; pointer-events: none;
-      font-size: 0.7rem; font-weight: 700; color: rgba(235, 240, 250, 0.78);
-      background: rgba(14, 18, 27, 0.76); border: 1px solid rgba(255,255,255,0.14);
-      border-radius: 999px; padding: 3px 10px; white-space: nowrap;
+      font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.84);
+      white-space: nowrap;
     }
     .split-paper-row {
-      display: flex; align-items: center; justify-content: center; gap: 5px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
     }
     .split-paper-pill {
       border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      border-radius: 999px; padding: 2px 9px; font-size: 0.66rem; font-weight: 700;
-      cursor: pointer; transition: background 0.14s, color 0.14s, border-color 0.14s;
+      border-radius: 999px; padding: 4px 11px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; position: relative; min-height: 28px;
+      transition: background 0.14s, color 0.14s, border-color 0.14s;
     }
+    .split-paper-pill::after { content: ""; position: absolute; inset: -6px -2px; }
     .split-paper-pill.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
-    .fn-ref {
-      font-size: 0.68em; vertical-align: super; opacity: 0.76; text-decoration: none;
-      margin-left: 1px; font-weight: 700; color: var(--gold);
-    }
-    .fn-ref:hover { opacity: 1; text-decoration: underline; }
     .trademarks-block {
       max-width: 780px; margin: 14px auto 0; padding-top: 12px;
       border-top: 1px solid var(--border);
-      font-size: 0.75rem; line-height: 1.6; color: var(--muted); text-align: left;
+      font-size: 0.76rem; line-height: 1.6; color: var(--muted); text-align: left;
     }
     .trademarks-block p { margin: 0 0 4px; }
-    .mini-theme-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .mini-theme-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
     .mini-theme-btn {
       border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      border-radius: 8px; padding: 4px 2px; font-size: 0.68rem; font-weight: 700;
-      cursor: pointer; transition: border-color 0.14s, color 0.14s, background 0.14s;
+      border-radius: 8px; padding: 6px 2px; font-size: 0.75rem; font-weight: 700;
+      cursor: pointer; min-height: 32px; position: relative;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
     }
+    .mini-theme-btn::after { content: ""; position: absolute; inset: -4px 0; }
     .mini-theme-btn.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
 
     /* Card 4: Tabs & Interactive Split View */
-    .split-tabs { display: flex; gap: 4px; }
+    .split-tabs { display: flex; gap: 5px; }
     .split-tab {
       flex: 1 1 0; border: 1px solid var(--border); background: var(--card); color: var(--muted);
-      border-radius: 7px; padding: 3px 6px; font-size: 0.68rem; font-weight: 700;
+      border-radius: 7px; padding: 5px 6px; font-size: 0.75rem; font-weight: 700;
       cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      min-height: 30px;
     }
     .split-tab.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
     .split-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
     .split-pane {
-      height: 68px; border-radius: 9px; border: 1px solid var(--border); padding: 8px;
-      cursor: pointer; text-align: left; display: flex; flex-direction: column;
+      height: 58px; border-radius: 9px; border: 1px solid var(--border); padding: 8px;
+      text-align: left; display: flex; flex-direction: column;
       justify-content: space-between; transition: background 0.2s ease, border-color 0.2s ease;
     }
     .split-pane[data-pane-mode="light"] { background: #ffffff; color: #1e293b; border-color: #cbd5e1; }
-    .split-pane[data-pane-mode="warm"] { background: #f5ebd4; color: #5c4928; border-color: #dac69e; }
+    .split-pane[data-pane-mode="warm"] { background: #f5ebd4; color: #4A391E; border-color: #dac69e; }
     .split-pane[data-pane-mode="dark"] { background: #141923; color: #e2e8f0; border-color: #2d3648; }
-    .split-pane-lbl { font-size: 0.64rem; font-weight: 800; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .split-pane-lbl { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em; }
     .split-lines { display: flex; flex-direction: column; gap: 5px; }
     .split-lines i { height: 4px; border-radius: 2px; background: currentColor; opacity: 0.28; display: block; }
     .split-lines i:nth-child(2) { width: 72%; }
@@ -1248,20 +1570,19 @@
     .fmt-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .fmt-tile {
       border-radius: 10px; border: 1px solid var(--border); background: var(--card);
-      padding: 8px 4px; cursor: pointer; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; font-weight: 800; font-size: 0.72rem;
+      padding: 9px 4px; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-weight: 800; font-size: 0.8rem; min-height: 36px;
       transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .fmt-tile:hover { transform: translateY(-1px); }
-    .fmt-tile[data-fmt="pdf"] { color: #b91c1c; }
-    .fmt-tile[data-fmt="docx"] { color: #1d4ed8; }
-    .fmt-tile[data-fmt="pptx"] { color: #c2410c; }
-    .fmt-tile[data-fmt="xlsx"] { color: #15803d; }
+    .fmt-tile[data-fmt="pdf"] { color: var(--fmt-pdf); }
+    .fmt-tile[data-fmt="docx"] { color: var(--fmt-docx); }
+    .fmt-tile[data-fmt="pptx"] { color: var(--fmt-pptx); }
+    .fmt-tile[data-fmt="xlsx"] { color: var(--fmt-xlsx); }
     .fmt-tile.active { border-color: currentColor; box-shadow: 0 0 0 1px currentColor; }
     .fmt-caption {
-      font-size: 0.72rem; font-weight: 650; color: var(--muted);
-      background: var(--card); border: 1px solid var(--border); border-radius: 8px;
-      padding: 5px 8px; text-align: center; min-height: 28px;
+      font-size: 0.78rem; font-weight: 650; color: var(--muted);
+      padding: 4px 4px 0; text-align: center; min-height: 28px;
       display: flex; align-items: center; justify-content: center;
     }
 
@@ -1269,27 +1590,31 @@
     .stylus-vault { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
     .stylus-btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      border-radius: 12px; padding: 10px 8px; cursor: pointer;
+      border-radius: 12px; padding: 11px 8px; cursor: pointer; min-height: 76px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      font-weight: 750; font-size: 0.82rem; transition: border-color 0.15s, background 0.15s;
+      font-weight: 750; font-size: 0.86rem; transition: border-color 0.15s, background 0.15s;
     }
     .stylus-btn:hover { border-color: var(--accent); }
     .stylus-btn[data-tool="eraser"] { background: var(--gold-soft); border-color: var(--gold-border); color: var(--gold); }
-    .stylus-sub { font-size: 0.65rem; font-weight: 650; color: var(--muted); }
+    .stylus-lbl-row { display: inline-flex; align-items: center; gap: 6px; }
+    .stylus-sub { font-size: 0.75rem; font-weight: 650; color: var(--muted); }
     .vault-box {
-      border: 1px solid var(--ok-border); background: var(--ok-bg); color: var(--ok-text);
-      border-radius: 12px; padding: 10px 8px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      border: 0; background: var(--ok-bg); color: var(--ok-text);
+      border-radius: 12px; padding: 11px 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
       text-align: center;
     }
-    .vault-box code { background: transparent; border: 0; padding: 0; font-size: 0.74rem; font-weight: 800; color: inherit; }
-    .vault-sub { font-size: 0.66rem; font-weight: 700; opacity: 0.9; }
+    .vault-box code { background: transparent; border: 0; padding: 0; font-size: 0.78rem; font-weight: 800; color: inherit; }
+    .vault-sub { font-size: 0.75rem; font-weight: 700; }
 
     html.has-reveal .reveal {
       opacity: 0; transform: translateY(14px);
-      transition: opacity 0.48s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
     html.has-reveal .reveal.is-visible { opacity: 1; transform: none; }
+    @media print {
+      html.has-reveal .reveal { opacity: 1 !important; transform: none !important; }
+    }
     .older-releases {
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       padding: 6px 18px 18px; box-shadow: var(--shadow-sm);
@@ -1305,6 +1630,7 @@
     .older-releases[open] summary::after { content: "−"; }
     .older-releases-inner { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
     @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
       .hero-eyebrow, .hero h1, .hero-sub, .cta-group,
       .universe-showcase::before {
         animation: none !important;
@@ -1395,138 +1721,185 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="header-left">
-        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="site-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" data-aria-tr="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <a class="brand" href="#top">
-          <img src="./assets/icon.png" alt="Çizel">
+          <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="Çizel">
           <span class="lang-tr">Çizel</span>
           <span class="lang-en">Cizel</span>
         </a>
       </div>
       <div class="header-right">
-        <nav class="nav-links" aria-label="Menü">
+        <nav class="nav-links" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation">
           <a href="./why-cizel.html"><span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
           <a href="./stickers.html"><span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
           <a href="#releases"><span class="lang-tr">Sürümler</span><span class="lang-en">Releases</span></a>
           <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
         </nav>
-        <div class="lang-switch" role="group" aria-label="Dil / Language">
-          <button type="button" data-set-lang="tr" class="active">TR</button>
-          <button type="button" data-set-lang="en">EN</button>
+        <button type="button" class="header-theme-btn" id="header-theme-btn" aria-label="Tema: Sistem" title="Tema değiştir">
+          <svg id="header-theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
   </header>
 
   <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
-  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true">
+  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" data-aria-tr="Site Menüsü" data-aria-en="Site Menu" aria-hidden="true" inert>
     <div class="drawer-head">
       <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" alt="Çizel">
+        <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="Çizel">
         <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
       </a>
-      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
     </div>
     <div class="drawer-section-title"><span class="lang-tr">Sayfalar</span><span class="lang-en">Pages</span></div>
     <nav class="drawer-nav">
-      <a href="./index.html" class="active" aria-current="page">🏠 <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span></a>
-      <a href="./why-cizel.html">✨ <span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
-      <a href="./stickers.html">🧩 <span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
-      <a href="./privacy-policy.html">🔒 <span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+      <a href="./index.html" class="active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span>
+      </a>
+      <a href="./why-cizel.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span>
+      </a>
+      <a href="./stickers.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span>
+      </a>
+      <a href="./privacy-policy.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span>
+      </a>
     </nav>
     <div class="drawer-section-title"><span class="lang-tr">Hızlı Erişim</span><span class="lang-en">Quick Jump</span></div>
     <nav class="drawer-nav">
-      <a href="./index.html#universe">🌌 <span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span></a>
-      <a href="./index.html#screenshots">🖼️ <span class="lang-tr">Ekran Görüntüleri</span><span class="lang-en">Screenshots</span></a>
-      <a href="./index.html#features">⭐ <span class="lang-tr">Öne Çıkan Özellikler</span><span class="lang-en">Highlights</span></a>
-      <a href="./index.html#releases">📦 <span class="lang-tr">Sürümler &amp; APK</span><span class="lang-en">Releases &amp; APK</span></a>
+      <a href="#universe">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+        <span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span>
+      </a>
+      <a href="#screenshots">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span class="lang-tr">Ekran Görüntüleri</span><span class="lang-en">Screenshots</span>
+      </a>
+      <a href="#features">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
+        <span class="lang-tr">Öne Çıkan Özellikler</span><span class="lang-en">Highlights</span>
+      </a>
+      <a href="#releases">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <span class="lang-tr">Sürümler &amp; APK</span><span class="lang-en">Releases &amp; APK</span>
+      </a>
     </nav>
     <div class="drawer-footer">
       <div class="drawer-pref-row">
         <span class="lang-tr">Tema</span><span class="lang-en">Theme</span>
-        <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">◐ Sistem</button>
+        <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">Sistem</button>
       </div>
       <div class="drawer-pref-row">
         <span class="lang-tr">Dil</span><span class="lang-en">Language</span>
-        <div class="lang-switch" role="group">
-          <button type="button" data-set-lang="tr" class="active">TR</button>
-          <button type="button" data-set-lang="en">EN</button>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
     </div>
   </aside>
 
-  <div class="store-banner-wrap">
-    <div class="store-banner" id="store-banner" role="region" aria-label="Çıkartma Mağazası Duyurusu">
-      <div class="store-banner-text">
-        <span class="lang-tr">✨ <strong>Yeni:</strong> Çıkartma Mağazası yenilendi — 36+ ücretsiz paket, YZ ile tek çıkartma üretimi ve beğeni sıralaması</span>
-        <span class="lang-en">✨ <strong>New:</strong> Sticker Store refreshed — 36+ free packs, AI single-sticker generator &amp; popularity sorting</span>
-      </div>
-      <div class="store-banner-actions">
-        <a class="store-banner-link" href="./stickers.html">
-          <span class="lang-tr">Keşfet →</span>
-          <span class="lang-en">Explore →</span>
-        </a>
-        <button type="button" class="store-banner-close" id="dismiss-store-banner" aria-label="Duyuruyu kapat">&times;</button>
-      </div>
-    </div>
-  </div>
-
   <main id="top">
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-eyebrow">
-          <span id="hero-version">v1.3.1</span>
-          <span>&bull;</span>
-          <span class="lang-tr">Android Tablet &amp; Telefon</span>
-          <span class="lang-en">Android Tablet &amp; Phone</span>
-          <span>&bull;</span>
-          <span class="lang-tr">Çevrimdışı Öncelikli</span>
-          <span class="lang-en">Offline-First</span>
-        </div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span id="hero-version">v1.3.1</span>
+              <span>&bull;</span>
+              <span class="lang-tr">Android &amp; HarmonyOS</span>
+              <span class="lang-en">Android &amp; HarmonyOS</span>
+              <span>&bull;</span>
+              <span class="lang-tr">Çevrimdışı Öncelikli</span>
+              <span class="lang-en">Offline-First</span>
+            </div>
 
-        <h1>
-          <span class="lang-tr">Kağıt hissinde akıcı <span class="hl-gold">PDF, Word &amp; not</span> defteri.</span>
-          <span class="lang-en">A fluid, paper-like <span class="hl-gold">PDF, Word &amp; notes</span> app.</span>
-        </h1>
+            <h1>
+              <span class="lang-tr">Kağıt hissinde, birbirine bağlı <span class="hl-gold">PDF, Word &amp; not</span> defteri.</span>
+              <span class="lang-en">Paper-like, connected <span class="hl-gold">PDF, Word &amp; notes</span>.</span>
+            </h1>
 
-        <p class="hero-sub">
-          <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#trademarks">¹</a> dosyalarını internet gerekmeden tek yerde aç, üzerinde özgürce not al. Reklam yok, abonelik yok, hesap yok — S-Pen, M-Pencil ve tüm Android<a class="fn-ref" href="#trademarks">²</a> kalemleriyle uyumlu, tamamen ücretsiz.</span>
-          <span class="lang-en">Open PDF, Word, PowerPoint, and Excel<a class="fn-ref" href="#trademarks">¹</a> files offline in one place and write naturally. Zero ads, zero subscriptions, zero accounts — works seamlessly with S-Pen, M-Pencil, and all Android<a class="fn-ref" href="#trademarks">²</a> styluses.</span>
-        </p>
+            <p class="hero-sub">
+              <span class="lang-tr">PDF, Word, PowerPoint ve Excel dosyalarını internetsiz aç, canlı alıntılar ve Bilgi Evreni ile bağla. Reklam yok, abonelik yok, hesap yok — S-Pen, M-Pencil ve tüm Android kalemleriyle uyumlu, tamamen ücretsiz.</span>
+              <span class="lang-en">Open PDF, Word, PowerPoint, and Excel files offline, connect them with live embeds and Knowledge Universe. Zero ads, zero subscriptions, zero accounts — built for S-Pen, M-Pencil, and Android styluses, completely free.</span>
+            </p>
 
-        <div class="cta-group">
-          <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.3.1 &bull; 88.7 MB)</span>
-            <span class="lang-en" id="hero-dl-label-en">Download APK (v1.3.1 &bull; 88.7 MB)</span>
-          </a>
-          <div class="status-badge">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span class="lang-tr">Yakında Huawei AppGallery&#39;de</span>
-            <span class="lang-en">Coming Soon to Huawei AppGallery</span>
+            <div class="cta-group">
+              <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.3.1 &bull; 88.7 MB)</span>
+                <span class="lang-en" id="hero-dl-label-en">Download APK (v1.3.1 &bull; 88.7 MB)</span>
+              </a>
+              <a class="btn-secondary" href="#universe">
+                <span class="lang-tr">Canlı demoyu dene</span>
+                <span class="lang-en">Try live demo</span>
+              </a>
+            </div>
+
+            <div class="hero-meta-line">
+              <span class="lang-tr">Android 7+ (64-bit)</span>
+              <span class="lang-en">Android 7+ (64-bit)</span>
+              <span>&bull;</span>
+              <span class="lang-tr">HarmonyOS uyumlu &bull; Yakında Huawei AppGallery&#39;de</span>
+              <span class="lang-en">HarmonyOS ready &bull; Coming soon to Huawei AppGallery</span>
+              <span>&bull;</span>
+              <a href="#sha256-v131"><span class="lang-tr">Doğrulama kodu</span><span class="lang-en">SHA-256</span></a>
+              <span>&bull;</span>
+              <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
+            </div>
+
+            <div class="trust-row">
+              <span class="trust-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span class="lang-tr">0 Veri Toplama &amp; Takip</span><span class="lang-en">0 Data Collection &amp; Tracking</span>
+              </span>
+              <span class="trust-pill">
+                <span class="lang-tr">0 Reklam &amp; Hesap</span><span class="lang-en">0 Ads &amp; Accounts</span>
+              </span>
+              <span class="trust-pill">
+                <span class="lang-tr">S-Pen, M-Pencil &amp; Android</span><span class="lang-en">S-Pen, M-Pencil &amp; Android</span>
+              </span>
+            </div>
+
+            <p class="download-toast" id="download-toast" role="status" aria-live="polite" hidden>
+              <span class="lang-tr">İndirme başlatıldı — aşağıdaki kurulum adımlarını takip ederek kolayca yükleyebilirsin.</span>
+              <span class="lang-en">Download started — follow the quick install steps below to finish setup.</span>
+            </p>
+          </div>
+
+          <div class="hero-visual">
+            <button type="button" class="hero-shot-card slide-trigger" data-full="./assets/shot_01.webp" data-cap-tr="Dolma kalem, fosforlu &amp; sanal cetvel" data-cap-en="Fountain pen, highlighter &amp; virtual ruler" aria-label="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-tr="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-en="Enlarge fountain pen and virtual ruler screenshot">
+              <img src="./assets/shot_01.webp" width="1200" height="800" decoding="async" fetchpriority="high" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-tr="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-en="Paper-like fluid pen, virtual ruler and stickers">
+            </button>
+            <p class="hero-shot-cap">
+              <span class="lang-tr">Çizel gerçek tablet görünümü — büyütmek için dokun</span>
+              <span class="lang-en">Real Cizel tablet view — tap to enlarge</span>
+            </p>
+            <div class="hero-store-note" id="store-banner" role="region" aria-label="Çıkartma Mağazası Duyurusu" data-aria-tr="Çıkartma Mağazası Duyurusu" data-aria-en="Sticker Store Notice">
+              <span class="lang-tr">36+ ücretsiz çıkartma paketi:</span>
+              <span class="lang-en">36+ free sticker packs:</span>
+              <a href="./stickers.html">
+                <span class="lang-tr">Çıkartma Mağazası &rarr;</span>
+                <span class="lang-en">Sticker Store &rarr;</span>
+              </a>
+              <button type="button" class="store-banner-close" id="dismiss-store-banner" aria-label="Duyuruyu kapat" data-aria-tr="Duyuruyu kapat" data-aria-en="Dismiss notice">&times;</button>
+            </div>
           </div>
         </div>
 
-        <div class="trust-row">
-          <span class="trust-pill">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span class="lang-tr">0 Veri Toplama &amp; Takip</span><span class="lang-en">0 Data Collection &amp; Tracking</span>
-          </span>
-          <span class="trust-pill">
-            <span class="lang-tr">0 Reklam &amp; Hesap</span><span class="lang-en">0 Ads &amp; Accounts</span>
-          </span>
-          <span class="trust-pill">
-            <span class="lang-tr">S-Pen, M-Pencil &amp; Android</span><span class="lang-en">S-Pen, M-Pencil &amp; Android</span>
-          </span>
-          <span class="trust-pill">
-            <span>Android 7+</span>
-          </span>
-        </div>
-
-        <details class="install-details">
+        <details class="install-details" id="install-details">
           <summary>
             <span class="lang-tr">APK kurulumu nasıl yapılır? (güvenlik uyarısı dahil)</span>
             <span class="lang-en">How to install the APK? (including security prompt)</span>
@@ -1534,13 +1907,13 @@
           <div class="install-body">
             <ol class="install-steps lang-tr">
               <li>Yukarıdaki <strong>APK İndir</strong> butonuna dokunup dosyayı cihazına indir.</li>
-              <li>İndirilen <code>Cizel_v1.3.1.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
+              <li>İndirilen <code class="install-apk-name">Cizel_v1.3.1.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
               <li>Cihazın <em>&ldquo;Bilinmeyen uygulama&rdquo;</em> veya <em>&ldquo;Güvenlik taraması öneriliyor&rdquo;</em> uyarısı gösterirse endişelenme &mdash; uygulama mağaza dışından doğrudan yüklendiği için Android bu standart ilk-kurulum kontrolünü gösterir. İstersen birkaç saniyede taratabilir veya doğrudan <strong>Yükle</strong> seçeneğiyle devam edebilirsin.</li>
               <li>Kurulumu onayla ve kullanmaya başla.</li>
             </ol>
             <ol class="install-steps lang-en">
               <li>Tap <strong>Download APK</strong> above to save the installer to your device.</li>
-              <li>Open the downloaded <code>Cizel_v1.3.1.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
+              <li>Open the downloaded <code class="install-apk-name">Cizel_v1.3.1.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
               <li>If your device displays an <em>&ldquo;Unknown app&rdquo;</em> or <em>&ldquo;Security scan recommended&rdquo;</em> prompt, this is Android&#39;s standard check for apps installed directly outside an app store. You can let it verify in seconds or tap <strong>Install</strong> to proceed.</li>
               <li>Confirm installation and open Cizel.</li>
             </ol>
@@ -1571,25 +1944,35 @@
           </p>
 
           <div class="uni-tabs-row">
-            <div class="uni-tab-group" role="tablist" aria-label="Bilgi Evreni görünüm">
-              <button type="button" class="uni-pill-btn active" id="uni-tab-live"><span class="lang-tr">✨ Canlı Fizik Demosu</span><span class="lang-en">✨ Live Physics Demo</span></button>
-              <button type="button" class="uni-pill-btn" id="uni-tab-shot"><span class="lang-tr">📷 Ekran Görüntüsü</span><span class="lang-en">📷 App Screenshot</span></button>
+            <div class="uni-view-switch" role="tablist" aria-label="Bilgi Evreni görünüm" data-aria-tr="Bilgi Evreni görünüm" data-aria-en="Knowledge Universe view">
+              <button type="button" class="uni-view-btn active" id="uni-tab-live" role="tab" aria-selected="true" aria-controls="home-uni-live-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+                <span class="lang-tr">Canlı Demo</span><span class="lang-en">Live Demo</span>
+              </button>
+              <button type="button" class="uni-view-btn" id="uni-tab-shot" role="tab" aria-selected="false" aria-controls="home-uni-shot-wrap">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+                <span class="lang-tr">Ekran Görüntüsü</span><span class="lang-en">Screenshot</span>
+              </button>
             </div>
-            <div class="uni-tab-group" id="home-uni-modes" role="group" aria-label="Yerleşim">
-              <button type="button" class="uni-pill-btn active" data-home-graph="constellation"><span class="lang-tr">Yıldız Kümesi</span><span class="lang-en">Constellation</span></button>
-              <button type="button" class="uni-pill-btn" data-home-graph="orbit"><span class="lang-tr">Yörünge</span><span class="lang-en">Orbit</span></button>
-              <button type="button" class="uni-pill-btn" data-home-graph="galaxy"><span class="lang-tr">Galaksiler</span><span class="lang-en">Galaxies</span></button>
+            <div class="uni-tab-group" id="home-uni-modes" role="group" aria-label="Yerleşim" data-aria-tr="Yerleşim" data-aria-en="Layout mode">
+              <button type="button" class="uni-pill-btn active" data-home-graph="constellation" aria-pressed="true"><span class="lang-tr">Yıldız Kümesi</span><span class="lang-en">Constellation</span></button>
+              <button type="button" class="uni-pill-btn" data-home-graph="orbit" aria-pressed="false"><span class="lang-tr">Yörünge</span><span class="lang-en">Orbit</span></button>
+              <button type="button" class="uni-pill-btn" data-home-graph="galaxy" aria-pressed="false"><span class="lang-tr">Galaksiler</span><span class="lang-en">Galaxies</span></button>
             </div>
           </div>
 
-          <div class="uni-physics-box" id="home-uni-live-wrap">
-            <canvas class="uni-physics-canvas" id="home-universe-canvas" aria-label="Etkileşimli Bilgi Evreni fizik demosu"></canvas>
-            <div class="uni-drag-hint"><span class="lang-tr">Düğümleri sürükle</span><span class="lang-en">Drag nodes</span></div>
-            <div class="uni-legend"><span class="lang-tr">● Belge &nbsp; ◆ Etiket &nbsp; ◉ Raptiye</span><span class="lang-en">● Doc &nbsp; ◆ Tag &nbsp; ◉ Pin</span></div>
+          <div class="uni-physics-box" id="home-uni-live-wrap" role="tabpanel" aria-labelledby="uni-tab-live">
+            <canvas class="uni-physics-canvas" id="home-universe-canvas" aria-label="Etkileşimli Bilgi Evreni fizik demosu" data-aria-tr="Etkileşimli Bilgi Evreni fizik demosu" data-aria-en="Interactive Knowledge Universe physics demo"></canvas>
+            <div class="uni-meta-bar">
+              <span class="uni-drag-hint"><span class="lang-tr">Düğümleri sürükleyerek dene</span><span class="lang-en">Drag any node to explore</span></span>
+              <span class="uni-legend"><span class="lang-tr">● Belge &nbsp; ◆ Etiket &nbsp; ◉ Raptiye</span><span class="lang-en">● Doc &nbsp; ◆ Tag &nbsp; ◉ Pin</span></span>
+            </div>
           </div>
 
-          <figure class="universe-media" id="home-uni-shot-wrap" data-full="./assets/shot_08_universe.webp" style="display:none;">
-            <img src="./assets/shot_08_universe.webp" loading="lazy" alt="Çizel Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri görünümü">
+          <figure class="universe-media" id="home-uni-shot-wrap" role="tabpanel" aria-labelledby="uni-tab-shot" style="display:none;">
+            <button type="button" class="slide-trigger" data-full="./assets/shot_08_universe.webp" data-cap-tr="Bilgi Evreni, Yörünge &amp; Galaksiler" data-cap-en="Knowledge Universe, Orbit &amp; Galaxies" aria-label="Bilgi Evreni ekran görüntüsünü büyüt" data-aria-tr="Bilgi Evreni ekran görüntüsünü büyüt" data-aria-en="Enlarge Knowledge Universe screenshot">
+              <img src="./assets/shot_08_universe.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Çizel Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri görünümü" data-alt-tr="Çizel Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri görünümü" data-alt-en="Cizel Knowledge Universe, Orbit, and Folder/Tag/Color Galaxies view">
+            </button>
           </figure>
 
           <div class="universe-grid">
@@ -1637,78 +2020,95 @@
             </p>
           </div>
           <div class="carousel-controls">
-            <button type="button" class="icon-btn" id="prev-slide" aria-label="Önceki">&lsaquo;</button>
-            <button type="button" class="icon-btn" id="next-slide" aria-label="Sonraki">&rsaquo;</button>
+            <button type="button" class="icon-btn" id="prev-slide" aria-label="Önceki" data-aria-tr="Önceki ekran görüntüsü" data-aria-en="Previous screenshot">&lsaquo;</button>
+            <button type="button" class="icon-btn" id="next-slide" aria-label="Sonraki" data-aria-tr="Sonraki ekran görüntüsü" data-aria-en="Next screenshot">&rsaquo;</button>
           </div>
         </div>
 
         <div class="carousel-wrap">
           <div class="carousel" id="gallery">
-            <figure class="slide-card" data-full="./assets/shot_08_universe.webp">
-              <img src="./assets/shot_08_universe.webp" loading="lazy" alt="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri">
-              <figcaption class="slide-cap">
-                <span class="lang-tr">Bilgi Evreni, Yörünge &amp; Galaksiler</span>
-                <span class="lang-en">Knowledge Universe, Orbit &amp; Galaxies</span>
-                <span class="num">1 / 8</span>
-              </figcaption>
-            </figure>
-            <figure class="slide-card" data-full="./assets/shot_01.webp">
-              <img src="./assets/shot_01.webp" loading="lazy" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_01.webp" data-cap-tr="Dolma kalem, fosforlu &amp; sanal cetvel" data-cap-en="Fountain pen, highlighter &amp; virtual ruler" aria-label="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-tr="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-en="Enlarge fountain pen and virtual ruler screenshot">
+                <img src="./assets/shot_01.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-tr="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-en="Paper-like fluid pen, virtual ruler and stickers">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Dolma kalem, fosforlu &amp; sanal cetvel</span>
                 <span class="lang-en">Fountain pen, highlighter &amp; virtual ruler</span>
-                <span class="num">2 / 8</span>
+                <span class="num">1 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_02.webp">
-              <img src="./assets/shot_02.webp" loading="lazy" alt="Sıcak kağıt modu ve çift sayfa görünümü">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_02.webp" data-cap-tr="Sıcak Kağıt &amp; çift sayfa görünümü" data-cap-en="Warm Paper &amp; two-page spread" aria-label="Sıcak Kağıt ve çift sayfa ekran görüntüsünü büyüt" data-aria-tr="Sıcak Kağıt ve çift sayfa ekran görüntüsünü büyüt" data-aria-en="Enlarge Warm Paper and two-page spread screenshot">
+                <img src="./assets/shot_02.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sıcak kağıt modu ve çift sayfa görünümü" data-alt-tr="Sıcak kağıt modu ve çift sayfa görünümü" data-alt-en="Warm Paper mode and two-page spread">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Sıcak Kağıt &amp; çift sayfa görünümü</span>
                 <span class="lang-en">Warm Paper &amp; two-page spread</span>
-                <span class="num">3 / 8</span>
+                <span class="num">2 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_03.webp">
-              <img src="./assets/shot_03.webp" loading="lazy" alt="Kapatma şeridi, YZ çıkartmaları ve renk seçici">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_03.webp" data-cap-tr="Kapatma şeridi, YZ çıkartmaları &amp; renkler" data-cap-en="Masking tape, AI stickers &amp; colors" aria-label="Kapatma şeridi ve çıkartmalar ekran görüntüsünü büyüt" data-aria-tr="Kapatma şeridi ve çıkartmalar ekran görüntüsünü büyüt" data-aria-en="Enlarge masking tape and stickers screenshot">
+                <img src="./assets/shot_03.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kapatma şeridi, YZ çıkartmaları ve renk seçici" data-alt-tr="Kapatma şeridi, YZ çıkartmaları ve renk seçici" data-alt-en="Masking tape, AI stickers and color picker">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Kapatma şeridi, YZ çıkartmaları &amp; renkler</span>
                 <span class="lang-en">Masking tape, AI stickers &amp; colors</span>
-                <span class="num">4 / 8</span>
+                <span class="num">3 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_04.webp">
-              <img src="./assets/shot_04.webp" loading="lazy" alt="Sayfa yönetimi ve renkli yer işaretleri">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_04.webp" data-cap-tr="Sayfa yönetimi &amp; renkli ayraçlar" data-cap-en="Page management &amp; color bookmarks" aria-label="Sayfa yönetimi ve renkli ayraçlar ekran görüntüsünü büyüt" data-aria-tr="Sayfa yönetimi ve renkli ayraçlar ekran görüntüsünü büyüt" data-aria-en="Enlarge page management and color bookmarks screenshot">
+                <img src="./assets/shot_04.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sayfa yönetimi ve renkli yer işaretleri" data-alt-tr="Sayfa yönetimi ve renkli yer işaretleri" data-alt-en="Page management and color bookmarks">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Sayfa yönetimi &amp; renkli ayraçlar</span>
                 <span class="lang-en">Page management &amp; color bookmarks</span>
-                <span class="num">5 / 8</span>
+                <span class="num">4 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_05.webp">
-              <img src="./assets/shot_05.webp" loading="lazy" alt="Klasörler, PDF, Word, PPTX, XLSX ve vektör defterler">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_05.webp" data-cap-tr="Klasörler, PDF, Word, PPTX, XLSX &amp; defterler" data-cap-en="Folders, PDF, Word, PPTX, XLSX &amp; notebooks" aria-label="Klasörler ve çoklu dosya türleri ekran görüntüsünü büyüt" data-aria-tr="Klasörler ve çoklu dosya türleri ekran görüntüsünü büyüt" data-aria-en="Enlarge folders and multi-format documents screenshot">
+                <img src="./assets/shot_05.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Klasörler, PDF, Word, PPTX, XLSX ve vektör defterler" data-alt-tr="Klasörler, PDF, Word, PPTX, XLSX ve vektör defterler" data-alt-en="Folders, PDF, Word, PPTX, XLSX and vector notebooks">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Klasörler, PDF, Word, PPTX, XLSX &amp; defterler</span>
                 <span class="lang-en">Folders, PDF, Word, PPTX, XLSX &amp; notebooks</span>
-                <span class="num">6 / 8</span>
+                <span class="num">5 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_06.webp">
-              <img src="./assets/shot_06.webp" loading="lazy" alt="Kişiselleştirme ve çalışma profilleri">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_06.webp" data-cap-tr="Çalışma profilleri &amp; canlı önizleme" data-cap-en="Workspace profiles &amp; live preview" aria-label="Çalışma profilleri ekran görüntüsünü büyüt" data-aria-tr="Çalışma profilleri ekran görüntüsünü büyüt" data-aria-en="Enlarge workspace profiles screenshot">
+                <img src="./assets/shot_06.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kişiselleştirme ve çalışma profilleri" data-alt-tr="Kişiselleştirme ve çalışma profilleri" data-alt-en="Personalization and workspace profiles">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Çalışma profilleri &amp; canlı önizleme</span>
                 <span class="lang-en">Workspace profiles &amp; live preview</span>
-                <span class="num">7 / 8</span>
+                <span class="num">6 / 8</span>
               </figcaption>
             </figure>
-            <figure class="slide-card" data-full="./assets/shot_07.webp">
-              <img src="./assets/shot_07.webp" loading="lazy" alt="Gizlilik politikası ve yüzde yüz çevrimdışı yapı">
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_07.webp" data-cap-tr="Çevrimdışı öncelikli &amp; reklamsız yapı" data-cap-en="Offline-first &amp; ad-free privacy" aria-label="Gizlilik politikası ve çevrimdışı yapı ekran görüntüsünü büyüt" data-aria-tr="Gizlilik politikası ve çevrimdışı yapı ekran görüntüsünü büyüt" data-aria-en="Enlarge privacy policy and offline architecture screenshot">
+                <img src="./assets/shot_07.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Gizlilik politikası ve yüzde yüz çevrimdışı yapı" data-alt-tr="Gizlilik politikası ve yüzde yüz çevrimdışı yapı" data-alt-en="Privacy policy and offline-first architecture">
+              </button>
               <figcaption class="slide-cap">
                 <span class="lang-tr">Çevrimdışı öncelikli &amp; reklamsız yapı</span>
                 <span class="lang-en">Offline-first &amp; ad-free privacy</span>
+                <span class="num">7 / 8</span>
+              </figcaption>
+            </figure>
+            <figure class="slide-card">
+              <button type="button" class="slide-trigger" data-full="./assets/shot_08_universe.webp" data-cap-tr="Bilgi Evreni, Yörünge &amp; Galaksiler" data-cap-en="Knowledge Universe, Orbit &amp; Galaxies" aria-label="Bilgi Evreni ekran görüntüsünü büyüt" data-aria-tr="Bilgi Evreni ekran görüntüsünü büyüt" data-aria-en="Enlarge Knowledge Universe screenshot">
+                <img src="./assets/shot_08_universe.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri" data-alt-tr="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri" data-alt-en="Knowledge Universe, Orbit and Folder/Tag/Color Galaxies">
+              </button>
+              <figcaption class="slide-cap">
+                <span class="lang-tr">Bilgi Evreni, Yörünge &amp; Galaksiler</span>
+                <span class="lang-en">Knowledge Universe, Orbit &amp; Galaxies</span>
                 <span class="num">8 / 8</span>
               </figcaption>
             </figure>
           </div>
+          <div class="carousel-dots" id="gallery-dots" aria-label="Galeri sayfaları" data-aria-tr="Galeri sayfaları" data-aria-en="Gallery pagination"></div>
         </div>
       </div>
     </section>
@@ -1730,19 +2130,20 @@
         </div>
 
         <div class="features-grid">
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-ink-demo" style="--demo-ink:#2B4BC8;">
               <div class="demo-paper-dotgrid">
                 <div class="ink-top-bar">
-                  <div class="ink-swatches" role="group" aria-label="Mürekkep rengi">
-                    <button type="button" class="ink-swatch active" data-ink-swatch="#2B4BC8" style="background:#2B4BC8;" aria-label="Mavi"></button>
-                    <button type="button" class="ink-swatch" data-ink-swatch="#E11D48" style="background:#E11D48;" aria-label="Kırmızı"></button>
-                    <button type="button" class="ink-swatch" data-ink-swatch="#15803D" style="background:#15803D;" aria-label="Yeşil"></button>
+                  <div class="ink-swatches" role="group" aria-label="Mürekkep rengi" data-aria-tr="Mürekkep rengi" data-aria-en="Ink color">
+                    <button type="button" class="ink-swatch active" data-ink-swatch="#2B4BC8" style="background:#2B4BC8;" aria-pressed="true" aria-label="Mavi" data-aria-tr="Mavi" data-aria-en="Blue"></button>
+                    <button type="button" class="ink-swatch" data-ink-swatch="#E11D48" style="background:#E11D48;" aria-pressed="false" aria-label="Kırmızı" data-aria-tr="Kırmızı" data-aria-en="Red"></button>
+                    <button type="button" class="ink-swatch" data-ink-swatch="#15803D" style="background:#15803D;" aria-pressed="false" aria-label="Yeşil" data-aria-tr="Yeşil" data-aria-en="Green"></button>
                   </div>
-                  <button type="button" class="ink-clear-btn" id="demo-ink-reset"><span class="lang-tr">Yenile</span><span class="lang-en">Replay</span></button>
+                  <button type="button" class="ink-clear-btn" id="demo-ink-reset"><span class="lang-tr">Temizle</span><span class="lang-en">Clear</span></button>
                 </div>
-                <canvas class="home-ink-canvas" id="home-ink-canvas" aria-label="Basınç hassasiyetli kalem önizleme alanı"></canvas>
-                <button type="button" class="ruler-overlay" id="demo-ruler-btn" aria-label="Sanal cetveli döndür">
+                <canvas class="home-ink-canvas" id="home-ink-canvas" aria-label="Basınç hassasiyetli kalem önizleme alanı" data-aria-tr="Basınç hassasiyetli kalem önizleme alanı" data-aria-en="Pressure-sensitive ink drawing preview"></canvas>
+                <span class="ink-draw-cue" id="ink-draw-cue"><span class="lang-tr">Çizerek dene</span><span class="lang-en">Draw here</span></span>
+                <button type="button" class="ruler-overlay" id="demo-ruler-btn" aria-label="Sanal cetveli döndür" data-aria-tr="Sanal cetveli döndür" data-aria-en="Rotate virtual ruler">
                   <svg class="ruler-ticks" viewBox="0 0 148 9" preserveAspectRatio="none" aria-hidden="true">
                     <line x1="8" y1="0" x2="8" y2="7" stroke="currentColor" stroke-width="1.2"/>
                     <line x1="18" y1="0" x2="18" y2="4" stroke="currentColor" stroke-width="0.9"/>
@@ -1763,11 +2164,11 @@
                 </button>
               </div>
             </div>
-            <h3><span class="lang-tr">Akıcı Kalem, Sanal Cetvel &amp; Damlalık</span><span class="lang-en">Fluid Ink, Ruler &amp; Eyedropper</span></h3>
-            <p><span class="lang-tr">Basınca duyarlı dolma ve tükenmez kalem, düz/kesikli/noktalı çizgiler, beklet-sabitle otomatik şekiller, iki parmakla dönen sanal cetvel, özel paletler ve sayfadan damlalıkla renk alma.</span><span class="lang-en">Pressure-sensitive fountain and ballpoint pens, solid/dashed/dotted strokes, hold-to-snap shapes, two-finger rotatable ruler, custom palettes, and on-page eyedropper.</span></p>
+            <h3><span class="lang-tr">Akıcı Kalem &amp; Sanal Cetvel</span><span class="lang-en">Fluid Ink &amp; Virtual Ruler</span></h3>
+            <p><span class="lang-tr">Basınca duyarlı dolma ve tükenmez kalemle doğal yaz; otomatik şekiller ve sanal cetvelle temiz çizimler yap.</span><span class="lang-en">Write naturally with pressure-sensitive pens, hold-to-snap shapes, and a rotatable virtual ruler.</span></p>
           </article>
 
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-tape-demo">
               <div class="tape-layout">
                 <div class="mini-sticker-tile" aria-hidden="true">
@@ -1785,20 +2186,20 @@
                     </span>
                   </button>
                   <div class="pinned-chip">
-                    <span>📌 F = m · a</span>
-                    <span style="font-size:0.68rem;opacity:0.85;">
-                      <span class="lang-tr">Sabitli</span>
-                      <span class="lang-en">Pinned</span>
+                    <span class="pinned-chip-badge">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                      <span class="lang-tr">Sabitli</span><span class="lang-en">Pinned</span>
                     </span>
+                    <span>F = m · a</span>
                   </div>
                 </div>
               </div>
             </div>
-            <h3><span class="lang-tr">YZ Çıkartma Paketleri &amp; Topluluk Mağazası</span><span class="lang-en">AI Stickers &amp; Community Store</span></h3>
-            <p><span class="lang-tr">Uygulama içi istemle yapay zekaya özel çıkartma paketleri ürettir veya rozet, arama, sürpriz öneri ve tek tık kopyalama sunan mağazadan ücretsiz indir. Kapatma şeridiyle aktif tekrar yap, önemli formülleri kırpıp <strong>sekmeler arası ekrana sabitle</strong>.</span><span class="lang-en">Generate custom AI sticker packs or download free ones from the store with badges, search, surprise picks, and one-tap copy. Review with masking tape and <strong>pin cropped formulas across tabs</strong>.</span></p>
+            <h3><span class="lang-tr">Kapatma Şeridi &amp; Çıkartmalar</span><span class="lang-en">Masking Tape &amp; Stickers</span></h3>
+            <p><span class="lang-tr">Kapatma şeridiyle aktif tekrar yap, önemli formülleri sabitle ve ücretsiz YZ çıkartma paketlerini kullan.</span><span class="lang-en">Test yourself with masking tape, pin key formulas across tabs, and add free AI sticker packs.</span></p>
           </article>
 
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-theme-demo">
               <div class="mini-tablet" id="demo-mini-tablet" data-mini-theme="crystal">
                 <div class="mt-sidebar">
@@ -1817,74 +2218,77 @@
                   </div>
                 </div>
               </div>
-              <div class="mini-theme-btns" role="group" aria-label="Tema önizleme">
-                <button type="button" class="mini-theme-btn active" data-mini-theme-btn="crystal"><span class="lang-tr">Kristal</span><span class="lang-en">Crystal</span></button>
-                <button type="button" class="mini-theme-btn" data-mini-theme-btn="atelier"><span class="lang-tr">Atölye</span><span class="lang-en">Atelier</span></button>
-                <button type="button" class="mini-theme-btn" data-mini-theme-btn="monochrome"><span class="lang-tr">Monokrom</span><span class="lang-en">Mono</span></button>
-                <button type="button" class="mini-theme-btn" data-mini-theme-btn="bento">Bento</button>
+              <div class="mini-theme-btns" role="group" aria-label="Tema önizleme" data-aria-tr="Tema önizleme" data-aria-en="Theme preview">
+                <button type="button" class="mini-theme-btn active" data-mini-theme-btn="crystal" aria-pressed="true"><span class="lang-tr">Kristal</span><span class="lang-en">Crystal</span></button>
+                <button type="button" class="mini-theme-btn" data-mini-theme-btn="atelier" aria-pressed="false"><span class="lang-tr">Atölye</span><span class="lang-en">Atelier</span></button>
+                <button type="button" class="mini-theme-btn" data-mini-theme-btn="monochrome" aria-pressed="false"><span class="lang-tr">Monokrom</span><span class="lang-en">Mono</span></button>
+                <button type="button" class="mini-theme-btn" data-mini-theme-btn="bento" aria-pressed="false">Bento</button>
               </div>
             </div>
-            <h3><span class="lang-tr">Derin Kişiselleştirme &amp; Özel Üst Çubuk</span><span class="lang-en">Deep Personalization &amp; Custom Top Bar</span></h3>
-            <p><span class="lang-tr">4 arayüz teması seç; <strong>okuyucu üst çubuğundaki kısayolları ikonlu listeden açıp kapat ve sırala</strong>. Not çubuğunu 4 kenara sabitle, favori kalemlerini kompakt modda yanında tut ve tüm tercihlerini tek dokunuşlu profillere kaydet.</span><span class="lang-en">Pick from 4 themes and <strong>toggle or reorder reader top-bar shortcuts from an icon list</strong>. Dock the note toolbar to any edge, keep favorite pens handy in compact mode, and save preferences into one-tap profiles.</span></p>
+            <h3><span class="lang-tr">4 Tema &amp; Özel Çalışma Alanı</span><span class="lang-en">4 Themes &amp; Custom Workspace</span></h3>
+            <p><span class="lang-tr">Arayüz temasını seç, not çubuğunu 4 kenardan birine sabitle ve üst çubuk kısayollarını istediğin gibi sırala.</span><span class="lang-en">Choose from 4 themes, dock the pen bar to any edge, and reorder top-bar shortcuts freely.</span></p>
           </article>
 
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-split-demo">
-              <div class="split-tabs" role="tablist">
-                <button type="button" class="split-tab active" data-mini-tab="0"><span class="lang-tr">Ders.pdf</span><span class="lang-en">Notes.pdf</span></button>
-                <button type="button" class="split-tab" data-mini-tab="1"><span class="lang-tr">Özet</span><span class="lang-en">Summary</span></button>
-                <button type="button" class="split-tab" data-mini-tab="2"><span class="lang-tr">Formül</span><span class="lang-en">Formula</span></button>
+              <div class="split-tabs" role="tablist" aria-label="Açık sekmeler" data-aria-tr="Açık sekmeler" data-aria-en="Open tabs">
+                <button type="button" class="split-tab active" data-mini-tab="0" role="tab" aria-selected="true"><span class="lang-tr">Ders.pdf</span><span class="lang-en">Notes.pdf</span></button>
+                <button type="button" class="split-tab" data-mini-tab="1" role="tab" aria-selected="false"><span class="lang-tr">Özet</span><span class="lang-en">Summary</span></button>
+                <button type="button" class="split-tab" data-mini-tab="2" role="tab" aria-selected="false"><span class="lang-tr">Formül</span><span class="lang-en">Formula</span></button>
               </div>
               <div class="split-panes">
-                <div class="split-pane" id="demo-pane-left" data-pane-mode="warm" style="cursor:default;height:52px;">
+                <div class="split-pane" id="demo-pane-left" data-pane-mode="warm">
                   <span class="split-pane-lbl" id="demo-pane-left-lbl">Ders.pdf</span>
                   <span class="split-lines"><i></i><i></i></span>
                 </div>
-                <div class="split-pane" id="demo-pane-right" data-pane-mode="warm" style="cursor:default;height:52px;">
+                <div class="split-pane" id="demo-pane-right" data-pane-mode="warm">
                   <span class="split-pane-lbl" id="demo-pane-right-lbl">Not Defteri</span>
                   <span class="split-lines"><i></i><i></i></span>
                 </div>
               </div>
-              <div class="split-paper-row" role="group" aria-label="Kağıt profili">
-                <button type="button" class="split-paper-pill" data-split-paper="light"><span class="lang-tr">Açık</span><span class="lang-en">Light</span></button>
-                <button type="button" class="split-paper-pill active" data-split-paper="warm"><span class="lang-tr">Sıcak</span><span class="lang-en">Warm</span></button>
-                <button type="button" class="split-paper-pill" data-split-paper="dark"><span class="lang-tr">Koyu</span><span class="lang-en">Dark</span></button>
+              <div class="split-paper-row" role="group" aria-label="Kağıt profili" data-aria-tr="Kağıt profili" data-aria-en="Paper profile">
+                <button type="button" class="split-paper-pill" data-split-paper="light" aria-pressed="false"><span class="lang-tr">Açık</span><span class="lang-en">Light</span></button>
+                <button type="button" class="split-paper-pill active" data-split-paper="warm" aria-pressed="true"><span class="lang-tr">Sıcak</span><span class="lang-en">Warm</span></button>
+                <button type="button" class="split-paper-pill" data-split-paper="dark" aria-pressed="false"><span class="lang-tr">Koyu</span><span class="lang-en">Dark</span></button>
               </div>
             </div>
-            <h3><span class="lang-tr">10 Sekme, Bölünmüş Ekran &amp; Göz Dostu Okuma</span><span class="lang-en">10 Tabs, Split View &amp; Eye Comfort</span></h3>
-            <p><span class="lang-tr">Aynı anda 10 belge aç; iki ayrı belgeyi veya aynı belgenin iki farklı sayfasını yan yana çalış. Sıcak Kağıt, Akıllı Karanlık, çift sayfa görünümü ve kontrollü kaydırma akıcılığıyla yorulmadan oku.</span><span class="lang-en">Open up to 10 documents and view two files—or two pages of the same one—side by side. Read comfortably with Warm Paper, Smart Dark, two-page spread, and scroll fluidity controls.</span></p>
+            <h3><span class="lang-tr">10 Sekme &amp; Bölünmüş Ekran</span><span class="lang-en">10 Tabs &amp; Split View</span></h3>
+            <p><span class="lang-tr">İki belgeyi yan yana çalış; Sıcak Kağıt ve Akıllı Karanlık modlarıyla gözün yorulmadan uzun süre oku.</span><span class="lang-en">Study two documents side by side with eye-friendly Warm Paper and Smart Dark reading modes.</span></p>
           </article>
 
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-formats-demo">
-              <div class="fmt-grid" role="group" aria-label="Dosya türleri">
-                <button type="button" class="fmt-tile active" data-fmt="pdf"><span>PDF</span></button>
-                <button type="button" class="fmt-tile" data-fmt="docx"><span>DOCX</span></button>
-                <button type="button" class="fmt-tile" data-fmt="pptx"><span>PPTX</span></button>
-                <button type="button" class="fmt-tile" data-fmt="xlsx"><span>XLSX</span></button>
+              <div class="fmt-grid" role="group" aria-label="Dosya türleri" data-aria-tr="Dosya türleri" data-aria-en="File formats">
+                <button type="button" class="fmt-tile active" data-fmt="pdf" aria-pressed="true"><span>PDF</span></button>
+                <button type="button" class="fmt-tile" data-fmt="docx" aria-pressed="false"><span>DOCX</span></button>
+                <button type="button" class="fmt-tile" data-fmt="pptx" aria-pressed="false"><span>PPTX</span></button>
+                <button type="button" class="fmt-tile" data-fmt="xlsx" aria-pressed="false"><span>XLSX</span></button>
               </div>
               <div class="fmt-caption" id="demo-fmt-caption">PDF — Doğrudan yerel okuma ve vektör not</div>
             </div>
-            <h3><span class="lang-tr">PDF, Word, Sunum, Excel &amp; Bağlantılar</span><span class="lang-en">PDF, Word, Slides, Excel &amp; Links</span></h3>
-            <p><span class="lang-tr"><strong>Hızlı çevrimdışı Word (DOCX) ve PowerPoint (PPTX) dönüşümü</strong>, Excel görüntüleyici, <strong>tıklanabilir sayfa içi ve web bağlantıları</strong> ile ana sayfadan tüm belgelerde çevrimdışı arama. Her PDF&#39;in arasına çizgili/kareli/noktalı vektör not sayfası ekle.</span><span class="lang-en"><strong>Fast offline Word (DOCX) &amp; PowerPoint (PPTX) conversion</strong>, Excel viewing, <strong>clickable internal and web links</strong>, and offline global search. Insert lined/grid/dotted vector note pages inside any PDF.</span></p>
+            <h3><span class="lang-tr">Çevrimdışı Ofis &amp; Genel Arama</span><span class="lang-en">Offline Office &amp; Search</span></h3>
+            <p><span class="lang-tr">Word ve Sunum dosyalarını cihazında PDF&#39;e çevir, Excel&#39;i doğrudan aç ve tüm belgelerde internetsiz ara.</span><span class="lang-en">Convert Word and Slides on-device, view Excel sheets directly, and search everything offline.</span></p>
           </article>
 
-          <article class="feat-card reveal">
+          <article class="feat-card">
             <div class="feat-visual" id="feat-stylus-demo">
               <div class="stylus-vault">
-                <button type="button" class="stylus-btn" id="demo-stylus-btn" data-tool="pen">
-                  <span id="demo-stylus-lbl">✒️ Kalem</span>
-                  <span class="stylus-sub"><span class="lang-tr">Çift tıkla · değiştir</span><span class="lang-en">Tap to toggle</span></span>
+                <button type="button" class="stylus-btn" id="demo-stylus-btn" data-tool="pen" aria-pressed="false">
+                  <span class="stylus-lbl-row" id="demo-stylus-lbl">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                    <span>Kalem</span>
+                  </span>
+                  <span class="stylus-sub"><span class="lang-tr">Dokun · değiştir</span><span class="lang-en">Tap to toggle</span></span>
                 </button>
                 <div class="vault-box">
-                  <span>🛡️</span>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
                   <code>.cizelbackup</code>
                   <span class="vault-sub"><span class="lang-tr">%100 Cihazda</span><span class="lang-en">100% On-Device</span></span>
                 </div>
               </div>
             </div>
-            <h3><span class="lang-tr">Kalem Kısayolları &amp; Çevrimdışı Öncelikli Yedek</span><span class="lang-en">Stylus Shortcuts &amp; Offline-First Backup</span></h3>
-            <p><span class="lang-tr">S-Pen yan tuşu ve M-Pencil çift dokunuşunu silgi, kement, geri al veya son iki renk geçişine ata; iki/üç parmakla anında geri al/yinele. Veri toplama, reklam veya hesap yok — tüm belgelerini, çizimlerini ve çıkartmalarını tek <code>.cizelbackup</code> dosyasıyla taşı.</span><span class="lang-en">Map S-Pen side button and M-Pencil double-tap to eraser, lasso, undo, or color swap, plus 2/3-finger undo/redo. No data collection, ads, or accounts — move everything in one <code>.cizelbackup</code> archive.</span></p>
+            <h3><span class="lang-tr">Kalem Kısayolları &amp; Yerel Yedek</span><span class="lang-en">Stylus Shortcuts &amp; Backup</span></h3>
+            <p><span class="lang-tr">S-Pen ve M-Pencil tuşlarına araç ata; tüm not ve belgelerini tek <code>.cizelbackup</code> dosyasıyla taşı.</span><span class="lang-en">Map S-Pen and M-Pencil shortcuts to tools and move everything in one <code>.cizelbackup</code> file.</span></p>
           </article>
         </div>
       </div>
@@ -1905,13 +2309,13 @@
             </h2>
           </div>
           <a class="btn-secondary" href="https://github.com/hmtshnarslan/cizel/releases" target="_blank" rel="noopener noreferrer">
-            <span class="lang-tr">Tüm GitHub<span class="fn-ref" style="color:inherit;">³</span> Sürümleri &nearr;</span>
-            <span class="lang-en">All GitHub<span class="fn-ref" style="color:inherit;">³</span> Releases &nearr;</span>
+            <span class="lang-tr">Tüm GitHub Sürümleri &nearr;</span>
+            <span class="lang-en">All GitHub Releases &nearr;</span>
           </a>
         </div>
 
         <div class="release-list" id="release-list">
-          <article class="release-card latest reveal" data-tag="v1.3.1">
+          <article class="release-card latest" data-tag="v1.3.1">
             <div class="release-top">
               <div class="release-title-wrap">
                 <span class="ver-pill">v1.3.1</span>
@@ -1942,19 +2346,25 @@
 
             <div class="release-footer">
               <div class="checksum-box">
-                <span>SHA-256:</span>
+                <span><span class="lang-tr">SHA-256 (Dosya bütünlük kodu):</span><span class="lang-en">SHA-256 (Integrity hash):</span></span>
                 <code id="sha256-v131">df62fc01da32d6f9e630b2ae226ea59e3a6322f2e3aecdce5933074edc0d1872</code>
                 <button type="button" class="copy-btn" data-copy="df62fc01da32d6f9e630b2ae226ea59e3a6322f2e3aecdce5933074edc0d1872">
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
               <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.3.1.apk (88.7 MB)</span>
               </a>
             </div>
           </article>
 
+          <details class="older-releases" id="older-releases">
+            <summary>
+              <span class="lang-tr">Önceki sürümleri göster (5 sürüm)</span>
+              <span class="lang-en">Show earlier releases (5 versions)</span>
+            </summary>
+            <div class="older-releases-inner">
           <article class="release-card" data-tag="v1.3.0">
             <div class="release-top">
               <div class="release-title-wrap">
@@ -1991,19 +2401,13 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.0/Cizel_v1.3.0.apk">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.0/Cizel_v1.3.0.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.3.0.apk (88.6 MB)</span>
               </a>
             </div>
           </article>
 
-          <details class="older-releases" id="older-releases">
-            <summary>
-              <span class="lang-tr">Önceki sürümleri göster (4 sürüm)</span>
-              <span class="lang-en">Show earlier releases (4 versions)</span>
-            </summary>
-            <div class="older-releases-inner">
           <article class="release-card" data-tag="v1.2.0">
             <div class="release-top">
               <div class="release-title-wrap">
@@ -2040,7 +2444,7 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.2.0/Cizel_v1.2.0.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.2.0/Cizel_v1.2.0.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.2.0.apk (87.9 MB)</span>
               </a>
@@ -2081,7 +2485,7 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.1.1/Cizel_v1.1.1.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.1.1/Cizel_v1.1.1.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.1.1.apk (36.0 MB)</span>
               </a>
@@ -2124,7 +2528,7 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.1.0/Cizel_v1.1.0.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.1.0/Cizel_v1.1.0.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.1.0.apk (35.9 MB)</span>
               </a>
@@ -2167,7 +2571,7 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.0.0/Cizel_v1.0.0.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.0.0/Cizel_v1.0.0.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.0.0.apk (35.5 MB)</span>
               </a>
@@ -2192,8 +2596,8 @@
       </div>
       <div class="footer-meta">
         <code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull;
-        <span class="lang-tr">Bu web sayfası çerez veya analiz kodu içermez.</span>
-        <span class="lang-en">This page uses no cookies or analytics trackers.</span>
+        <span class="lang-tr">Çerez veya analiz kodu içermez; en güncel sürümü göstermek için salt-okunur GitHub API kontrolü yapılır.</span>
+        <span class="lang-en">Zero cookies or analytics; performs a read-only GitHub API check to display the latest release.</span>
       </div>
       <div class="trademarks-block" id="trademarks">
         <div class="lang-tr">
@@ -2213,10 +2617,16 @@
   </footer>
 
   <!-- Lightbox Modal -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme">
-    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Kapat">&times;</button>
-    <img id="lightbox-img" src="" alt="">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Ekran görüntüsü önizleme" data-aria-tr="Ekran görüntüsü önizleme" data-aria-en="Screenshot preview">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Önceki" data-aria-tr="Önceki ekran görüntüsü" data-aria-en="Previous screenshot">&lsaquo;</button>
+      <img id="lightbox-img" alt="">
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Sonraki" data-aria-tr="Sonraki ekran görüntüsü" data-aria-en="Next screenshot">&rsaquo;</button>
+    </div>
+    <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
+  <div class="sr-only" id="copy-live" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -2225,21 +2635,46 @@
       var currentLang = 'tr';
       var themeMode = 'system';
 
+      var metaThemeColor = document.getElementById('meta-theme-color');
+      var headerThemeBtn = document.getElementById('header-theme-btn');
+      var headerThemeIcon = document.getElementById('header-theme-icon');
+      var themeIcons = {
+        system: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/>',
+        light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      };
+
+      function syncThemeMeta() {
+        if (!metaThemeColor) return;
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var isDark = themeMode === 'dark' || (themeMode === 'system' && prefersDark);
+        metaThemeColor.setAttribute('content', isDark ? '#0D1016' : '#FAF7F0');
+      }
+
       function applyTheme(mode) {
         themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
         if (themeMode === 'system') html.removeAttribute('data-theme');
         else html.setAttribute('data-theme', themeMode);
         try { localStorage.setItem('cizel_store_theme', themeMode); } catch (_) {}
+        var en = currentLang === 'en';
+        var map = {
+          system: en ? 'System' : 'Sistem',
+          light: en ? 'Light' : 'Açık',
+          dark: en ? 'Dark' : 'Koyu'
+        };
         var tBtn = document.getElementById('drawer-theme-btn');
-        if (tBtn) {
-          var en = currentLang === 'en';
-          var map = {
-            system: en ? '◐ System' : '◐ Sistem',
-            light: en ? '☀️ Light' : '☀️ Açık',
-            dark: en ? '🌙 Dark' : '🌙 Koyu'
-          };
-          tBtn.textContent = map[themeMode];
+        if (tBtn) tBtn.textContent = map[themeMode];
+        if (headerThemeBtn) {
+          var lbl = (en ? 'Theme: ' : 'Tema: ') + map[themeMode];
+          headerThemeBtn.setAttribute('aria-label', lbl);
+          headerThemeBtn.setAttribute('title', lbl);
         }
+        if (headerThemeIcon) headerThemeIcon.innerHTML = themeIcons[themeMode] || themeIcons.system;
+        syncThemeMeta();
+      }
+      if (window.matchMedia) {
+        var darkMq = window.matchMedia('(prefers-color-scheme: dark)');
+        if (darkMq.addEventListener) darkMq.addEventListener('change', syncThemeMeta);
       }
 
       try {
@@ -2247,20 +2682,49 @@
         if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') themeMode = savedTheme;
       } catch (_) {}
 
+      function fmtDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        try {
+          return d.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'tr-TR', {
+            year: 'numeric', month: 'long', day: 'numeric'
+          });
+        } catch (_) {
+          return iso.slice(0, 10);
+        }
+      }
+
+      function syncBilingualAttrs() {
+        var en = currentLang === 'en';
+        document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach(function (el) {
+          el.setAttribute('aria-label', en ? el.getAttribute('data-aria-en') : el.getAttribute('data-aria-tr'));
+        });
+        document.querySelectorAll('[data-alt-tr][data-alt-en]').forEach(function (el) {
+          el.setAttribute('alt', en ? el.getAttribute('data-alt-en') : el.getAttribute('data-alt-tr'));
+        });
+        document.querySelectorAll('.release-date[data-iso]').forEach(function (el) {
+          el.textContent = fmtDate(el.getAttribute('data-iso'));
+        });
+      }
+
       function setLang(lang) {
         currentLang = lang === 'en' ? 'en' : 'tr';
         html.setAttribute('data-lang', currentLang);
         html.setAttribute('lang', currentLang);
         document.title = currentLang === 'en'
-          ? 'Cizel — Knowledge Universe, Offline PDF & Notes'
-          : 'Çizel — Bilgi Evreni, Çevrimdışı PDF & Not Defteri';
+          ? 'Cizel — Knowledge Universe, Offline PDF, Word & Notes'
+          : 'Çizel — Bilgi Evreni, Çevrimdışı PDF, Word & Not Defteri';
         langBtns.forEach(function (btn) {
-          btn.classList.toggle('active', btn.getAttribute('data-set-lang') === currentLang);
+          var isActive = btn.getAttribute('data-set-lang') === currentLang;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
         });
         try {
           localStorage.setItem('cizel_site_lang', currentLang);
           localStorage.setItem('cizel_lang', currentLang);
         } catch (_) {}
+        syncBilingualAttrs();
         applyTheme(themeMode);
       }
 
@@ -2278,12 +2742,34 @@
         });
       });
 
+      function cycleTheme() {
+        var next = { system: 'light', light: 'dark', dark: 'system' };
+        applyTheme(next[themeMode] || 'system');
+      }
       var dThemeBtn = document.getElementById('drawer-theme-btn');
-      if (dThemeBtn) {
-        dThemeBtn.addEventListener('click', function () {
-          var next = { system: 'light', light: 'dark', dark: 'system' };
-          applyTheme(next[themeMode] || 'system');
-        });
+      if (dThemeBtn) dThemeBtn.addEventListener('click', cycleTheme);
+      if (headerThemeBtn) headerThemeBtn.addEventListener('click', cycleTheme);
+
+      // Focus trap helper
+      function getFocusable(root) {
+        if (!root) return [];
+        return Array.prototype.slice.call(
+          root.querySelectorAll('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')
+        ).filter(function (el) { return el.offsetParent !== null; });
+      }
+      function trapTab(e, container) {
+        if (e.key !== 'Tab') return;
+        var items = getFocusable(container);
+        if (!items.length) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
       }
 
       // Unified Left Drawer
@@ -2291,78 +2777,41 @@
       var siteDrawer = document.getElementById('site-drawer');
       var drawerBackdrop = document.getElementById('site-drawer-backdrop');
       var drawerCloseBtn = document.getElementById('drawer-close-btn');
+      var drawerOpener = null;
       function setDrawer(open) {
         if (!siteDrawer || !drawerBackdrop || !navMenuBtn) return;
+        if (open) drawerOpener = document.activeElement;
         siteDrawer.classList.toggle('open', open);
         drawerBackdrop.classList.toggle('open', open);
         siteDrawer.setAttribute('aria-hidden', String(!open));
+        if (open) {
+          siteDrawer.removeAttribute('inert');
+          document.body.style.overflow = 'hidden';
+          setTimeout(function () { if (drawerCloseBtn) drawerCloseBtn.focus(); }, 20);
+        } else {
+          siteDrawer.setAttribute('inert', '');
+          document.body.style.overflow = '';
+          if (drawerOpener && typeof drawerOpener.focus === 'function') {
+            drawerOpener.focus();
+            drawerOpener = null;
+          }
+        }
         navMenuBtn.setAttribute('aria-expanded', String(open));
       }
       if (navMenuBtn) navMenuBtn.addEventListener('click', function () { setDrawer(true); });
       if (drawerCloseBtn) drawerCloseBtn.addEventListener('click', function () { setDrawer(false); });
       if (drawerBackdrop) drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
-      document.querySelectorAll('.site-drawer a[href^="./index.html#"]').forEach(function (a) {
+      document.querySelectorAll('.site-drawer a[href^="#"]').forEach(function (a) {
         a.addEventListener('click', function () { setDrawer(false); });
       });
       document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && siteDrawer && siteDrawer.classList.contains('open')) setDrawer(false);
+        if (siteDrawer && siteDrawer.classList.contains('open')) {
+          if (e.key === 'Escape') { setDrawer(false); return; }
+          trapTab(e, siteDrawer);
+        }
       });
 
-      // Carousel controls
-      var gallery = document.getElementById('gallery');
-      var prevBtn = document.getElementById('prev-slide');
-      var nextBtn = document.getElementById('next-slide');
-      if (gallery && prevBtn && nextBtn) {
-        var scrollAmount = function () { return Math.max(300, gallery.clientWidth * 0.72); };
-        prevBtn.addEventListener('click', function () {
-          gallery.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
-        });
-        nextBtn.addEventListener('click', function () {
-          gallery.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
-        });
-      }
-
-      // Lightbox
-      var lightbox = document.getElementById('lightbox');
-      var lightboxImg = document.getElementById('lightbox-img');
-      var lightboxClose = document.getElementById('lightbox-close');
-      document.querySelectorAll('.slide-card, .universe-media').forEach(function (card) {
-        card.addEventListener('click', function () {
-          var src = card.getAttribute('data-full');
-          var img = card.querySelector('img');
-          if (!src || !lightbox || !lightboxImg) return;
-          lightboxImg.src = src;
-          lightboxImg.alt = img ? img.alt : '';
-          lightbox.classList.add('open');
-        });
-      });
-      function closeLightbox() {
-        if (lightbox) lightbox.classList.remove('open');
-      }
-      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
-      if (lightbox) {
-        lightbox.addEventListener('click', function (e) {
-          if (e.target === lightbox) closeLightbox();
-        });
-      }
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeLightbox();
-      });
-
-      // Copy checksum button
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          var val = btn.getAttribute('data-copy') || '';
-          if (!navigator.clipboard) return;
-          navigator.clipboard.writeText(val).then(function () {
-            var old = btn.innerHTML;
-            btn.textContent = currentLang === 'en' ? 'Copied!' : 'Kopyalandı!';
-            setTimeout(function () { btn.innerHTML = old; }, 1600);
-          }).catch(function () {});
-        });
-      });
-
-      // Optional dismissible Sticker Store announcement banner
+      // Dismissible compact Sticker Store note
       try {
         var storeBanner = document.getElementById('store-banner');
         var dismissBannerBtn = document.getElementById('dismiss-store-banner');
@@ -2376,6 +2825,186 @@
           });
         }
       } catch (_) {}
+
+      // Download started feedback & auto-open install accordion
+      var heroDlBtn = document.getElementById('hero-download-btn');
+      var installDetails = document.getElementById('install-details');
+      var dlToast = document.getElementById('download-toast');
+      if (heroDlBtn) {
+        heroDlBtn.addEventListener('click', function () {
+          if (installDetails) installDetails.open = true;
+          if (dlToast) dlToast.hidden = false;
+        });
+      }
+
+      // Carousel controls, boundary states & pagination dots
+      var gallery = document.getElementById('gallery');
+      var prevBtn = document.getElementById('prev-slide');
+      var nextBtn = document.getElementById('next-slide');
+      var galleryDots = document.getElementById('gallery-dots');
+      var slideCards = gallery ? Array.prototype.slice.call(gallery.querySelectorAll('.slide-card')) : [];
+      var dotButtons = [];
+      function updateGalleryState() {
+        if (!gallery) return;
+        var maxScroll = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+        if (prevBtn) prevBtn.disabled = gallery.scrollLeft <= 4;
+        if (nextBtn) nextBtn.disabled = gallery.scrollLeft >= maxScroll - 4;
+        if (dotButtons.length && slideCards.length) {
+          var gLeft = gallery.getBoundingClientRect().left;
+          var bestIdx = 0;
+          var bestDist = Infinity;
+          slideCards.forEach(function (card, idx) {
+            var dist = Math.abs(card.getBoundingClientRect().left - gLeft);
+            if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+          });
+          dotButtons.forEach(function (d, idx) {
+            var active = idx === bestIdx;
+            d.classList.toggle('active', active);
+            d.setAttribute('aria-current', active ? 'true' : 'false');
+          });
+        }
+      }
+      if (gallery && galleryDots && slideCards.length) {
+        slideCards.forEach(function (card, idx) {
+          var dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
+          dot.setAttribute('aria-label', (idx + 1) + ' / ' + slideCards.length);
+          dot.addEventListener('click', function () {
+            gallery.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+          });
+          galleryDots.appendChild(dot);
+          dotButtons.push(dot);
+        });
+      }
+      if (gallery && prevBtn && nextBtn) {
+        var scrollAmount = function () { return Math.max(300, gallery.clientWidth * 0.72); };
+        prevBtn.addEventListener('click', function () {
+          gallery.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          gallery.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
+        });
+        gallery.addEventListener('scroll', updateGalleryState, { passive: true });
+        window.addEventListener('resize', updateGalleryState);
+        updateGalleryState();
+      }
+
+      // Lightbox with keyboard navigation, focus trap & caption
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-caption');
+      var lightboxClose = document.getElementById('lightbox-close');
+      var lightboxPrev = document.getElementById('lightbox-prev');
+      var lightboxNext = document.getElementById('lightbox-next');
+      var lbTriggers = Array.prototype.slice.call(document.querySelectorAll('.carousel .slide-trigger'));
+      var lbIndex = -1;
+      var lbOpener = null;
+
+      function renderLightboxItem(trigger) {
+        if (!trigger || !lightboxImg) return;
+        var src = trigger.getAttribute('data-full');
+        var img = trigger.querySelector('img');
+        if (!src) return;
+        lightboxImg.src = src;
+        lightboxImg.alt = img ? img.alt : '';
+        if (lightboxCap) {
+          var cap = currentLang === 'en' ? trigger.getAttribute('data-cap-en') : trigger.getAttribute('data-cap-tr');
+          lightboxCap.textContent = cap || (img ? img.alt : '');
+        }
+      }
+      function openLightbox(trigger) {
+        if (!lightbox || !lightboxImg) return;
+        lbOpener = trigger;
+        lbIndex = lbTriggers.indexOf(trigger);
+        renderLightboxItem(trigger);
+        var hasNav = lbIndex >= 0 && lbTriggers.length > 1;
+        if (lightboxPrev) lightboxPrev.style.display = hasNav ? 'inline-flex' : 'none';
+        if (lightboxNext) lightboxNext.style.display = hasNav ? 'inline-flex' : 'none';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      }
+      function stepLightbox(delta) {
+        if (lbIndex < 0 || !lbTriggers.length) return;
+        lbIndex = (lbIndex + delta + lbTriggers.length) % lbTriggers.length;
+        renderLightboxItem(lbTriggers[lbIndex]);
+      }
+      function closeLightbox() {
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+        if (lbOpener && typeof lbOpener.focus === 'function') {
+          lbOpener.focus();
+          lbOpener = null;
+        }
+      }
+      document.querySelectorAll('.slide-trigger').forEach(function (trigger) {
+        trigger.addEventListener('click', function () { openLightbox(trigger); });
+      });
+      if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+      if (lightboxPrev) lightboxPrev.addEventListener('click', function () { stepLightbox(-1); });
+      if (lightboxNext) lightboxNext.addEventListener('click', function () { stepLightbox(1); });
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox || !lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowLeft') { stepLightbox(-1); return; }
+        if (e.key === 'ArrowRight') { stepLightbox(1); return; }
+        trapTab(e, lightbox);
+      });
+
+      // Copy checksum button (double-click safe, execCommand fallback, aria-live)
+      var copyLive = document.getElementById('copy-live');
+      function restoreCopyBtn(btn) {
+        btn.innerHTML = '<span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>';
+      }
+      function fallbackCopyText(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          return ok;
+        } catch (_) {
+          return false;
+        }
+      }
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        var timer = 0;
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-copy') || '';
+          var done = function (ok) {
+            clearTimeout(timer);
+            if (ok) {
+              var msg = currentLang === 'en' ? 'Copied!' : 'Kopyalandı!';
+              btn.textContent = msg;
+              if (copyLive) copyLive.textContent = msg;
+            } else {
+              var err = currentLang === 'en' ? 'Select & copy manually' : 'Elle kopyala';
+              btn.textContent = err;
+              if (copyLive) copyLive.textContent = err;
+            }
+            timer = setTimeout(function () { restoreCopyBtn(btn); }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).then(function () { done(true); }).catch(function () {
+              done(fallbackCopyText(val));
+            });
+          } else {
+            done(fallbackCopyText(val));
+          }
+        });
+      });
 
       // Interactive Feature Mini-Widgets
       var currentFmt = 'pdf';
@@ -2393,7 +3022,11 @@
         var sLbl = document.getElementById('demo-stylus-lbl');
         if (sBtn && sLbl) {
           var tool = sBtn.getAttribute('data-tool') || 'pen';
-          sLbl.textContent = tool === 'eraser' ? (en ? '🧽 Eraser' : '🧽 Silgi') : (en ? '✒️ Pen' : '✒️ Kalem');
+          var isEraser = tool === 'eraser';
+          var penIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+          var eraserIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>';
+          sLbl.innerHTML = (isEraser ? eraserIcon : penIcon) + '<span>' + (isEraser ? (en ? 'Eraser' : 'Silgi') : (en ? 'Pen' : 'Kalem')) + '</span>';
+          sBtn.setAttribute('aria-pressed', String(isEraser));
         }
         var lp = document.getElementById('demo-pane-left');
         var ll = document.getElementById('demo-pane-left-lbl');
@@ -2510,9 +3143,23 @@
       }
 
       if (inkCanvas) {
-        replayInkStroke();
+        var inkDrawCue = document.getElementById('ink-draw-cue');
+        renderInkCanvas();
+        if ('IntersectionObserver' in window && !reducedMotion) {
+          var inkPlayed = false;
+          var inkIo = new IntersectionObserver(function (entries) {
+            if (inkPlayed) return;
+            if (entries.some(function (en) { return en.isIntersecting; })) {
+              inkPlayed = true;
+              replayInkStroke();
+              inkIo.disconnect();
+            }
+          }, { threshold: 0.25 });
+          inkIo.observe(inkCanvas);
+        }
         window.addEventListener('resize', renderInkCanvas);
         inkCanvas.addEventListener('pointerdown', function (e) {
+          if (inkDrawCue) inkDrawCue.style.display = 'none';
           var r = inkCanvas.getBoundingClientRect();
           activeStroke = {
             color: inkColor,
@@ -2547,13 +3194,19 @@
         sw.addEventListener('click', function () {
           var color = sw.getAttribute('data-ink-swatch');
           if (color) inkColor = color;
-          document.querySelectorAll('[data-ink-swatch]').forEach(function (x) { x.classList.toggle('active', x === sw); });
+          document.querySelectorAll('[data-ink-swatch]').forEach(function (x) {
+            var active = x === sw;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
+          });
           replayInkStroke();
         });
       });
       if (inkResetBtn) {
         inkResetBtn.addEventListener('click', function () {
           inkUserStrokes = [];
+          var cue = document.getElementById('ink-draw-cue');
+          if (cue) cue.style.display = '';
           replayInkStroke();
         });
       }
@@ -2874,7 +3527,11 @@
         document.querySelectorAll('[data-home-graph]').forEach(function (btn) {
           btn.addEventListener('click', function () {
             homeUni.setMode(btn.getAttribute('data-home-graph'));
-            document.querySelectorAll('[data-home-graph]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+            document.querySelectorAll('[data-home-graph]').forEach(function (x) {
+              var active = x === btn;
+              x.classList.toggle('active', active);
+              x.setAttribute('aria-pressed', String(active));
+            });
           });
         });
       }
@@ -2886,12 +3543,14 @@
       if (uniTabLive && uniTabShot && uniLiveWrap && uniShotWrap) {
         uniTabLive.addEventListener('click', function () {
           uniTabLive.classList.add('active'); uniTabShot.classList.remove('active');
+          uniTabLive.setAttribute('aria-selected', 'true'); uniTabShot.setAttribute('aria-selected', 'false');
           uniLiveWrap.style.display = 'block'; uniShotWrap.style.display = 'none';
           if (uniModesRow) uniModesRow.style.display = 'inline-flex';
           if (homeUni) homeUni.resize();
         });
         uniTabShot.addEventListener('click', function () {
           uniTabShot.classList.add('active'); uniTabLive.classList.remove('active');
+          uniTabShot.setAttribute('aria-selected', 'true'); uniTabLive.setAttribute('aria-selected', 'false');
           uniLiveWrap.style.display = 'none'; uniShotWrap.style.display = 'block';
           if (uniModesRow) uniModesRow.style.display = 'none';
         });
@@ -2912,14 +3571,22 @@
         btn.addEventListener('click', function () {
           var t = btn.getAttribute('data-mini-theme-btn');
           if (miniTablet && t) miniTablet.setAttribute('data-mini-theme', t);
-          document.querySelectorAll('[data-mini-theme-btn]').forEach(function (x) { x.classList.toggle('active', x === btn); });
+          document.querySelectorAll('[data-mini-theme-btn]').forEach(function (x) {
+            var active = x === btn;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
+          });
         });
       });
 
       // Card 4: Tabs & Unified Split View paper mode
       document.querySelectorAll('[data-mini-tab]').forEach(function (tab) {
         tab.addEventListener('click', function () {
-          document.querySelectorAll('[data-mini-tab]').forEach(function (x) { x.classList.toggle('active', x === tab); });
+          document.querySelectorAll('[data-mini-tab]').forEach(function (x) {
+            var active = x === tab;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-selected', String(active));
+          });
           syncInteractiveLabels();
         });
       });
@@ -2930,7 +3597,11 @@
           var mode = pill.getAttribute('data-split-paper') || 'warm';
           if (leftPane) leftPane.setAttribute('data-pane-mode', mode);
           if (rightPane) rightPane.setAttribute('data-pane-mode', mode);
-          document.querySelectorAll('[data-split-paper]').forEach(function (x) { x.classList.toggle('active', x === pill); });
+          document.querySelectorAll('[data-split-paper]').forEach(function (x) {
+            var active = x === pill;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
+          });
         });
       });
 
@@ -2938,7 +3609,11 @@
       document.querySelectorAll('[data-fmt]').forEach(function (tile) {
         tile.addEventListener('click', function () {
           currentFmt = tile.getAttribute('data-fmt') || 'pdf';
-          document.querySelectorAll('[data-fmt]').forEach(function (x) { x.classList.toggle('active', x === tile); });
+          document.querySelectorAll('[data-fmt]').forEach(function (x) {
+            var active = x === tile;
+            x.classList.toggle('active', active);
+            x.setAttribute('aria-pressed', String(active));
+          });
           syncInteractiveLabels();
         });
       });
@@ -2956,12 +3631,15 @@
       function safeGhUrl(u) {
         return (typeof u === 'string' && /^https:\/\/github\.com\/hmtshnarslan\/cizel\//.test(u)) ? u : '';
       }
-      // Scroll reveal (never leaves content hidden if IntersectionObserver is unavailable)
+      // Scroll reveal with immediate check and hashchange failsafe
       (function initReveal() {
         var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var targets = document.querySelectorAll('.reveal');
-        if (reduced || !('IntersectionObserver' in window) || !targets.length) {
+        function showAll() {
           targets.forEach(function (el) { el.classList.add('is-visible'); });
+        }
+        if (reduced || !('IntersectionObserver' in window) || !targets.length) {
+          showAll();
           return;
         }
         html.classList.add('has-reveal');
@@ -2972,32 +3650,30 @@
               io.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
-        targets.forEach(function (el) { io.observe(el); });
+        }, { threshold: 0.04, rootMargin: '0px 0px -12px 0px' });
+        targets.forEach(function (el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight + 80) el.classList.add('is-visible');
+          else io.observe(el);
+        });
+        window.addEventListener('hashchange', showAll);
       })();
       function esc(s) {
         return String(s || '').replace(/[&<>"']/g, function (c) {
           return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
         });
       }
-      function fmtDate(iso) {
-        if (!iso) return '';
-        var d = new Date(iso);
-        if (isNaN(d.getTime())) return '';
-        try {
-          return d.toLocaleDateString(currentLang === 'en' ? 'en-US' : 'tr-TR', {
-            year: 'numeric', month: 'long', day: 'numeric'
-          });
-        } catch (_) {
-          return iso.slice(0, 10);
-        }
+      function stripMd(s) {
+        return String(s || '').replace(/\*\*/g, '').replace(/`/g, '');
       }
       fetch('https://api.github.com/repos/hmtshnarslan/cizel/releases', {
         headers: { 'Accept': 'application/vnd.github+json' }
       }).then(function (r) {
         return r.ok ? r.json() : null;
-      }).then(function (releases) {
-        if (!Array.isArray(releases) || !releases.length) return;
+      }).then(function (rawReleases) {
+        if (!Array.isArray(rawReleases) || !rawReleases.length) return;
+        var releases = rawReleases.filter(function (rel) { return rel && !rel.draft && !rel.prerelease && rel.tag_name; });
+        if (!releases.length) return;
         var list = document.getElementById('release-list');
         if (!list) return;
         var latest = releases[0];
@@ -3015,45 +3691,52 @@
           if (heroVer) heroVer.textContent = latest.tag_name;
           if (trLbl) trLbl.textContent = 'APK İndir (' + latest.tag_name + ' • ' + mb + ' MB)';
           if (enLbl) enLbl.textContent = 'Download APK (' + latest.tag_name + ' • ' + mb + ' MB)';
+          document.querySelectorAll('.install-apk-name').forEach(function (codeEl) {
+            codeEl.textContent = latestApk.name;
+          });
         }
-        // Prepend any releases newer than the static built-in v1.0.0 card
-        var newer = releases.filter(function (rel) {
-          return rel && rel.tag_name && !list.querySelector('[data-tag="' + rel.tag_name.replace(/"/g, '') + '"]');
+        var existingTags = {};
+        list.querySelectorAll('[data-tag]').forEach(function (el) {
+          existingTags[el.getAttribute('data-tag')] = true;
         });
+        var newer = releases.filter(function (rel) { return !existingTags[rel.tag_name]; });
         if (!newer.length) return;
         var oldLatest = list.querySelector('.release-card.latest');
         if (oldLatest) {
           oldLatest.classList.remove('latest');
           var oldPill = oldLatest.querySelector('.latest-pill');
           if (oldPill) oldPill.remove();
+          var oldDl = oldLatest.querySelector('.rel-dl');
+          if (oldDl) oldDl.classList.add('secondary');
         }
         newer.slice().reverse().forEach(function (rel, idx) {
+          var isNewest = idx === newer.length - 1;
           var apk = (rel.assets || []).find(function (a) {
             return a && a.name && a.name.toLowerCase().endsWith('.apk');
           });
           var lines = String(rel.body || '').split(/\r?\n/)
             .map(function (l) { return l.trim(); })
             .filter(function (l) { return l.indexOf('- ') === 0 || l.indexOf('• ') === 0; })
-            .map(function (l) { return '<li>' + esc(l.slice(2)) + '</li>'; })
+            .map(function (l) { return '<li>' + esc(stripMd(l.slice(2))) + '</li>'; })
             .join('');
           var card = document.createElement('article');
-          card.className = 'release-card' + (idx === newer.length - 1 ? ' latest' : '');
+          card.className = 'release-card' + (isNewest ? ' latest' : '');
           card.setAttribute('data-tag', rel.tag_name);
           var safeApkUrl = apk ? safeGhUrl(apk.browser_download_url) : '';
           var safeRelUrl = safeGhUrl(rel.html_url);
           var dlHtml = safeApkUrl
-            ? '<a class="rel-dl" href="' + esc(safeApkUrl) + '">' + esc(apk.name) + ' (' + (apk.size / (1024 * 1024)).toFixed(1) + ' MB)</a>'
-            : (safeRelUrl ? '<a class="rel-dl" href="' + esc(safeRelUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Release</a>' : '');
+            ? '<a class="rel-dl' + (isNewest ? '' : ' secondary') + '" href="' + esc(safeApkUrl) + '">' + esc(apk.name) + ' (' + (apk.size / (1024 * 1024)).toFixed(1) + ' MB)</a>'
+            : (safeRelUrl ? '<a class="rel-dl secondary" href="' + esc(safeRelUrl) + '" target="_blank" rel="noopener noreferrer">GitHub Release</a>' : '');
           card.innerHTML =
             '<div class="release-top">' +
               '<div class="release-title-wrap">' +
                 '<span class="ver-pill">' + esc(rel.tag_name) + '</span>' +
-                (idx === newer.length - 1 ? '<span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>' : '') +
+                (isNewest ? '<span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>' : '') +
                 '<h3>' + esc(rel.name || rel.tag_name) + '</h3>' +
               '</div>' +
-              '<div class="release-date">' + esc(fmtDate(rel.published_at)) + '</div>' +
+              '<div class="release-date" data-iso="' + esc(rel.published_at || '') + '">' + esc(fmtDate(rel.published_at)) + '</div>' +
             '</div>' +
-            (lines ? '<ul class="release-highlights">' + lines + '</ul>' : '<p>' + esc((rel.body || '').slice(0, 320)) + '</p>') +
+            (lines ? '<ul class="release-highlights">' + lines + '</ul>' : '<p>' + esc(stripMd(rel.body || '').slice(0, 320)) + '</p>') +
             '<div class="release-footer"><span></span>' + dlHtml + '</div>';
           list.insertBefore(card, list.firstChild);
         });

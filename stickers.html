@@ -1,86 +1,180 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-lang="tr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://cizel.hmtshnarslan.workers.dev https://raw.githubusercontent.com; base-uri 'none'; form-action 'none';" />
   <title>Çizel — Topluluk Çıkartma Mağazası</title>
+  <meta name="description" content="Çizel için 36+ ücretsiz çevrimdışı çıkartma paketi indir, kendi yapay zekânla özel paket üret veya toplulukla paylaş." />
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" id="meta-theme-color" content="#0D1016" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Çizel" />
+  <meta property="og:title" content="Çizel — Topluluk Çıkartma Mağazası" />
+  <meta property="og:description" content="Ücretsiz çevrimdışı çıkartma paketleri, tek çıkartma indirme ve yapay zekâ istem oluşturucu." />
+  <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
+  <link rel="apple-touch-icon" href="./assets/icon.png" />
   <style>
     :root {
-      --bg: #eef2f8;
-      --card: #ffffff;
-      --surface-alt: #f8fafc;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #3b5bdb;
-      --accent-soft: rgba(59, 91, 219, 0.10);
-      --border: rgba(15, 23, 42, 0.10);
-      --danger: #b91c1c;
-      --ok: #15803d;
-      --input-bg: #ffffff;
-      --notice-bg: rgba(59, 91, 219, 0.08);
-      --notice-border: rgba(59, 91, 219, 0.22);
-      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --bg: #FAF7F0;
+      --card: #FFFFFF;
+      --surface-alt: #F7F2E7;
+      --text: #16181F;
+      --muted: #525866;
+      --accent: #2B4BC8;
+      --accent-soft: rgba(43, 75, 200, 0.10);
+      --btn-bg: #2B4BC8;
+      --btn-hover: #213BA6;
+      --btn-fg: #FFFFFF;
+      --gold: #7C5312;
+      --gold-soft: rgba(124, 83, 18, 0.10);
+      --gold-border: rgba(124, 83, 18, 0.30);
+      --border: #E5DEC9;
+      --header-bg: rgba(250, 247, 240, 0.88);
+      --danger: #B91C1C;
+      --ok: #15624D;
+      --input-bg: #FFFFFF;
+      --notice-bg: rgba(43, 75, 200, 0.07);
+      --notice-border: rgba(43, 75, 200, 0.22);
+      --warn-bg: rgba(217, 119, 6, 0.10);
+      --warn-border: rgba(217, 119, 6, 0.35);
+      --shadow-card: 0 4px 14px rgba(22, 24, 31, 0.05);
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #0b1120;
-        --card: #151e31;
-        --surface-alt: #0f172a;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #60a5fa;
-        --accent-soft: rgba(96, 165, 250, 0.16);
-        --border: rgba(148, 163, 184, 0.18);
-        --danger: #f87171;
-        --ok: #4ade80;
-        --input-bg: #0f172a;
-        --notice-bg: rgba(96, 165, 250, 0.10);
-        --notice-border: rgba(96, 165, 250, 0.26);
-        --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.35);
+        --bg: #0D1016;
+        --card: #151A23;
+        --surface-alt: #1B212C;
+        --text: #F6F2EA;
+        --muted: #AEB5C4;
+        --accent: #748FFC;
+        --accent-soft: rgba(116, 143, 252, 0.16);
+        --btn-bg: #4263EB;
+        --btn-hover: #5371F0;
+        --btn-fg: #FFFFFF;
+        --gold: #E2BE78;
+        --gold-soft: rgba(226, 190, 120, 0.12);
+        --gold-border: rgba(226, 190, 120, 0.34);
+        --border: #252C38;
+        --header-bg: rgba(13, 16, 22, 0.88);
+        --danger: #F87171;
+        --ok: #8EE6CF;
+        --input-bg: #0E1218;
+        --notice-bg: rgba(116, 143, 252, 0.10);
+        --notice-border: rgba(116, 143, 252, 0.26);
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-border: rgba(245, 158, 11, 0.42);
+        --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.30);
         color-scheme: dark;
       }
     }
     :root[data-theme="dark"] {
-      --bg: #0b1120;
-      --card: #151e31;
-      --surface-alt: #0f172a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.16);
-      --border: rgba(148, 163, 184, 0.18);
-      --danger: #f87171;
-      --ok: #4ade80;
-      --input-bg: #0f172a;
-      --notice-bg: rgba(96, 165, 250, 0.10);
-      --notice-border: rgba(96, 165, 250, 0.26);
-      --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.35);
+      --bg: #0D1016;
+      --card: #151A23;
+      --surface-alt: #1B212C;
+      --text: #F6F2EA;
+      --muted: #AEB5C4;
+      --accent: #748FFC;
+      --accent-soft: rgba(116, 143, 252, 0.16);
+      --btn-bg: #4263EB;
+      --btn-hover: #5371F0;
+      --btn-fg: #FFFFFF;
+      --gold: #E2BE78;
+      --gold-soft: rgba(226, 190, 120, 0.12);
+      --gold-border: rgba(226, 190, 120, 0.34);
+      --border: #252C38;
+      --header-bg: rgba(13, 16, 22, 0.88);
+      --danger: #F87171;
+      --ok: #8EE6CF;
+      --input-bg: #0E1218;
+      --notice-bg: rgba(116, 143, 252, 0.10);
+      --notice-border: rgba(116, 143, 252, 0.26);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(245, 158, 11, 0.42);
+      --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.30);
       color-scheme: dark;
     }
+    :root[data-theme="light"] { color-scheme: light; }
     * { box-sizing: border-box; }
+    html { overflow-x: clip; scroll-behavior: smooth; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 64px; }
-    header {
-      display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
-      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
+    button, input, select, textarea { font-family: inherit; }
+    :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 20px 20px 64px; }
+
+    /* Unified Sticky Site Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; height: 66px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; font-size: 1.12rem; color: var(--text); flex-shrink: 0;
+    }
+    .brand-link img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: none; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--accent-soft); color: var(--text); }
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .menu-btn { display: none; }
+    }
+    .header-theme-btn {
+      width: 40px; height: 40px; min-height: 40px; padding: 0; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .header-theme-btn:hover { border-color: var(--gold-border); }
+    .header-lang-switch {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--card); overflow: hidden; flex-shrink: 0;
+    }
+    .header-lang-switch button {
+      border: 0; border-radius: 0; background: transparent; color: var(--muted);
+      min-width: 40px; min-height: 40px; padding: 6px 12px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer; justify-content: center;
+    }
+    .header-lang-switch button.active { background: var(--btn-bg); color: var(--btn-fg); }
+
+    .store-hero {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 16px; border-bottom: 1px solid var(--border);
+    }
+    .store-hero-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .menu-btn {
       width: 40px; height: 40px; border-radius: 11px; padding: 0;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; min-height: 40px;
     }
-    .menu-btn:hover { border-color: var(--accent); }
+    .menu-btn:hover { border-color: var(--gold-border); }
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(7, 9, 13, 0.52); backdrop-filter: blur(4px);
@@ -91,18 +185,19 @@
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
       width: min(300px, 84vw); background: var(--card); border-right: 1px solid var(--border);
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
-      transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-104%); visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto;
     }
-    .site-drawer.open { transform: translateX(0); }
+    .site-drawer.open { transform: translateX(0); visibility: visible; }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
       padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .drawer-close {
-      width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px;
+      width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .drawer-section-title {
       font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
@@ -114,8 +209,9 @@
       border-radius: 12px; text-decoration: none; font-weight: 650; font-size: 0.94rem;
       color: var(--text); transition: background 0.14s, color 0.14s;
     }
+    .drawer-nav a svg { flex-shrink: 0; opacity: 0.86; }
     .drawer-nav a:hover { background: var(--surface-alt); }
-    .drawer-nav a.active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--notice-border); }
+    .drawer-nav a.active { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
     .drawer-footer {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
@@ -126,32 +222,24 @@
     }
     .drawer-pref-btn {
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700;
-      min-height: 34px; cursor: pointer;
+      border-radius: 999px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700;
+      min-height: 36px; cursor: pointer;
     }
     .logo {
-      width: 40px; height: 40px; border-radius: 12px; object-fit: cover;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14); flex-shrink: 0;
+      width: 36px; height: 36px; border-radius: 10px; object-fit: cover; flex-shrink: 0;
     }
-    h1 { font-size: 1.35rem; margin: 0; }
-    .sub { color: var(--muted); font-size: 0.86rem; margin: 2px 0 0; }
+    h1 { font-size: clamp(1.35rem, 3vw, 1.7rem); margin: 0; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 3px 0 0; }
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    header .actions { flex-shrink: 0; flex-wrap: nowrap; gap: 6px; }
-    header .actions button, header .actions .btn {
-      padding: 8px 11px; font-size: 0.84rem; white-space: nowrap;
-    }
-    @media (max-width: 820px) {
-      header { flex-wrap: wrap; gap: 12px; }
-      header .actions { flex-shrink: 1; flex-wrap: wrap; width: 100%; }
-    }
     button, .btn {
       border: 1px solid var(--border); background: var(--card); color: var(--text);
-      border-radius: 12px; padding: 9px 14px; font-weight: 600; font-size: 0.88rem;
+      border-radius: 12px; padding: 9px 14px; font-weight: 650; font-size: 0.88rem;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
       min-height: 40px;
     }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+    .btn-primary:hover:not(:disabled) { background: var(--btn-hover); border-color: var(--btn-hover); }
     .btn-icon { padding: 8px 10px; min-width: 40px; justify-content: center; }
     .card .actions { flex-wrap: nowrap; gap: 6px; }
     .card .actions button { padding: 8px 10px; font-size: 0.82rem; white-space: nowrap; justify-content: center; }
@@ -160,7 +248,7 @@
     .card .actions .btn-icon { flex: 0 0 38px; min-width: 38px; padding: 8px 0; }
     .card-engage {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding-top: 2px; font-size: 0.8rem; color: var(--muted);
+      margin-top: auto; padding-top: 4px; font-size: 0.8rem; color: var(--muted);
     }
     .engage-stat {
       display: inline-flex; align-items: center; gap: 4px; font-weight: 600;
@@ -171,9 +259,9 @@
     }
     .engage-btn {
       border: 1px solid var(--border); background: var(--surface-alt); color: var(--muted);
-      border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; font-weight: 700;
-      min-height: 30px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-      white-space: nowrap; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      border-radius: 999px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700;
+      min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+      white-space: nowrap; position: relative; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
     .engage-btn:hover { border-color: var(--accent); color: var(--text); }
     .engage-btn.liked {
@@ -232,8 +320,9 @@
     }
     .cat-pill:hover { border-color: var(--accent); }
     .cat-pill.active {
-      background: #2563eb; color: #fff; border-color: #2563eb;
+      background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg);
     }
+    .count-chip.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
     .cat-badge {
       display: inline-flex; align-items: center; font-size: 0.72rem; font-weight: 700;
       color: var(--accent); background: var(--accent-soft);
@@ -257,10 +346,10 @@
       padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
       color: var(--accent); background: var(--accent-soft); white-space: nowrap;
     }
-    .pack-badge.tone-editor { background: rgba(59, 91, 219, 0.15); color: var(--accent); }
-    .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.18); color: #b45309; }
-    .pack-badge.tone-new { background: rgba(22, 163, 74, 0.16); color: var(--ok); }
-    .pack-badge.tone-creator { background: rgba(124, 58, 237, 0.16); color: #7c3aed; }
+    .pack-badge.tone-editor { background: rgba(43, 75, 200, 0.12); color: #1E3A8A; }
+    .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.16); color: #92400E; }
+    .pack-badge.tone-new { background: rgba(22, 163, 74, 0.14); color: #166534; }
+    .pack-badge.tone-creator { background: transparent; color: var(--muted); padding: 0; font-size: 0.72rem; }
     :root[data-theme="dark"] .pack-badge.tone-editor { background: rgba(96, 165, 250, 0.22); color: #93c5fd; }
     :root[data-theme="dark"] .pack-badge.tone-new { background: rgba(74, 222, 128, 0.20); color: #86efac; }
     :root[data-theme="dark"] .pack-badge.tone-seasonal { color: #fbbf24; }
@@ -316,7 +405,9 @@
       .grid-2 { grid-template-columns: 1fr; }
       .cat-bar {
         flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
-        padding-bottom: 6px; scrollbar-width: thin;
+        padding-bottom: 6px; padding-right: 28px; scrollbar-width: thin;
+        -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 88%, transparent 100%);
       }
       .discover-bar input[type="search"] { flex: 1 1 100%; }
       .discover-bar select { flex: 1 1 auto; min-width: 130px; }
@@ -330,14 +421,47 @@
       font-size: 0.72rem; font-weight: 700; padding: 3px 9px;
       border-radius: 999px; white-space: nowrap;
     }
-    .pack-badge.tone-editor { background: rgba(59, 91, 219, 0.12); color: #1e3a8a; }
-    .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.16); color: #92400e; }
+    .pack-badge.tone-editor { background: rgba(43, 75, 200, 0.12); color: #1E3A8A; }
+    .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.16); color: #92400E; }
     .pack-badge.tone-new { background: rgba(22, 163, 74, 0.14); color: #166534; }
-    .pack-badge.tone-creator { background: rgba(124, 58, 237, 0.13); color: #5b21b6; }
-    .card.card-featured { border-top: 3px solid var(--accent); }
-    .card.card-seasonal { border-top: 3px solid #f59e0b; }
-    .preview.clickable { cursor: pointer; }
+    .pack-badge.tone-creator { background: transparent; color: var(--muted); padding: 0; font-size: 0.72rem; }
+    :root[data-theme="dark"] .pack-badge.tone-editor { background: rgba(116, 143, 252, 0.20); color: #BAC8FF; }
+    :root[data-theme="dark"] .pack-badge.tone-new { background: rgba(74, 222, 128, 0.18); color: #8EE6CF; }
+    :root[data-theme="dark"] .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.20); color: #FCD34D; }
+    :root[data-theme="dark"] .pack-badge.tone-creator { background: transparent; color: var(--muted); }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .pack-badge.tone-editor { background: rgba(116, 143, 252, 0.20); color: #BAC8FF; }
+      :root:not([data-theme="light"]) .pack-badge.tone-new { background: rgba(74, 222, 128, 0.18); color: #8EE6CF; }
+      :root:not([data-theme="light"]) .pack-badge.tone-seasonal { background: rgba(245, 158, 11, 0.20); color: #FCD34D; }
+      :root:not([data-theme="light"]) .pack-badge.tone-creator { background: transparent; color: var(--muted); }
+    }
+    .card.card-featured { border-color: rgba(43, 75, 200, 0.32); }
+    .card.card-seasonal { border-color: rgba(217, 119, 6, 0.42); }
+    .preview.clickable { cursor: pointer; position: relative; }
     .preview.clickable:hover { border-color: var(--accent); }
+    .preview-cue {
+      grid-column: 1 / -1; text-align: right; font-size: 0.72rem; font-weight: 700;
+      color: var(--muted); margin-top: 2px;
+    }
+    .skeleton-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 18px; min-height: 290px; opacity: 0.65;
+    }
+    .skeleton-bar { height: 14px; border-radius: 8px; background: var(--surface-alt); margin-bottom: 10px; }
+    .skeleton-box { height: 148px; border-radius: 14px; background: var(--surface-alt); margin-bottom: 12px; }
+    .detail-loading {
+      font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-top: 8px;
+    }
+    .notice-row {
+      margin-top: 14px; padding: 10px 14px; border-radius: 14px;
+      background: var(--notice-bg); border: 1px solid var(--notice-border);
+      font-size: 0.86rem; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .notice-close {
+      min-height: 32px; min-width: 32px; padding: 0; border-radius: 999px;
+      justify-content: center; flex-shrink: 0; font-size: 1rem;
+    }
+    .char-counter { font-size: 0.76rem; color: var(--muted); font-weight: 600; float: right; }
     .detail-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
       gap: 10px; max-height: 55vh; overflow-y: auto; padding: 12px;
@@ -385,24 +509,28 @@
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       background: var(--surface-alt); border-radius: 14px; padding: 12px; border: 1px solid var(--border);
     }
+    :root[data-theme="dark"] .preview { background: #222938; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .preview { background: #222938; }
+    }
     .preview svg, .preview img { width: 100%; height: 64px; object-fit: contain; display: block; }
     .mini-preview {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px;
-      background: #f8fafc; border-radius: 12px; padding: 10px; border: 1px solid var(--border);
+      background: var(--surface-alt); border-radius: 12px; padding: 10px; border: 1px solid var(--border);
       max-height: 170px; overflow-y: auto; margin-top: 8px;
     }
     .mini-preview svg, .mini-preview img { width: 100%; height: 48px; object-fit: contain; display: block; }
     .preview-banner {
       margin-top: 16px; padding: 16px 18px; border-radius: 18px;
-      background: #fffbeb; border: 1px solid #f59e0b;
+      background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--text);
     }
     .preview-banner.published {
-      background: rgba(21, 128, 61, 0.08); border-color: rgba(21, 128, 61, 0.35);
+      background: rgba(21, 128, 61, 0.10); border-color: rgba(21, 128, 61, 0.38);
     }
     .preview-banner-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px;
-      margin-top: 12px; background: #fff; border-radius: 12px; padding: 12px;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-top: 12px; background: var(--card); border-radius: 12px; padding: 12px;
+      border: 1px solid var(--warn-border);
     }
     .preview-banner-grid svg, .preview-banner-grid img {
       width: 100%; height: 64px; object-fit: contain; display: block;
@@ -492,63 +620,113 @@
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
         <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="site-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
-        <img class="logo" src="./assets/icon.png" alt="Çizel" />
-        <div>
-          <h1 id="title">Çizel Çıkartma Mağazası</h1>
-          <p class="sub" id="subtitle">Ücretsiz indir, Çizel'de tek dokunuşla kullan veya paylaş.</p>
+        <a class="brand-link" href="./index.html">
+          <img class="logo" src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel" />
+          <span id="brand-name-top">Çizel</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <nav class="nav-links" id="desktop-nav" aria-label="Ana gezinme">
+          <a href="./index.html" id="top-home-link">Ana Sayfa</a>
+          <a href="./why-cizel.html" id="top-why-link">Neden Çizel?</a>
+          <a href="./stickers.html" id="top-store-link" class="active" aria-current="page">Çıkartma Mağazası</a>
+          <a href="./privacy-policy.html" id="top-priv-link">Gizlilik</a>
+        </nav>
+        <button type="button" class="header-theme-btn" id="header-theme-btn" aria-label="Tema" title="Tema değiştir">
+          <svg id="header-theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/></svg>
+        </button>
+        <div class="header-lang-switch" role="group" aria-label="Dil">
+          <button type="button" id="top-lang-tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" id="top-lang-en" aria-pressed="false">EN</button>
         </div>
       </div>
-      <div class="actions">
-        <button id="ai-open-btn" type="button">✨ YZ ile Üret</button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
+  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <a class="brand-link" href="./index.html">
+        <img class="logo" src="./assets/icon.png" width="32" height="32" decoding="async" alt="Çizel" />
+        <span id="brand-name-dr">Çizel</span>
+      </a>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
+    </div>
+    <div class="drawer-section-title" id="dr-pages-lbl">Sayfalar</div>
+    <nav class="drawer-nav">
+      <a href="./index.html" id="home-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span>Ana Sayfa</span>
+      </a>
+      <a href="./why-cizel.html" id="dr-why-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span>Neden Çizel?</span>
+      </a>
+      <a href="./stickers.html" id="dr-store-link" class="active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span>Çıkartma Mağazası</span>
+      </a>
+      <a href="./privacy-policy.html" id="dr-priv-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Gizlilik Politikası</span>
+      </a>
+    </nav>
+    <div class="drawer-section-title" id="dr-quick-lbl">Hızlı Erişim</div>
+    <nav class="drawer-nav">
+      <a href="./index.html#universe" id="dr-uni-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+        <span>Bilgi Evreni</span>
+      </a>
+      <a href="./index.html#screenshots" id="dr-shot-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span>Ekran Görüntüleri</span>
+      </a>
+      <a href="./index.html#features" id="dr-feat-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
+        <span>Öne Çıkan Özellikler</span>
+      </a>
+      <a href="./index.html#releases" id="dr-rel-link">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <span>Sürümler &amp; APK</span>
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <div class="drawer-pref-row">
+        <span id="dr-theme-lbl">Tema</span>
+        <button id="theme-btn" class="drawer-pref-btn" type="button" title="Tema">Sistem</button>
+      </div>
+      <div class="drawer-pref-row">
+        <span id="dr-lang-lbl">Dil</span>
+        <button id="lang-btn" class="drawer-pref-btn" type="button">English</button>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="wrap">
+    <div class="store-hero">
+      <div style="min-width:0;">
+        <h1 id="title">Çizel Çıkartma Mağazası</h1>
+        <p class="sub" id="subtitle">Ücretsiz indir, Çizel&#39;de tek dokunuşla kullan veya paylaş.</p>
+      </div>
+      <div class="store-hero-actions">
+        <button id="ai-open-btn" type="button">YZ ile Üret</button>
         <button class="btn-primary" id="submit-open-btn" type="button">+ Paketini Paylaş</button>
       </div>
-    </header>
-
-    <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
-    <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true">
-      <div class="drawer-head">
-        <a class="brand" href="./index.html" style="text-decoration:none;color:var(--text);font-weight:800;font-size:1.1rem;">
-          <img class="logo" src="./assets/icon.png" alt="Çizel" style="width:32px;height:32px;border-radius:9px;" />
-          <span>Çizel</span>
-        </a>
-        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
-      </div>
-      <div class="drawer-section-title" id="dr-pages-lbl">Sayfalar</div>
-      <nav class="drawer-nav">
-        <a href="./index.html" id="home-link">🏠 Ana Sayfa</a>
-        <a href="./why-cizel.html" id="dr-why-link">✨ Neden Çizel?</a>
-        <a href="./stickers.html" id="dr-store-link" class="active" aria-current="page">🧩 Çıkartma Mağazası</a>
-        <a href="./privacy-policy.html" id="dr-priv-link">🔒 Gizlilik Politikası</a>
-      </nav>
-      <div class="drawer-section-title" id="dr-quick-lbl">Hızlı Erişim</div>
-      <nav class="drawer-nav">
-        <a href="./index.html#universe" id="dr-uni-link">🌌 Bilgi Evreni</a>
-        <a href="./index.html#screenshots" id="dr-shot-link">🖼️ Ekran Görüntüleri</a>
-        <a href="./index.html#features" id="dr-feat-link">⭐ Öne Çıkan Özellikler</a>
-        <a href="./index.html#releases" id="dr-rel-link">📦 Sürümler &amp; APK</a>
-      </nav>
-      <div class="drawer-footer">
-        <div class="drawer-pref-row">
-          <span id="dr-theme-lbl">Tema</span>
-          <button id="theme-btn" class="drawer-pref-btn" type="button" title="Tema">◐ Sistem</button>
-        </div>
-        <div class="drawer-pref-row">
-          <span id="dr-lang-lbl">Dil</span>
-          <button id="lang-btn" class="drawer-pref-btn" type="button">English</button>
-        </div>
-      </div>
-    </aside>
+    </div>
 
     <div id="preview-banner" class="preview-banner" style="display:none;"></div>
 
-    <div class="notice" id="howto">
-      <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+    <div class="notice-row" id="howto-wrap">
+      <div id="howto">
+        <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel&#39;de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+      </div>
+      <button type="button" class="notice-close" id="dismiss-howto-btn" aria-label="Rehberi gizle">&times;</button>
     </div>
 
     <div class="discover-bar">
@@ -564,14 +742,14 @@
       <button id="surprise-btn" type="button">✨ Sürpriz Öner</button>
     </div>
 
-    <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Kategoriler"></div>
+    <div class="cat-bar" id="cat-bar" role="group" aria-label="Kategoriler"></div>
 
     <div class="grid" id="pack-grid"></div>
 
     <footer class="store-footer" id="store-footer"></footer>
-  </div>
+  </main>
 
-  <dialog id="pack-detail-dialog" style="max-width:680px;">
+  <dialog id="pack-detail-dialog" aria-labelledby="detail-title" style="max-width:680px;">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
       <div>
         <h2 id="detail-title" style="margin:0;font-size:1.2rem;"></h2>
@@ -590,6 +768,7 @@
       </div>
       <span id="detail-hint" class="detail-hint">Tek çıkartma almak için üzerine dokun</span>
     </div>
+    <div id="detail-loading" class="detail-loading" style="display:none;"></div>
     <div id="detail-grid" class="detail-grid paper-light"></div>
     <div id="single-sticker-bar" class="single-sticker-bar" style="display:none;">
       <span id="ss-name" class="ss-name"></span>
@@ -613,30 +792,30 @@
     </div>
   </dialog>
 
-  <dialog id="ai-prompt-dialog" style="max-width:600px;">
+  <dialog id="ai-prompt-dialog" aria-labelledby="ai-title" style="max-width:600px;">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
       <div>
-        <h2 id="ai-title" style="margin:0;font-size:1.18rem;">✨ Yapay Zeka ile Çıkartma Üret</h2>
+        <h2 id="ai-title" style="margin:0;font-size:1.18rem;">Yapay Zeka ile Çıkartma Üret</h2>
         <p id="ai-sub" class="sub" style="margin-top:4px;">Konunu seç, istemi kopyala ve kullandığın yapay zekaya yapıştır; çıkan JSON dosyasını Çizel'e ekle veya mağazada paylaş.</p>
       </div>
       <button type="button" id="ai-close">Kapat</button>
     </div>
-    <label id="ai-lbl-mode">Çıktı Türü</label>
+    <label id="ai-lbl-mode" for="ai-mode">Çıktı Türü</label>
     <select id="ai-mode">
       <option id="ai-opt-new" value="new_pack">Yeni Paket Oluştur</option>
       <option id="ai-opt-append" value="append_pack">Mevcut Pakete Ekle (Tek / Az Çıkartma)</option>
     </select>
     <div id="ai-target-wrap" style="display:none;">
-      <label id="ai-lbl-target">Hedef Paket Adı (isteğe bağlı)</label>
+      <label id="ai-lbl-target" for="ai-target-pack">Hedef Paket Adı (isteğe bağlı) <span id="ai-target-counter" class="char-counter">0/20</span></label>
       <input id="ai-target-pack" type="text" maxlength="20" placeholder="ör. Fizyolojik Psikoloji" />
       <div id="ai-target-note" class="meta" style="margin-top:4px;">Bu format bugünkü Çizel'de tek çıkartmalık paket olarak çalışır; sonraki güncellemede doğrudan mevcut pakete ekleme desteği hazır olur.</div>
     </div>
-    <label id="ai-lbl-topic">Konu</label>
+    <label id="ai-lbl-topic" for="ai-topic">Konu</label>
     <input id="ai-topic" type="text" maxlength="80" placeholder="ör. Klinik psikoloji ve terapi notları" />
     <div class="chip-row" id="ai-chips"></div>
     <div class="grid-2" style="margin-top:6px;">
       <div>
-        <label id="ai-lbl-style">Görsel Stil</label>
+        <label id="ai-lbl-style" for="ai-style">Görsel Stil</label>
         <select id="ai-style">
           <option value="Minimal Çizgi">Minimal Çizgi</option>
           <option value="Pastel Dolgulu">Pastel Dolgulu</option>
@@ -645,14 +824,14 @@
         </select>
       </div>
       <div>
-        <label id="ai-lbl-lang">Çıkartma Dili</label>
+        <label id="ai-lbl-lang" for="ai-out-lang">Çıkartma Dili</label>
         <select id="ai-out-lang">
           <option value="tr">Türkçe</option>
           <option value="en">English</option>
         </select>
       </div>
     </div>
-    <label id="ai-lbl-count">Çıkartma Adedi (1–30)</label>
+    <label id="ai-lbl-count" for="ai-count">Çıkartma Adedi (1–30)</label>
     <div class="count-row">
       <input id="ai-count" type="number" min="1" max="30" value="16" />
       <div class="count-chips" id="ai-count-chips">
@@ -664,7 +843,7 @@
         <button type="button" class="count-chip" data-count="24">24</button>
       </div>
     </div>
-    <label id="ai-lbl-preview">Hazır İstem</label>
+    <label id="ai-lbl-preview" for="ai-prompt-out">Hazır İstem</label>
     <textarea id="ai-prompt-out" readonly style="min-height:150px;"></textarea>
     <div class="actions" style="margin-top:14px;justify-content:space-between;">
       <button type="button" id="ai-goto-share">Ürettiğin Paketi Paylaş →</button>
@@ -672,7 +851,7 @@
     </div>
   </dialog>
 
-  <dialog id="submit-dialog">
+  <dialog id="submit-dialog" aria-labelledby="dlg-title">
     <h2 id="dlg-title" style="margin:0 0 4px;font-size:1.15rem;">Çıkartma Paketi Paylaş</h2>
     <p class="sub" id="dlg-note">Dosyanı seç veya yapıştır; önizleme otomatik oluşur. Paket kodu hiçbir zaman adres çubuğuna konmaz.</p>
 
@@ -690,28 +869,28 @@
     </div>
 
     <div id="raw-wrap" style="display:none;">
-      <label id="lbl-json">Paket JSON Kodu</label>
+      <label id="lbl-json" for="pack-json">Paket JSON Kodu</label>
       <textarea id="pack-json" placeholder='{"schemaVersion":1,"packName":"...","stickers":[...]}'></textarea>
     </div>
 
     <div id="pack-status"></div>
     <div id="pack-preview" class="mini-preview" style="display:none;"></div>
 
-    <label id="lbl-identity">Paylaşım Kimliği</label>
+    <label id="lbl-identity" for="identity-mode">Paylaşım Kimliği</label>
     <select id="identity-mode">
       <option id="opt-anon" value="anon">Anonim</option>
       <option id="opt-nick" value="nick">Takma Ad</option>
     </select>
 
     <div id="author-wrap" style="display:none;">
-      <label id="lbl-author">Takma Ad</label>
+      <label id="lbl-author" for="author-name">Takma Ad</label>
       <input id="author-name" type="text" maxlength="28" placeholder="ör. notsever" />
     </div>
 
-    <label id="lbl-packname">Paket Adı</label>
+    <label id="lbl-packname" for="pack-name">Paket Adı <span id="pack-name-counter" class="char-counter">0/28</span></label>
     <input id="pack-name" type="text" maxlength="28" placeholder="ör. Fizik Sembolleri" />
 
-    <label id="lbl-category">Kategori</label>
+    <label id="lbl-category" for="pack-category">Kategori</label>
     <select id="pack-category"></select>
 
     <div class="mod-note" id="mod-note">
@@ -723,7 +902,7 @@
       <span id="lbl-consent">Bu paketteki çıkartmaların telif haklarına uygun olduğunu ve Çizel Çıkartma Mağazası'nda herkese açık, ücretsiz yayınlanmasını onaylıyorum.</span>
     </label>
 
-    <div id="submit-err" class="err"></div>
+    <div id="submit-err" class="err" role="alert" aria-live="assertive"></div>
     <div id="submit-steps" class="step-box" style="display:none;"></div>
 
     <div class="actions" style="margin-top:14px;justify-content:flex-end;">
@@ -743,7 +922,7 @@
     </details>
   </dialog>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     // Set to your deployed Cloudflare Worker URL to enable 1-click account-free submissions.
@@ -1463,6 +1642,11 @@
       document.getElementById('fallback-methods').style.display = hasDirect ? 'block' : 'none';
     }
 
+    let catalogState = 'loading';
+    const copyingPackIndices = new Set();
+    let packNameEditedByUser = false;
+    let aiOutLangTouched = false;
+
     function applyTheme(mode) {
       themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
       const root = document.documentElement;
@@ -1472,14 +1656,30 @@
         root.setAttribute('data-theme', themeMode);
       }
       try { localStorage.setItem('cizel_store_theme', themeMode); } catch {}
+      const labels = {
+        system: isEn ? 'System' : 'Sistem',
+        light: isEn ? 'Light' : 'Açık',
+        dark: isEn ? 'Dark' : 'Koyu',
+      };
       const btn = document.getElementById('theme-btn');
-      if (btn) {
-        const labels = {
-          system: isEn ? '◐ System' : '◐ Sistem',
-          light: isEn ? '☀️ Light' : '☀️ Açık',
-          dark: isEn ? '🌙 Dark' : '🌙 Koyu',
-        };
-        btn.textContent = labels[themeMode];
+      if (btn) btn.textContent = labels[themeMode];
+      const hBtn = document.getElementById('header-theme-btn');
+      const hIcon = document.getElementById('header-theme-icon');
+      const icons = {
+        system: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/>',
+        light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+      };
+      if (hBtn) {
+        const lbl = (isEn ? 'Theme: ' : 'Tema: ') + labels[themeMode];
+        hBtn.setAttribute('aria-label', lbl);
+        hBtn.setAttribute('title', lbl);
+      }
+      if (hIcon) hIcon.innerHTML = icons[themeMode] || icons.system;
+      const meta = document.getElementById('meta-theme-color');
+      if (meta && typeof window !== 'undefined') {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        meta.setAttribute('content', (themeMode === 'dark' || (themeMode === 'system' && prefersDark)) ? '#0D1016' : '#FAF7F0');
       }
     }
 
@@ -1527,6 +1727,37 @@
       } catch {}
     }
 
+    function patchPackEngageUI(packId) {
+      if (!packId || typeof document === 'undefined') return;
+      const { uses, likes } = getPackEngagement(packId, packStats);
+      const isLiked = likedPackIds.has(packId);
+      const isFav = favoritePackIds.has(packId);
+      const showUses = statsLoaded || uses > 0;
+      const likeTitle = isEn ? (isLiked ? 'Unlike pack' : 'Like pack') : (isLiked ? 'Beğeniyi geri al' : 'Paketi beğen');
+      const favTitle = isEn ? (isFav ? 'Remove from favorites' : 'Save to favorites') : (isFav ? 'Favorilerden çıkar' : 'Favorilere kaydet');
+      document.querySelectorAll('#pack-grid button[data-action="like"]').forEach((btn) => {
+        if (btn.getAttribute('data-id') !== packId) return;
+        btn.classList.toggle('liked', isLiked);
+        btn.setAttribute('aria-pressed', String(isLiked));
+        btn.setAttribute('title', likeTitle);
+        btn.setAttribute('aria-label', likeTitle);
+        btn.textContent = `${isLiked ? '♥' : '♡'} ${likes}`;
+        const card = btn.closest('.card');
+        const statEl = card ? card.querySelector('.engage-stat') : null;
+        if (statEl) statEl.textContent = showUses ? `↓ ${uses}` : '';
+      });
+      document.querySelectorAll('#pack-grid button[data-action="fav"]').forEach((btn) => {
+        if (btn.getAttribute('data-id') !== packId) return;
+        btn.classList.toggle('favd', isFav);
+        btn.setAttribute('aria-pressed', String(isFav));
+        btn.setAttribute('title', favTitle);
+        btn.setAttribute('aria-label', favTitle);
+        btn.textContent = isFav ? '★' : '☆';
+      });
+      const favCatPill = document.querySelector('#cat-bar button[data-cat="favorites"] .cat-count');
+      if (favCatPill) favCatPill.textContent = `(${favoritePackIds.size})`;
+    }
+
     function recordPackUse(packId) {
       const safeId = validatePackIdParam(packId);
       if (!safeId) return;
@@ -1534,7 +1765,7 @@
         sessionUsedIds.add(safeId);
         const prev = getPackEngagement(safeId, packStats);
         packStats[safeId] = { uses: prev.uses + 1, likes: prev.likes };
-        render();
+        patchPackEngageUI(safeId);
       }
       if (!SUBMIT_ENDPOINT || !SUBMIT_ENDPOINT.startsWith('https://')) return;
       fetch(`${SUBMIT_ENDPOINT}/event`, {
@@ -1551,7 +1782,7 @@
               likes: Math.max(0, Number(data.stats.likes) || 0),
             };
             statsLoaded = true;
-            render();
+            patchPackEngageUI(safeId);
             syncDetailEngageButtons();
           }
         })
@@ -1570,7 +1801,7 @@
         uses: prev.uses,
         likes: nowLiked ? prev.likes + 1 : Math.max(0, prev.likes - 1),
       };
-      render();
+      patchPackEngageUI(safeId);
       syncDetailEngageButtons();
       if (!SUBMIT_ENDPOINT || !SUBMIT_ENDPOINT.startsWith('https://')) return;
       fetch(`${SUBMIT_ENDPOINT}/event`, {
@@ -1586,7 +1817,7 @@
               likes: Math.max(0, Number(data.stats.likes) || 0),
             };
             statsLoaded = true;
-            render();
+            patchPackEngageUI(safeId);
             syncDetailEngageButtons();
           }
         })
@@ -1604,7 +1835,11 @@
         showToast(isEn ? 'Saved to favorites!' : 'Favorilere kaydedildi!');
       }
       saveIdSet('cizel_store_favorites', favoritePackIds);
-      render();
+      if (activeCategory === 'favorites') {
+        render();
+      } else {
+        patchPackEngageUI(safeId);
+      }
       syncDetailEngageButtons();
     }
 
@@ -1720,39 +1955,77 @@
         ? (isEn ? 'Vector' : 'Vektör')
         : (isEn ? 'Image' : 'Görsel');
       const sizePart = p.sizeKb ? ` · ${p.sizeKb} KB` : '';
-      return `${escapeHtml(p.author || '@hmtshnarslan')} · ${count} ${isEn ? 'stickers' : 'çıkartma'} · ${fmt}${sizePart}`;
+      const largeHint = Number(p.sizeKb || 0) >= 500
+        ? ` · ${isEn ? 'JSON recommended' : 'JSON önerilir'}`
+        : '';
+      return `${escapeHtml(p.author || '@hmtshnarslan')} · ${count} ${isEn ? 'stickers' : 'çıkartma'} · ${fmt}${sizePart}${largeHint}`;
     }
 
     function render() {
       applyTheme(themeMode);
+      document.documentElement.lang = isEn ? 'en' : 'tr';
+      document.documentElement.setAttribute('data-lang', isEn ? 'en' : 'tr');
+      document.title = isEn ? 'Cizel — Community Sticker Store' : 'Çizel — Topluluk Çıkartma Mağazası';
+      const setTxt = (id, tr, en) => { const el = document.getElementById(id); if (el) el.textContent = isEn ? en : tr; };
+      setTxt('brand-name-top', 'Çizel', 'Cizel');
+      setTxt('brand-name-dr', 'Çizel', 'Cizel');
+      setTxt('top-home-link', 'Ana Sayfa', 'Home');
+      setTxt('top-why-link', 'Neden Çizel?', 'Why Cizel?');
+      setTxt('top-store-link', 'Çıkartma Mağazası', 'Sticker Store');
+      setTxt('top-priv-link', 'Gizlilik', 'Privacy');
+      const tlTr = document.getElementById('top-lang-tr');
+      const tlEn = document.getElementById('top-lang-en');
+      if (tlTr) { tlTr.classList.toggle('active', !isEn); tlTr.setAttribute('aria-pressed', String(!isEn)); }
+      if (tlEn) { tlEn.classList.toggle('active', isEn); tlEn.setAttribute('aria-pressed', String(isEn)); }
+      const setAria = (id, tr, en) => { const el = document.getElementById(id); if (el) el.setAttribute('aria-label', isEn ? en : tr); };
+      setAria('nav-menu-btn', 'Menü', 'Menu');
+      setAria('site-drawer', 'Site Menüsü', 'Site Menu');
+      setAria('drawer-close-btn', 'Kapat', 'Close');
+      setAria('desktop-nav', 'Ana gezinme', 'Primary navigation');
+      setAria('pack-search', 'Paket ara', 'Search packs');
+      setAria('sort-select', 'Sıralama', 'Sort packs');
+      setAria('cat-bar', 'Kategoriler', 'Categories');
+      setAria('ss-close-btn', 'Kapat', 'Close');
+      setAria('dismiss-howto-btn', 'Rehberi gizle', 'Dismiss guide');
+      document.querySelectorAll('.logo').forEach((img) => img.setAttribute('alt', isEn ? 'Cizel' : 'Çizel'));
       document.getElementById('title').textContent = isEn ? 'Cizel Sticker Store' : 'Çizel Çıkartma Mağazası';
       document.getElementById('subtitle').textContent = isEn
         ? 'Free packs — import into Cizel in one tap or share yours.'
         : 'Ücretsiz indir, Çizel\'de tek dokunuşla kullan veya paylaş.';
       document.getElementById('lang-btn').textContent = isEn ? 'Türkçe' : 'English';
-      document.getElementById('ai-open-btn').textContent = isEn ? '✨ AI Prompt' : '✨ YZ ile Üret';
+      document.getElementById('ai-open-btn').textContent = isEn ? 'AI Prompt' : 'YZ ile Üret';
       document.getElementById('submit-open-btn').textContent = isEn ? '+ Share Pack' : '+ Paketini Paylaş';
-      document.getElementById('home-link').textContent = isEn ? '🏠 Home' : '🏠 Ana Sayfa';
-      document.getElementById('dr-why-link').textContent = isEn ? '✨ Why Cizel?' : '✨ Neden Çizel?';
-      document.getElementById('dr-store-link').textContent = isEn ? '🧩 Sticker Store' : '🧩 Çıkartma Mağazası';
-      document.getElementById('dr-priv-link').textContent = isEn ? '🔒 Privacy Policy' : '🔒 Gizlilik Politikası';
+      const setNavSpan = (id, tr, en) => { const el = document.getElementById(id); const sp = el && el.querySelector('span'); if (sp) sp.textContent = isEn ? en : tr; };
+      setNavSpan('home-link', 'Ana Sayfa', 'Home');
+      setNavSpan('dr-why-link', 'Neden Çizel?', 'Why Cizel?');
+      setNavSpan('dr-store-link', 'Çıkartma Mağazası', 'Sticker Store');
+      setNavSpan('dr-priv-link', 'Gizlilik Politikası', 'Privacy Policy');
       document.getElementById('dr-pages-lbl').textContent = isEn ? 'Pages' : 'Sayfalar';
       document.getElementById('dr-quick-lbl').textContent = isEn ? 'Quick Jump' : 'Hızlı Erişim';
-      document.getElementById('dr-uni-link').textContent = isEn ? '🌌 Knowledge Universe' : '🌌 Bilgi Evreni';
-      document.getElementById('dr-shot-link').textContent = isEn ? '🖼️ Screenshots' : '🖼️ Ekran Görüntüleri';
-      document.getElementById('dr-feat-link').textContent = isEn ? '⭐ Highlights' : '⭐ Öne Çıkan Özellikler';
-      document.getElementById('dr-rel-link').textContent = isEn ? '📦 Releases & APK' : '📦 Sürümler & APK';
+      setNavSpan('dr-uni-link', 'Bilgi Evreni', 'Knowledge Universe');
+      setNavSpan('dr-shot-link', 'Ekran Görüntüleri', 'Screenshots');
+      setNavSpan('dr-feat-link', 'Öne Çıkan Özellikler', 'Highlights');
+      setNavSpan('dr-rel-link', 'Sürümler & APK', 'Releases & APK');
       document.getElementById('dr-theme-lbl').textContent = isEn ? 'Theme' : 'Tema';
       document.getElementById('dr-lang-lbl').textContent = isEn ? 'Language' : 'Dil';
       document.getElementById('paper-lbl').textContent = isEn ? 'Paper:' : 'Kağıt:';
       document.getElementById('paper-light-lbl').textContent = isEn ? 'Light' : 'Açık';
       document.getElementById('paper-warm-lbl').textContent = isEn ? 'Warm' : 'Sıcak';
       document.getElementById('paper-dark-lbl').textContent = isEn ? 'Dark' : 'Koyu';
-      document.getElementById('detail-link-btn').textContent = isEn ? '🔗 Copy Link' : '🔗 Bağlantıyı Kopyala';
+      document.getElementById('detail-link-btn').textContent = isEn ? 'Copy Link' : 'Bağlantıyı Kopyala';
       document.getElementById('detail-hint').textContent = isEn
         ? 'Tap any sticker to grab it individually'
         : 'Tek çıkartma almak için üzerine dokun';
-      document.getElementById('ai-title').textContent = isEn ? '✨ Generate Stickers with AI' : '✨ Yapay Zeka ile Çıkartma Üret';
+      document.getElementById('ai-title').textContent = isEn ? 'Generate Stickers with AI' : 'Yapay Zeka ile Çıkartma Üret';
+      const styleLabels = {
+        'Minimal Çizgi': isEn ? 'Minimal Line' : 'Minimal Çizgi',
+        'Pastel Dolgulu': isEn ? 'Pastel Filled' : 'Pastel Dolgulu',
+        'Renkli Rozet': isEn ? 'Colorful Badge' : 'Renkli Rozet',
+        'El Çizimi': isEn ? 'Hand-drawn' : 'El Çizimi',
+      };
+      document.querySelectorAll('#ai-style option').forEach((opt) => {
+        if (styleLabels[opt.value]) opt.textContent = styleLabels[opt.value];
+      });
       document.getElementById('ai-sub').textContent = isEn
         ? 'Pick a topic, copy the prompt, paste it into your AI chat, and import or share the JSON.'
         : 'Konunu seç, istemi kopyala ve kullandığın yapay zekaya yapıştır; çıkan JSON dosyasını Çizel\'e ekle veya mağazada paylaş.';
@@ -1794,9 +2067,10 @@
       const totalStickers = packs.reduce((acc, p) => acc + (Number(p?.stickerCount || (p?.stickers || []).length) || 0), 0);
       const statsEl = document.getElementById('store-stats');
       if (packs.length > 0) {
-        statsEl.textContent = isEn
-          ? `${packs.length} packs · ${totalStickers} stickers`
-          : `${packs.length} paket · ${totalStickers} çıkartma`;
+        const isFiltered = activeCategory !== 'all' || Boolean(searchQuery.trim());
+        statsEl.textContent = isFiltered
+          ? (isEn ? `${filtered.length} / ${packs.length} packs` : `${filtered.length} / ${packs.length} paket`)
+          : (isEn ? `${packs.length} packs · ${totalStickers} stickers` : `${packs.length} paket · ${totalStickers} çıkartma`);
         statsEl.style.display = 'inline-flex';
       } else {
         statsEl.style.display = 'none';
@@ -1877,6 +2151,7 @@ SOFTWARE.`;
             <p style="margin:10px 0 0;"><strong>Copyright &amp; Takedown:</strong> Community-submitted packs are reviewed before publication. Rights holders may email <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a> for prompt removal of any infringing content.</p>
             <div class="store-footer-links">
               <a href="./index.html">Home</a>
+              <a href="./why-cizel.html">Why Cizel?</a>
               <a href="./privacy-policy.html">Privacy Policy</a>
               <a href="mailto:hmtshnarslan.apps@gmail.com">Contact</a>
             </div>
@@ -1936,6 +2211,20 @@ SOFTWARE.`;
         packStats,
       );
       const grid = document.getElementById('pack-grid');
+      if (catalogState === 'loading') {
+        grid.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-card"><div class="skeleton-bar" style="width:62%;"></div><div class="skeleton-bar" style="width:40%;"></div><div class="skeleton-box"></div><div class="skeleton-bar" style="width:88%;"></div></div>').join('');
+        return;
+      }
+      if (catalogState === 'error') {
+        grid.innerHTML = `
+          <div class="empty-state">
+            <div style="font-weight:700;font-size:1rem;">${isEn ? 'Could not load sticker packs' : 'Çıkartma paketleri yüklenemedi'}</div>
+            <div class="meta">${isEn ? 'Check your connection and try again.' : 'Bağlantınızı kontrol edip tekrar deneyin.'}</div>
+            <button class="btn-primary" type="button" data-action="retry-catalog">${isEn ? 'Retry' : 'Yeniden Dene'}</button>
+          </div>
+        `;
+        return;
+      }
       if (filtered.length === 0) {
         if (activeCategory === 'favorites' && !searchQuery.trim()) {
           grid.innerHTML = `
@@ -1997,7 +2286,7 @@ SOFTWARE.`;
             <span class="cat-badge">${escapeHtml(catBadge)}</span>
           </div>
           ${badgesHtml}
-          <div class="preview clickable" role="button" tabindex="0" data-action="preview" data-idx="${idx}" aria-label="${escapeHtml(isEn ? 'View all stickers' : 'Tüm çıkartmaları gör')}">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}</div>
+          <div class="preview clickable" role="button" tabindex="0" data-action="preview" data-idx="${idx}" aria-label="${escapeHtml(isEn ? 'View all stickers' : 'Tüm çıkartmaları gör')}">${previewList.slice(0, 6).map(renderStickerPreviewHtml).join('')}<span class="preview-cue">${escapeHtml(isEn ? `View all ${count} →` : `Tümünü gör (${count}) →`)}</span></div>
           <div style="font-size:0.86rem;color:var(--muted);">${escapeHtml(isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn))}</div>
           <div class="card-engage">
             <span class="engage-stat" title="${escapeHtml(useTitle)}">${showUses ? `↓ ${uses}` : ''}</span>
@@ -2017,18 +2306,23 @@ SOFTWARE.`;
     }
 
     async function loadCatalog() {
+      catalogState = 'loading';
       try {
         const res = await fetch('./packs/index.json', { cache: 'no-cache' });
-        if (!res.ok) return;
+        if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         if (data && Array.isArray(data.categories)) {
           applyCatalogCategories(data.categories);
         }
         if (data && Array.isArray(data.packs) && data.packs.length > 0) {
           packs = data.packs;
-          render();
         }
-      } catch {}
+        catalogState = 'ready';
+        render();
+      } catch {
+        catalogState = 'error';
+        render();
+      }
     }
 
     async function maybeLoadPreviewBanner() {
@@ -2092,8 +2386,10 @@ SOFTWARE.`;
       }
 
       currentValidated = res;
-      if (res.packName && !document.getElementById('pack-name').value.trim()) {
+      if (res.packName && (!packNameEditedByUser || !document.getElementById('pack-name').value.trim())) {
         document.getElementById('pack-name').value = res.packName;
+        const pCnt = document.getElementById('pack-name-counter');
+        if (pCnt) pCnt.textContent = `${res.packName.length}/28`;
       }
       status.innerHTML = `<div class="pill-ok">✓ ${res.stickerCount} ${isEn ? 'stickers' : 'çıkartma'} · ~${res.sizeKb} KB</div>`;
       const previews = res.stickers.slice(0, 18).map(renderStickerPreviewHtml).filter(Boolean).join('');
@@ -2110,6 +2406,8 @@ SOFTWARE.`;
       const p = packs[idx];
       if (!p || downloadingPackIndices.has(idx)) return;
       downloadingPackIndices.add(idx);
+      const btns = Array.from(document.querySelectorAll(`button[data-action="download"][data-idx="${idx}"]`));
+      btns.forEach((b) => { b.disabled = true; b.textContent = isEn ? 'Loading...' : 'Yükleniyor...'; });
       try {
         const text = await loadFullPackJson(p);
         triggerDownload(sanitizeFilename(p.id || p.nameTr || 'pack'), text);
@@ -2119,12 +2417,16 @@ SOFTWARE.`;
         showToast(isEn ? 'Download failed.' : 'İndirilemedi.');
       } finally {
         downloadingPackIndices.delete(idx);
+        btns.forEach((b) => { b.disabled = false; b.textContent = isEn ? 'Download JSON' : 'JSON İndir'; });
       }
     }
 
     async function copyPack(idx) {
       const p = packs[idx];
-      if (!p) return;
+      if (!p || copyingPackIndices.has(idx)) return;
+      copyingPackIndices.add(idx);
+      const btns = Array.from(document.querySelectorAll(`button[data-action="copy"][data-idx="${idx}"]`));
+      btns.forEach((b) => { b.disabled = true; b.textContent = isEn ? 'Copying...' : 'Kopyalanıyor...'; });
       try {
         const text = await loadFullPackJson(p);
         await navigator.clipboard.writeText(text);
@@ -2132,6 +2434,9 @@ SOFTWARE.`;
         showToast(isEn ? 'Code copied! Paste inside Cizel.' : 'Kod kopyalandı! Çizel\'de yapıştır.');
       } catch {
         showToast(isEn ? 'Copy failed — try Download JSON.' : 'Kopyalanamadı — JSON İndir seçeneğini deneyin.');
+      } finally {
+        copyingPackIndices.delete(idx);
+        btns.forEach((b) => { b.disabled = false; b.textContent = isEn ? 'Copy Code' : 'Kodu Kopyala'; });
       }
     }
 
@@ -2245,7 +2550,20 @@ SOFTWARE.`;
         steps.style.display = 'block';
         showToast(isEn ? 'Pack submitted!' : 'Paket gönderildi!');
       } catch (e) {
-        err.textContent = e?.message || (isEn ? 'Submission failed.' : 'Gönderim başarısız oldu.');
+        const msg = String(e?.message || '');
+        if (/429|rate/i.test(msg)) {
+          err.textContent = isEn
+            ? 'Too many submissions right now. Please wait a bit or use an option below.'
+            : 'Şu an çok fazla gönderim yapıldı. Lütfen biraz bekleyin veya aşağıdaki yöntemlerden birini kullanın.';
+        } else if (/failed to fetch|network/i.test(msg)) {
+          err.textContent = isEn
+            ? 'Connection error. Please check your internet or use an option below.'
+            : 'Bağlantı hatası oluştu. İnternetinizi kontrol edin veya aşağıdaki yöntemlerden birini kullanın.';
+        } else {
+          err.textContent = msg || (isEn ? 'Submission failed.' : 'Gönderim başarısız oldu.');
+        }
+        const fb = document.getElementById('fallback-methods');
+        if (fb) fb.open = true;
       } finally {
         btn.disabled = false;
         btn.textContent = isEn ? 'Submit to Store' : 'Mağazaya Gönder';
@@ -2258,10 +2576,13 @@ SOFTWARE.`;
       activeDetailIdx = idx;
       selectedStickerIdx = -1;
       const dlg = document.getElementById('pack-detail-dialog');
+      const loadingEl = document.getElementById('detail-loading');
       document.getElementById('detail-title').textContent = isEn ? (p.nameEn || p.nameTr) : (p.nameTr || p.nameEn);
       const count = Number(p.stickerCount || (p.stickers ? p.stickers.length : (p.previewStickers || []).length)) || 0;
       document.getElementById('detail-meta').innerHTML = formatPackMeta(p, count);
-      applyPaperPreview(paperMode);
+      const prefersDark = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const defaultPaper = (themeMode === 'dark' || (themeMode === 'system' && prefersDark)) ? 'dark' : paperMode;
+      applyPaperPreview(defaultPaper);
       document.getElementById('detail-desc').textContent = isEn ? (p.descEn || p.descTr) : (p.descTr || p.descEn);
       const badges = resolvePackBadges(p, packs, isEn);
       document.getElementById('detail-badges').innerHTML = badges
@@ -2278,14 +2599,32 @@ SOFTWARE.`;
       const detailGrid = document.getElementById('detail-grid');
       const initialList = p.previewStickers || p.stickers || [];
       detailGrid.innerHTML = renderDetailItems(initialList);
+      if (loadingEl) {
+        if (count > initialList.length) {
+          loadingEl.textContent = isEn ? `Loading all ${count} stickers...` : `Tüm ${count} çıkartma yükleniyor...`;
+          loadingEl.style.display = 'block';
+        } else {
+          loadingEl.style.display = 'none';
+        }
+      }
       dlg.showModal();
       try {
         const raw = await loadFullPackJson(p);
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.stickers) && activeDetailIdx === idx) {
+          const prevSelectedId = (selectedStickerIdx >= 0 && activeDetailStickers[selectedStickerIdx])
+            ? activeDetailStickers[selectedStickerIdx].id
+            : null;
           detailGrid.innerHTML = renderDetailItems(parsed.stickers);
+          if (prevSelectedId) {
+            selectedStickerIdx = activeDetailStickers.findIndex((s) => s.id === prevSelectedId);
+            syncSingleStickerBar();
+          }
         }
-      } catch {}
+      } catch {
+      } finally {
+        if (loadingEl) loadingEl.style.display = 'none';
+      }
     }
 
     if (typeof document !== 'undefined') {
@@ -2305,28 +2644,90 @@ SOFTWARE.`;
       const siteDrawer = document.getElementById('site-drawer');
       const drawerBackdrop = document.getElementById('site-drawer-backdrop');
       const drawerCloseBtn = document.getElementById('drawer-close-btn');
+      let drawerOpener = null;
+      const getFocusable = (root) => Array.from(root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
       const setDrawer = (open) => {
+        if (open) drawerOpener = document.activeElement;
         siteDrawer.classList.toggle('open', open);
         drawerBackdrop.classList.toggle('open', open);
         siteDrawer.setAttribute('aria-hidden', String(!open));
         navMenuBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          siteDrawer.removeAttribute('inert');
+          document.body.style.overflow = 'hidden';
+          setTimeout(() => drawerCloseBtn.focus(), 20);
+        } else {
+          siteDrawer.setAttribute('inert', '');
+          document.body.style.overflow = '';
+          if (drawerOpener && typeof drawerOpener.focus === 'function') {
+            drawerOpener.focus();
+            drawerOpener = null;
+          }
+        }
       };
       navMenuBtn.onclick = () => setDrawer(true);
       drawerCloseBtn.onclick = () => setDrawer(false);
       drawerBackdrop.onclick = () => setDrawer(false);
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && siteDrawer.classList.contains('open')) setDrawer(false);
+        if (!siteDrawer.classList.contains('open')) return;
+        if (e.key === 'Escape') { setDrawer(false); return; }
+        if (e.key === 'Tab') {
+          const items = getFocusable(siteDrawer);
+          if (!items.length) return;
+          if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
+        }
       });
       favoritePackIds = loadIdSet('cizel_store_favorites');
       likedPackIds = loadIdSet('cizel_store_likes');
-      document.getElementById('theme-btn').onclick = () => {
+      const cycleTheme = () => {
         const order = { system: 'light', light: 'dark', dark: 'system' };
         applyTheme(order[themeMode] || 'system');
       };
+      document.getElementById('theme-btn').onclick = cycleTheme;
+      const hThemeBtn = document.getElementById('header-theme-btn');
+      if (hThemeBtn) hThemeBtn.onclick = cycleTheme;
+      const howtoWrap = document.getElementById('howto-wrap');
+      const dismissHowtoBtn = document.getElementById('dismiss-howto-btn');
+      try {
+        if (howtoWrap && localStorage.getItem('cizel_store_howto_hidden') === '1') {
+          howtoWrap.style.display = 'none';
+        }
+      } catch {}
+      if (dismissHowtoBtn && howtoWrap) {
+        dismissHowtoBtn.onclick = () => {
+          howtoWrap.style.display = 'none';
+          try { localStorage.setItem('cizel_store_howto_hidden', '1'); } catch {}
+        };
+      }
+      document.querySelectorAll('dialog').forEach((dlg) => {
+        dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      });
+      document.getElementById('pack-detail-dialog').addEventListener('close', () => {
+        selectedStickerIdx = -1;
+        syncSingleStickerBar();
+      });
       document.getElementById('ai-open-btn').onclick = () => {
+        if (!aiOutLangTouched) {
+          document.getElementById('ai-out-lang').value = isEn ? 'en' : 'tr';
+        }
         updateAiPromptPreview();
         document.getElementById('ai-prompt-dialog').showModal();
       };
+      document.getElementById('ai-out-lang').addEventListener('change', () => { aiOutLangTouched = true; });
+      const aiTargetInput = document.getElementById('ai-target-pack');
+      const aiTargetCounter = document.getElementById('ai-target-counter');
+      if (aiTargetInput && aiTargetCounter) {
+        aiTargetInput.addEventListener('input', () => { aiTargetCounter.textContent = `${aiTargetInput.value.length}/20`; });
+      }
+      const packNameInput = document.getElementById('pack-name');
+      const packNameCounter = document.getElementById('pack-name-counter');
+      if (packNameInput && packNameCounter) {
+        packNameInput.addEventListener('input', () => {
+          packNameEditedByUser = true;
+          packNameCounter.textContent = `${packNameInput.value.length}/28`;
+        });
+      }
       document.getElementById('ai-close').onclick = () => document.getElementById('ai-prompt-dialog').close();
       document.getElementById('ai-mode').onchange = (e) => {
         const countEl = document.getElementById('ai-count');
@@ -2433,14 +2834,38 @@ SOFTWARE.`;
       document.querySelectorAll('.paper-chip[data-paper]').forEach((btn) => {
         btn.onclick = () => applyPaperPreview(btn.getAttribute('data-paper'));
       });
-      document.getElementById('lang-btn').onclick = () => {
-        isEn = !isEn;
-        try { localStorage.setItem('cizel_site_lang', isEn ? 'en' : 'tr'); } catch {}
+      const setStoreLang = (nextEn) => {
+        isEn = Boolean(nextEn);
+        try {
+          localStorage.setItem('cizel_site_lang', isEn ? 'en' : 'tr');
+          localStorage.setItem('cizel_lang', isEn ? 'en' : 'tr');
+        } catch {}
         render();
         syncDetailEngageButtons();
         syncSingleStickerBar();
       };
-      document.getElementById('submit-open-btn').onclick = () => document.getElementById('submit-dialog').showModal();
+      document.getElementById('lang-btn').onclick = () => setStoreLang(!isEn);
+      document.getElementById('top-lang-tr').onclick = () => setStoreLang(false);
+      document.getElementById('top-lang-en').onclick = () => setStoreLang(true);
+      document.getElementById('submit-open-btn').onclick = () => {
+        const steps = document.getElementById('submit-steps');
+        const err = document.getElementById('submit-err');
+        if (steps && steps.style.display !== 'none') {
+          steps.style.display = 'none';
+          steps.innerHTML = '';
+          err.textContent = '';
+          document.getElementById('copyright-consent').checked = false;
+          currentValidated = null;
+          document.getElementById('pack-status').innerHTML = '';
+          document.getElementById('pack-preview').style.display = 'none';
+          document.getElementById('pack-json').value = '';
+          document.getElementById('pack-name').value = '';
+          packNameEditedByUser = false;
+          if (packNameCounter) packNameCounter.textContent = '0/28';
+          document.getElementById('download-validated-btn').style.display = 'none';
+        }
+        document.getElementById('submit-dialog').showModal();
+      };
       document.getElementById('dlg-cancel').onclick = () => document.getElementById('submit-dialog').close();
       document.getElementById('detail-close').onclick = () => {
         selectedStickerIdx = -1;
@@ -2458,7 +2883,7 @@ SOFTWARE.`;
         render();
       };
       document.getElementById('surprise-btn').onclick = () => {
-        const pool = filterPacks(packs, { category: activeCategory, query: searchQuery });
+        const pool = filterPacks(packs, { category: activeCategory, query: searchQuery, favoriteIds: favoritePackIds });
         const picked = pickSurprisePack(pool.length ? pool : packs, lastSurpriseId);
         if (!picked) return;
         lastSurpriseId = picked.id || '';
@@ -2485,7 +2910,10 @@ SOFTWARE.`;
         reader.onload = () => applyRawPackText(String(reader.result || ''), true);
         reader.readAsText(file);
       };
-      fileInput.onchange = (e) => handleFile(e.target.files?.[0]);
+      fileInput.onchange = (e) => {
+        handleFile(e.target.files?.[0]);
+        fileInput.value = '';
+      };
       dropzone.ondragover = (e) => { e.preventDefault(); dropzone.classList.add('dragover'); };
       dropzone.ondragleave = () => dropzone.classList.remove('dragover');
       dropzone.ondrop = (e) => {
@@ -2537,21 +2965,6 @@ SOFTWARE.`;
 
       document.getElementById('pack-grid').addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
-        const linkBtn = e.target.closest('button[data-action="link"][data-id]');
-        if (linkBtn) {
-          copyPackDeepLink(linkBtn.getAttribute('data-id'));
-          return;
-        }
-        const likeBtn = e.target.closest('button[data-action="like"][data-id]');
-        if (likeBtn) {
-          togglePackLike(likeBtn.getAttribute('data-id'));
-          return;
-        }
-        const favBtn = e.target.closest('button[data-action="fav"][data-id]');
-        if (favBtn) {
-          togglePackFavorite(favBtn.getAttribute('data-id'));
-          return;
-        }
         const previewEl = e.target.closest('[data-action="preview"][data-idx]');
         if (!previewEl) return;
         e.preventDefault();
@@ -2560,6 +2973,11 @@ SOFTWARE.`;
       });
 
       document.getElementById('pack-grid').addEventListener('click', (e) => {
+        const retryBtn = e.target.closest('button[data-action="retry-catalog"]');
+        if (retryBtn) {
+          loadCatalog();
+          return;
+        }
         const clearBtn = e.target.closest('button[data-action="clear-filters"]');
         if (clearBtn) {
           activeCategory = 'all';

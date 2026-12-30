@@ -1,51 +1,181 @@
 <!doctype html>
-<html lang="tr">
+<html lang="tr" data-lang="tr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
-  <title>Çizel / Cizel — Gizlilik Politikası / Privacy Policy</title>
+  <title>Çizel — Gizlilik Politikası</title>
+  <meta name="description" content="Çizel çevrimdışı öncelikli gizlilik politikası: veri toplamama, yerel dosya erişimi, yedekleme ve topluluk çıkartma mağazası ilkeleri.">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#0D1016">
+  <link rel="icon" type="image/png" href="./assets/icon.png">
+  <link rel="apple-touch-icon" href="./assets/icon.png">
   <style>
     :root {
-      color-scheme: light dark;
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --text: #16181d;
+      color-scheme: light;
+      --bg: #FAF7F0;
+      --bg-2: #F1EADA;
+      --card: #FFFFFF;
+      --card-soft: #F7F2E7;
+      --text: #16181F;
       --muted: #525866;
-      --accent: #3b5bdb;
-      --border: #e3dfd5;
-      --badge-bg: #eef2ff;
-      --badge-text: #2740a8;
+      --accent: #2B4BC8;
+      --accent-hover: #213BA6;
+      --btn-bg: #2B4BC8;
+      --btn-hover: #213BA6;
+      --btn-fg: #FFFFFF;
+      --gold: #7C5312;
+      --gold-soft: rgba(124, 83, 18, 0.10);
+      --gold-border: rgba(124, 83, 18, 0.30);
+      --border: #E5DEC9;
+      --header-bg: rgba(250, 247, 240, 0.88);
+      --shadow-sm: 0 6px 18px rgba(22, 24, 31, 0.05);
+      --pill-bg: rgba(22, 24, 31, 0.045);
+      --code-bg: #F1ECE1;
+      --ok-bg: rgba(28, 126, 98, 0.11);
+      --ok-text: #15624D;
+      --ok-border: rgba(28, 126, 98, 0.28);
     }
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg: #111318;
-        --card: #1a1d24;
-        --text: #f3f1eb;
-        --muted: #b0b6c3;
-        --accent: #748ffc;
-        --border: #2a2f3a;
-        --badge-bg: #232a40;
-        --badge-text: #bac8ff;
+        color-scheme: dark;
+        --bg: #0D1016;
+        --bg-2: #121721;
+        --card: #151A23;
+        --card-soft: #1B212C;
+        --text: #F6F2EA;
+        --muted: #AEB5C4;
+        --accent: #748FFC;
+        --accent-hover: #8FA5FF;
+        --btn-bg: #4263EB;
+        --btn-hover: #5371F0;
+        --btn-fg: #FFFFFF;
+        --gold: #E2BE78;
+        --gold-soft: rgba(226, 190, 120, 0.12);
+        --gold-border: rgba(226, 190, 120, 0.34);
+        --border: #252C38;
+        --header-bg: rgba(13, 16, 22, 0.88);
+        --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
+        --pill-bg: rgba(255, 255, 255, 0.06);
+        --code-bg: #0E1218;
+        --ok-bg: rgba(99, 210, 182, 0.12);
+        --ok-text: #8EE6CF;
+        --ok-border: rgba(99, 210, 182, 0.30);
       }
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg: #111318;
-      --card: #1a1d24;
-      --text: #f3f1eb;
-      --muted: #b0b6c3;
-      --accent: #748ffc;
-      --border: #2a2f3a;
-      --badge-bg: #232a40;
-      --badge-text: #bac8ff;
+      --bg: #0D1016;
+      --bg-2: #121721;
+      --card: #151A23;
+      --card-soft: #1B212C;
+      --text: #F6F2EA;
+      --muted: #AEB5C4;
+      --accent: #748FFC;
+      --accent-hover: #8FA5FF;
+      --btn-bg: #4263EB;
+      --btn-hover: #5371F0;
+      --btn-fg: #FFFFFF;
+      --gold: #E2BE78;
+      --gold-soft: rgba(226, 190, 120, 0.12);
+      --gold-border: rgba(226, 190, 120, 0.34);
+      --border: #252C38;
+      --header-bg: rgba(13, 16, 22, 0.88);
+      --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.28);
+      --pill-bg: rgba(255, 255, 255, 0.06);
+      --code-bg: #0E1218;
+      --ok-bg: rgba(99, 210, 182, 0.12);
+      --ok-text: #8EE6CF;
+      --ok-border: rgba(99, 210, 182, 0.30);
     }
+    :root[data-theme="light"] { color-scheme: light; }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .site-drawer, .drawer-backdrop { transition: none !important; }
+    }
+    :is(a, button, summary, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    h1, h2, h3 { text-wrap: balance; }
+    h2[id] { scroll-margin-top: 84px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+    /* Unified Sticky Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; height: 66px;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .menu-btn {
       width: 40px; height: 40px; border-radius: 11px;
       border: 1px solid var(--border); background: var(--card); color: var(--text);
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0;
     }
+    .menu-btn:hover { border-color: var(--gold-border); }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px;
+      text-decoration: none; font-weight: 800; font-size: 1.12rem; color: var(--text); flex-shrink: 0;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; display: block; }
+    .header-right { display: flex; align-items: center; gap: 10px; }
+    .nav-links { display: none; align-items: center; gap: 4px; }
+    .nav-links a {
+      text-decoration: none; font-size: 0.9rem; font-weight: 600; color: var(--muted);
+      padding: 7px 12px; border-radius: 999px; transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { background: var(--pill-bg); color: var(--text); }
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .menu-btn { display: none; }
+    }
+    .header-theme-btn {
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+    }
+    .header-theme-btn:hover { border-color: var(--gold-border); }
+    .lang-switch {
+      display: inline-flex; border: 1px solid var(--border); border-radius: 999px;
+      background: var(--card); overflow: hidden; flex-shrink: 0;
+    }
+    .lang-switch button {
+      border: 0; background: transparent; color: var(--muted);
+      min-width: 40px; min-height: 40px; padding: 6px 12px;
+      font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .lang-switch button.active { background: var(--btn-bg); color: var(--btn-fg); }
+
+    /* Unified Accessible Drawer */
     .drawer-backdrop {
       position: fixed; inset: 0; z-index: 90;
       background: rgba(7, 9, 13, 0.52); backdrop-filter: blur(4px);
@@ -56,18 +186,19 @@
       position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
       width: min(300px, 84vw); background: var(--card); border-right: 1px solid var(--border);
       box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
-      transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-104%); visibility: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.24s;
       display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto;
     }
-    .site-drawer.open { transform: translateX(0); }
+    .site-drawer.open { transform: translateX(0); visibility: visible; }
     .drawer-head {
       display: flex; align-items: center; justify-content: space-between;
       padding-bottom: 12px; border-bottom: 1px solid var(--border);
     }
     .drawer-close {
-      width: 36px; height: 36px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+      font-size: 1.35rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
     }
     .drawer-section-title {
       font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
@@ -76,11 +207,11 @@
     .drawer-nav { display: flex; flex-direction: column; gap: 4px; }
     .drawer-nav a {
       display: flex; align-items: center; gap: 10px; padding: 10px 12px;
-      border-radius: 12px; text-decoration: none; font-weight: 650; font-size: 0.94rem;
-      color: var(--text);
+      border-radius: 12px; text-decoration: none; font-weight: 650; font-size: 0.94rem; color: var(--text);
     }
-    .drawer-nav a:hover { background: var(--bg); }
-    .drawer-nav a.active { background: var(--badge-bg); color: var(--badge-text); }
+    .drawer-nav a:hover { background: var(--pill-bg); }
+    .drawer-nav a.active { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+    .drawer-nav a svg { flex-shrink: 0; opacity: 0.86; }
     .drawer-footer {
       margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
       display: flex; flex-direction: column; gap: 10px;
@@ -90,339 +221,391 @@
       font-size: 0.86rem; font-weight: 650; color: var(--muted);
     }
     .drawer-pref-btn {
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+      border-radius: 999px; min-height: 36px; padding: 6px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
+
+    /* Editorial Document Layout (68–72ch measure) */
+    .doc-wrap { max-width: 700px; margin: 0 auto; padding: 34px 20px 56px; }
+    .doc-head { margin-bottom: 22px; }
+    .doc-head h1 {
+      margin: 0 0 8px; font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 850; letter-spacing: -0.025em; line-height: 1.15;
     }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 28px 18px 56px;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-mark {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: #16181d;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-    .brand h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      line-height: 1.2;
-    }
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-    .lang-switch {
-      display: inline-flex;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--card);
-      overflow: hidden;
-    }
-    .lang-switch button {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 7px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .lang-switch button.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .doc-meta { font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 16px;
-      animation: cardFadeIn 0.38s ease both;
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 24px 26px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
     }
-    @keyframes cardFadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .card { animation: none !important; }
-      .site-drawer, .drawer-backdrop { transition: none !important; }
-    }
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 0;
-    }
+    @media (max-width: 520px) { .card { padding: 20px 18px; } }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
     .badge {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+      background: var(--ok-bg); color: var(--ok-text); border: 1px solid var(--ok-border);
+      font-size: 0.8rem; font-weight: 700; padding: 4px 11px; border-radius: 999px;
     }
-    h2 {
-      font-size: 1.15rem;
-      margin: 22px 0 8px;
+    .toc-row {
+      display: flex; flex-wrap: wrap; gap: 6px 12px;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
+      font-size: 0.84rem;
     }
-    h2:first-child { margin-top: 0; }
-    p, li { color: var(--muted); margin: 0 0 10px; }
+    .toc-row a { color: var(--accent); font-weight: 650; text-decoration: none; }
+    .toc-row a:hover { text-decoration: underline; }
+    main h2 {
+      font-size: 1.24rem; font-weight: 800; letter-spacing: -0.015em;
+      margin: 28px 0 10px; color: var(--text);
+    }
+    main h2:first-child { margin-top: 0; }
+    main p, main li { color: var(--muted); margin: 0 0 11px; font-size: 0.97rem; }
+    main ul { margin: 0 0 14px; padding-left: 20px; }
+    main li { margin-bottom: 8px; }
     strong { color: var(--text); }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 24px;
+    main a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+    main .toc-row a { text-decoration: none; }
+    main .toc-row a:hover { text-decoration: underline; }
+
+    .site-footer {
+      margin-top: 24px; padding: 28px 0 40px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 0.88rem;
     }
-    .hidden { display: none; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 18px; margin-bottom: 12px; }
+    .footer-links a { text-decoration: none; font-weight: 650; color: var(--text); padding: 6px 4px; }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-meta { font-size: 0.82rem; color: var(--muted); }
+
+    html[data-lang="tr"] .lang-en { display: none !important; }
+    html[data-lang="en"] .lang-tr { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="site-drawer">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" data-aria-tr="Menü" data-aria-en="Menu" aria-expanded="false" aria-controls="site-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
-        <div class="brand-mark" aria-hidden="true">
-          <img src="data:image/png;base64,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" width="44" height="44" style="border-radius:11px;display:block;margin:0 auto;" alt="Çizel / Cizel">
-        </div>
-        <div>
-          <h1 id="page-title">Çizel — Gizlilik Politikası</h1>
-          <p><code>com.hmtshnarslan.cizel</code> • @hmtshnarslan</p>
+        <a class="brand" href="./index.html">
+          <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
+          <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
+        </a>
+      </div>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Ana gezinme" data-aria-tr="Ana gezinme" data-aria-en="Primary navigation">
+          <a href="./why-cizel.html"><span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
+          <a href="./stickers.html"><span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
+          <a href="./index.html#releases"><span class="lang-tr">Sürümler</span><span class="lang-en">Releases</span></a>
+          <a href="./privacy-policy.html" class="active" aria-current="page"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
+        </nav>
+        <button type="button" class="header-theme-btn" id="header-theme-btn" aria-label="Tema: Sistem" title="Tema değiştir">
+          <svg id="header-theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/></svg>
+        </button>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
         </div>
       </div>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button id="btn-tr" class="active" type="button">Türkçe</button>
-        <button id="btn-en" type="button">English</button>
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
-    <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true">
-      <div class="drawer-head">
-        <strong>Çizel / Cizel</strong>
-        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
+  <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
+  <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" data-aria-tr="Site Menüsü" data-aria-en="Site Menu" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <a class="brand" href="./index.html">
+        <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
+        <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
+      </a>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
+    </div>
+    <div class="drawer-section-title"><span class="lang-tr">Sayfalar</span><span class="lang-en">Pages</span></div>
+    <nav class="drawer-nav">
+      <a href="./index.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+        <span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span>
+      </a>
+      <a href="./why-cizel.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg>
+        <span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span>
+      </a>
+      <a href="./stickers.html">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+        <span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span>
+      </a>
+      <a href="./privacy-policy.html" class="active" aria-current="page">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span>
+      </a>
+    </nav>
+    <div class="drawer-section-title"><span class="lang-tr">Hızlı Erişim</span><span class="lang-en">Quick Jump</span></div>
+    <nav class="drawer-nav">
+      <a href="./index.html#universe">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/></svg>
+        <span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span>
+      </a>
+      <a href="./index.html#screenshots">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L5 19"/></svg>
+        <span class="lang-tr">Ekran Görüntüleri</span><span class="lang-en">Screenshots</span>
+      </a>
+      <a href="./index.html#features">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9"/></svg>
+        <span class="lang-tr">Öne Çıkan Özellikler</span><span class="lang-en">Highlights</span>
+      </a>
+      <a href="./index.html#releases">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>
+        <span class="lang-tr">Sürümler &amp; APK</span><span class="lang-en">Releases &amp; APK</span>
+      </a>
+    </nav>
+    <div class="drawer-footer">
+      <div class="drawer-pref-row">
+        <span class="lang-tr">Tema</span><span class="lang-en">Theme</span>
+        <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">Sistem</button>
       </div>
-      <div class="drawer-section-title" id="dr-pages-lbl">Sayfalar</div>
-      <nav class="drawer-nav">
-        <a href="./index.html" id="dr-home-link">🏠 Ana Sayfa</a>
-        <a href="./why-cizel.html" id="dr-why-link">✨ Neden Çizel?</a>
-        <a href="./stickers.html" id="dr-store-link">🧩 Çıkartma Mağazası</a>
-        <a href="./privacy-policy.html" id="dr-priv-link" class="active" aria-current="page">🔒 Gizlilik Politikası</a>
+      <div class="drawer-pref-row">
+        <span class="lang-tr">Dil</span><span class="lang-en">Language</span>
+        <div class="lang-switch" role="group" aria-label="Dil" data-aria-tr="Dil" data-aria-en="Language">
+          <button type="button" data-set-lang="tr" class="active" aria-pressed="true">TR</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="doc-wrap">
+    <div class="doc-head">
+      <h1>
+        <span class="lang-tr">Gizlilik Politikası</span>
+        <span class="lang-en">Privacy Policy</span>
+      </h1>
+      <div class="doc-meta">
+        <code>com.hmtshnarslan.cizel</code>
+        <span>@hmtshnarslan</span>
+        <span>&bull;</span>
+        <span class="lang-tr"><strong>Son güncelleme:</strong> 30 Aralık 2026</span>
+        <span class="lang-en"><strong>Last updated:</strong> December 30, 2026</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <p class="lang-tr">Çizel, tablet ve telefonlarda çevrimdışı PDF okuma ve kalemle not alma deneyimi sunmak için tasarlanmış, gizlilik odaklı bir uygulamadır.</p>
+      <p class="lang-en">Cizel is a privacy-first offline PDF reader and stylus note-taking app designed for tablets and phones.</p>
+      <div class="badges">
+        <span class="badge"><span class="lang-tr">Çevrimdışı Öncelikli</span><span class="lang-en">Offline-First</span></span>
+        <span class="badge"><span class="lang-tr">Uygulama: Yalnızca Salt-Okunur HTTPS</span><span class="lang-en">App: Read-Only HTTPS Only</span></span>
+        <span class="badge"><span class="lang-tr">Veri Toplanmaz</span><span class="lang-en">No Data Collected</span></span>
+        <span class="badge"><span class="lang-tr">Reklamsız &amp; Hesapsız</span><span class="lang-en">Ad-Free &amp; No Account</span></span>
+      </div>
+      <nav class="toc-row" aria-label="Bölümler" data-aria-tr="Bölümler" data-aria-en="Sections">
+        <a href="#data-collection"><span class="lang-tr">1. Veri Toplama</span><span class="lang-en">1. Data Collection</span></a>
+        <a href="#local-storage"><span class="lang-tr">2. Yerel Depolama</span><span class="lang-en">2. Local Storage</span></a>
+        <a href="#sharing"><span class="lang-tr">3. Paylaşım</span><span class="lang-en">3. Sharing</span></a>
+        <a href="#third-party"><span class="lang-tr">4. Açık Kaynak</span><span class="lang-en">4. Open Source</span></a>
+        <a href="#website-store"><span class="lang-tr">5. Web &amp; Mağaza</span><span class="lang-en">5. Web &amp; Store</span></a>
+        <a href="#children-control"><span class="lang-tr">6. Veri Kontrolü</span><span class="lang-en">6. Control</span></a>
+        <a href="#contact"><span class="lang-tr">7. İletişim</span><span class="lang-en">7. Contact</span></a>
       </nav>
-      <div class="drawer-section-title" id="dr-quick-lbl">Hızlı Erişim</div>
-      <nav class="drawer-nav">
-        <a href="./index.html#universe" id="dr-uni-link">🌌 Bilgi Evreni</a>
-        <a href="./index.html#screenshots" id="dr-shot-link">🖼️ Ekran Görüntüleri</a>
-        <a href="./index.html#features" id="dr-feat-link">⭐ Öne Çıkan Özellikler</a>
-        <a href="./index.html#releases" id="dr-rel-link">📦 Sürümler &amp; APK</a>
-      </nav>
-      <div class="drawer-footer">
-        <div class="drawer-pref-row">
-          <span id="dr-theme-lbl">Tema</span>
-          <button type="button" class="drawer-pref-btn" id="drawer-theme-btn">◐ Sistem</button>
-        </div>
-      </div>
-    </aside>
+    </div>
 
-    <main id="content-tr">
-      <div class="card">
-        <p><strong>Son güncelleme:</strong> 30 Aralık 2026</p>
-        <p>Çizel, tablet ve telefonlarda çevrimdışı PDF okuma ve kalemle not alma deneyimi sunmak için tasarlanmış, gizlilik odaklı bir uygulamadır.</p>
-        <div class="badges">
-          <span class="badge">Çevrimdışı Öncelikli</span>
-          <span class="badge">Yalnızca Salt-Okunur HTTPS</span>
-          <span class="badge">Veri Toplanmaz</span>
-          <span class="badge">Reklamsız</span>
-          <span class="badge">Hesap Gerekmez</span>
-        </div>
-      </div>
+    <div class="card">
+      <div class="lang-tr">
+        <h2 id="data-collection">1. Veri Toplama ve İnternet İzni</h2>
+        <p>Çizel temel olarak çevrimdışı çalışır. Android <code>INTERNET</code> izni yalnızca isteğe bağlı ve salt-okunur olarak <code>hmtshnarslan.github.io</code> adresindeki sürüm/duyuru bilgisini okumak ve topluluk çıkartma mağazasını açmak için kullanılır (Ayarlar&#39;dan tamamen kapatılabilir). Kişisel bilgi, konum, cihaz kimliği, kullanım analitiği, çökme raporu veya reklam kimliği <strong>toplamaz, işlemez, saklamaz ve üçüncü taraflarla paylaşmaz.</strong> Hesap oluşturma veya giriş yapma zorunluluğu yoktur.</p>
 
-      <div class="card">
-        <h2>1. Veri Toplama ve İnternet İzni</h2>
-        <p>Çizel temel olarak çevrimdışı çalışır. Android <code>INTERNET</code> izni yalnızca isteğe bağlı ve salt-okunur olarak <code>hmtshnarslan.github.io</code> adresindeki sürüm/duyuru bilgisini okumak ve topluluk çıkartma mağazasını açmak için kullanılır (Ayarlar'dan tamamen kapatılabilir). Kişisel bilgi, konum, cihaz kimliği, kullanım analitiği, çökme raporu veya reklam kimliği <strong>toplamaz, işlemez, saklamaz ve üçüncü taraflarla paylaşmaz.</strong> Hesap oluşturma veya giriş yapma zorunluluğu yoktur.</p>
+        <h2 id="local-storage">2. Yerel Dosya Erişimi ve Depolama</h2>
+        <p>Uygulama yalnızca sizin Android Sistem Dosya Seçicisi (SAF) aracılığıyla seçtiğiniz veya <em>&ldquo;Birlikte Aç&rdquo;</em> / <em>&ldquo;Paylaş&rdquo;</em> ile uygulamaya gönderdiğiniz PDF, DOCX, PPTX, XLSX, görsel ve yedek dosyalarına erişir. Tüm belgeler, el yazısı notlar, çıkartmalar, yer imleri ve ayarlar yalnızca cihazınızın yerel uygulama depolama alanında tutulur. Buluta otomatik yedekleme devre dışıdır (<code>allowBackup="false"</code>).</p>
 
-        <h2>2. Yerel Dosya Erişimi ve Depolama</h2>
-        <p>Uygulama yalnızca sizin Android Sistem Dosya Seçicisi (SAF) aracılığıyla seçtiğiniz veya <em>"Birlikte Aç"</em> / <em>"Paylaş"</em> ile uygulamaya gönderdiğiniz PDF, DOCX, PPTX, XLSX, görsel ve yedek dosyalarına erişir. Tüm belgeler, el yazısı notlar, çıkartmalar, yer imleri ve ayarlar yalnızca cihazınızın yerel uygulama depolama alanında tutulur. Buluta otomatik yedekleme devre dışıdır (<code>allowBackup="false"</code>).</p>
+        <h2 id="sharing">3. Kullanıcı Talebiyle Paylaşım</h2>
+        <p><em>&ldquo;Yapay Zekaya Sor&rdquo;</em>, PDF dışa aktarma veya yedek (<code>.cizelbackup</code> / <code>.mpdfbackup</code> / <code>.json</code>) kaydetme/paylaşma işlemlerini başlattığınızda seçilen içerik yalnızca Android&#39;in sistem paylaşım menüsü (<code>ACTION_SEND</code>) veya dosya kaydedicisi üzerinden seçtiğiniz hedefe aktarılır. Çizel hiçbir sunucuya otomatik veri göndermez.</p>
 
-        <h2>3. Kullanıcı Talebiyle Paylaşım</h2>
-        <p><em>"Yapay Zekaya Sor"</em>, PDF dışa aktarma veya yedek (<code>.cizelbackup</code> / <code>.mpdfbackup</code> / <code>.json</code>) kaydetme/paylaşma işlemlerini başlattığınızda seçilen içerik yalnızca Android'in sistem paylaşım menüsü (<code>ACTION_SEND</code>) veya dosya kaydedicisi üzerinden seçtiğiniz hedefe aktarılır. Çizel hiçbir sunucuya otomatik veri göndermez.</p>
+        <h2 id="third-party">4. Üçüncü Taraf SDK&#39;lar ve Açık Kaynak Bileşenler</h2>
+        <p>Çizel reklam, takip, analitik veya üçüncü taraf bulut hizmet SDK&#39;sı içermez. Belge görüntüleme ve dönüştürme işlemleri cihaz üzerinde yerel açık kaynak bileşenlerle (Flutter, PDFium ve çevrimdışı belge dönüştürücüler) gerçekleştirilir.</p>
 
-        <h2>4. Üçüncü Taraf SDK'lar ve Açık Kaynak Bileşenler</h2>
-        <p>Çizel reklam, takip, analitik veya üçüncü taraf bulut hizmet SDK'sı içermez. Belge görüntüleme ve dönüştürme işlemleri cihaz üzerinde yerel açık kaynak bileşenlerle (Flutter, PDFium ve çevrimdışı belge dönüştürücüler) gerçekleştirilir.</p>
+        <h2 id="website-store">5. Web Sitesi ve Topluluk Çıkartma Mağazası</h2>
+        <ul>
+          <li><strong>Tarayıcı belleği:</strong> Web sitesi ve Çıkartma Mağazası çerez veya izleme/analitik aracı kullanmaz; yalnızca dil, tema, favori paketleriniz, beğeni işaretleriniz ve kapattığınız duyuru bilgisi tarayıcınızın yerel belleğinde saklanır.</li>
+          <li><strong>Anonim mağaza sayaçları:</strong> Mağazada bir paketi kopyaladığınızda, indirdiğinizde veya beğendiğinizde popülerlik ve beğeni sayılarını gösterebilmek için yalnızca anonim toplu sayaç olayı (paket kimliği ve işlem türü) aracı servisimize (<code>cizel.hmtshnarslan.workers.dev</code>) iletilir.</li>
+          <li><strong>Geçici kötüye kullanım kontrolü:</strong> Tekrar tıklamaları ve spam&#39;i önlemek için IP adresiniz yalnızca kısa süreli bellekte kontrol edilir ve kalıcı olarak saklanmaz veya kimliğinizle eşleştirilmez.</li>
+          <li><strong>Gönüllü paket gönderimi:</strong> Çıkartma Mağazası üzerinden paket gönderdiğinizde paket içeriği, paket adı ve belirttiğiniz takma ad (veya &ldquo;Anonim&rdquo;) inceleme ve yayınlama amacıyla herkese açık proje deposuna iletilir. Kaldırma veya telif taleplerinizi aşağıdaki e-postaya iletebilirsiniz.</li>
+        </ul>
 
-        <h2>5. Web Sitesi ve Topluluk Çıkartma Mağazası</h2>
-        <p>Çizel web sitesi ve Çıkartma Mağazası çerez veya izleme/analitik aracı kullanmaz; yalnızca dil, tema, favori olarak kaydettiğiniz paketler, beğeni işaretleriniz ve kapattığınız duyuru çubuğu bilgisi tarayıcınızın yerel belleğinde saklanır. Mağazada bir paketi kopyaladığınızda, indirdiğinizde veya beğendiğinizde popülerlik ve beğeni sayılarını gösterebilmek için yalnızca anonim toplu sayaç olayı (paket kimliği ve işlem türü) aracı servisimize (<code>cizel.hmtshnarslan.workers.dev</code>) iletilir. Kötüye kullanımı ve tekrar tıklamaları önlemek için IP adresiniz yalnızca kısa süreli bellekte kontrol edilir ve kalıcı olarak saklanmaz veya kimliğinizle eşleştirilmez. İsteğe bağlı olarak Çıkartma Mağazası üzerinden paket gönderdiğinizde, paket içeriği, paket adı ve belirttiğiniz takma ad (veya "Anonim") inceleme ve yayınlama amacıyla aracı gönderim servisi üzerinden herkese açık proje deposuna iletilir. Yayınlanan paketlerle ilgili kaldırma veya telif taleplerinizi iletişim e-postasına iletebilirsiniz.</p>
-
-        <h2>6. Çocukların Gizliliği ve Veri Kontrolü</h2>
+        <h2 id="children-control">6. Çocukların Gizliliği ve Veri Kontrolü</h2>
         <p>Hiçbir kişisel veri toplanmadığı için tüm içerikler doğrudan cihazınızda ve sizin kontrolünüzdedir. Belgeleri ve notları uygulama içinden istediğiniz zaman silebilir ya da uygulamayı kaldırarak tüm yerel uygulama verilerini kalıcı olarak temizleyebilirsiniz.</p>
 
-        <h2>7. Değişiklikler ve İletişim</h2>
-        <p>Bu gizlilik politikası güncellendiğinde en güncel sürüm bu sayfada ve uygulama içinde (<em>Ayarlar → Veri &amp; Uygulama → Gizlilik Politikası ve Hakkında</em>) yayınlanır. Sorularınız için:</p>
+        <h2 id="contact">7. Değişiklikler ve İletişim</h2>
+        <p>Bu gizlilik politikası güncellendiğinde en güncel sürüm bu sayfada ve uygulama içinde (<em>Ayarlar &rarr; Veri &amp; Uygulama &rarr; Gizlilik Politikası ve Hakkında</em>) yayınlanır. Sorularınız için:</p>
         <p><strong>E-posta:</strong> <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a></p>
       </div>
-    </main>
 
-    <main id="content-en" class="hidden">
-      <div class="card">
-        <p><strong>Last updated:</strong> December 30, 2026</p>
-        <p>Cizel is a privacy-first offline PDF reader and stylus note-taking app designed for tablets and phones.</p>
-        <div class="badges">
-          <span class="badge">Offline-First</span>
-          <span class="badge">Read-Only HTTPS Only</span>
-          <span class="badge">No Data Collected</span>
-          <span class="badge">Ad-Free</span>
-          <span class="badge">No Account Required</span>
-        </div>
-      </div>
-
-      <div class="card">
+      <div class="lang-en">
         <h2>1. Data Collection &amp; Internet Permission</h2>
         <p>Cizel works offline at its core. The Android <code>INTERNET</code> permission is used solely for an optional, read-only HTTPS check against <code>hmtshnarslan.github.io</code> for update/announcement notices and opening the community sticker store (can be disabled anytime in Settings). It <strong>does not collect, transmit, store, or share</strong> personal data, location, device identifiers, usage analytics, crash reports, or advertising IDs. No account or sign-in is required.</p>
 
         <h2>2. Local File Access &amp; Storage</h2>
-        <p>The app accesses only the PDF, DOCX, PPTX, XLSX, image, and backup files you explicitly select via Android's Storage Access Framework (SAF) or send via <em>"Open with"</em> / <em>"Share"</em>. All documents, handwritten notes, stickers, bookmarks, and preferences remain strictly inside your device's local app storage. Cloud auto-backup is disabled (<code>allowBackup="false"</code>).</p>
+        <p>The app accesses only the PDF, DOCX, PPTX, XLSX, image, and backup files you explicitly select via Android&#39;s Storage Access Framework (SAF) or send via <em>&ldquo;Open with&rdquo;</em> / <em>&ldquo;Share&rdquo;</em>. All documents, handwritten notes, stickers, bookmarks, and preferences remain strictly inside your device&#39;s local app storage. Cloud auto-backup is disabled (<code>allowBackup="false"</code>).</p>
 
         <h2>3. User-Initiated Sharing</h2>
-        <p>When you explicitly invoke <em>"Ask AI"</em>, PDF export, or backup saving/sharing (<code>.cizelbackup</code> / <code>.mpdfbackup</code> / <code>.json</code>), the selected content is handed off solely through Android's system share sheet (<code>ACTION_SEND</code>) or document picker to the destination you choose. Cizel never uploads files automatically.</p>
+        <p>When you explicitly invoke <em>&ldquo;Ask AI&rdquo;</em>, PDF export, or backup saving/sharing (<code>.cizelbackup</code> / <code>.mpdfbackup</code> / <code>.json</code>), the selected content is handed off solely through Android&#39;s system share sheet (<code>ACTION_SEND</code>) or document picker to the destination you choose. Cizel never uploads files automatically.</p>
 
         <h2>4. Third-Party SDKs &amp; Open-Source Components</h2>
         <p>Cizel contains no advertising, tracking, analytics, or third-party cloud service SDKs. Document rendering and conversion run locally on-device using open-source components (Flutter, PDFium, and offline document engines).</p>
 
         <h2>5. Website &amp; Community Sticker Store</h2>
-        <p>The Cizel website and Community Sticker Store use no cookies or analytics trackers; only your language, theme, saved favorite packs, liked-pack markers, and dismissed notice preference are stored locally in your browser. When you copy, download, or like a pack in the Sticker Store, only an anonymous aggregate count event (pack ID and action type) is sent to our relay service (<code>cizel.hmtshnarslan.workers.dev</code>) to display popularity and likes. To prevent abuse and duplicate counts, your IP address is checked only transiently in short-lived cache and is never permanently stored or tied to your identity. If you voluntarily submit a sticker pack through the Sticker Store, the pack file, pack name, and chosen nickname (or "Anonymous") are forwarded through our submission relay to our public repository for moderation and publishing. For removal or copyright takedown requests regarding published packs, contact us via the support email below.</p>
+        <ul>
+          <li><strong>Browser storage:</strong> The website and Community Sticker Store use no cookies or analytics trackers; only your language, theme, saved favorite packs, liked-pack markers, and dismissed notice preference are stored locally in your browser.</li>
+          <li><strong>Anonymous store counters:</strong> When you copy, download, or like a pack in the Sticker Store, only an anonymous aggregate count event (pack ID and action type) is sent to our relay service (<code>cizel.hmtshnarslan.workers.dev</code>) to display popularity and likes.</li>
+          <li><strong>Transient abuse protection:</strong> To prevent abuse and duplicate counts, your IP address is checked only transiently in short-lived cache and is never permanently stored or tied to your identity.</li>
+          <li><strong>Voluntary pack submissions:</strong> If you voluntarily submit a sticker pack through the Sticker Store, the pack file, pack name, and chosen nickname (or &ldquo;Anonymous&rdquo;) are forwarded through our submission relay to our public repository for moderation and publishing. For removal or copyright takedown requests, contact the support email below.</li>
+        </ul>
 
-        <h2>6. Children's Privacy &amp; Your Control</h2>
+        <h2>6. Children&#39;s Privacy &amp; Your Control</h2>
         <p>Because no personal data is collected, all content remains completely under your control on your device. You can delete documents and notes inside the app at any time, or uninstall the app to permanently remove all local app data.</p>
 
         <h2>7. Changes &amp; Contact</h2>
-        <p>Any updates to this privacy policy will be published on this page and inside the app (<em>Settings → Data &amp; App → Privacy Policy &amp; About</em>). For questions, contact:</p>
+        <p>Any updates to this privacy policy will be published on this page and inside the app (<em>Settings &rarr; Data &amp; App &rarr; Privacy Policy &amp; About</em>). For questions, contact:</p>
         <p><strong>Email:</strong> <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a></p>
       </div>
-    </main>
+    </div>
+  </main>
 
-    <footer>
-      <a href="./index.html" id="ft-home-link">Ana Sayfa</a> &bull;
-      <a href="./why-cizel.html" id="ft-why-link">Neden Çizel?</a> &bull;
-      <a href="./stickers.html" id="ft-store-link">Çıkartma Mağazası</a> &bull;
-      @hmtshnarslan
-    </footer>
-  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="./index.html"><span class="lang-tr">Ana Sayfa</span><span class="lang-en">Home</span></a>
+        <a href="./why-cizel.html"><span class="lang-tr">Neden Çizel?</span><span class="lang-en">Why Cizel?</span></a>
+        <a href="./stickers.html"><span class="lang-tr">Çıkartma Mağazası</span><span class="lang-en">Sticker Store</span></a>
+        <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+        <a href="mailto:hmtshnarslan.apps@gmail.com"><span class="lang-tr">İletişim</span><span class="lang-en">Contact</span></a>
+      </div>
+      <div class="footer-meta">
+        <code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull;
+        <span class="lang-tr">Çerez veya analiz kodu içermez.</span>
+        <span class="lang-en">Zero cookies or analytics trackers.</span>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    var themeMode = 'system';
-    var currentIsEn = false;
-    function applyTheme(mode) {
-      themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
-      if (themeMode === 'system') document.documentElement.removeAttribute('data-theme');
-      else document.documentElement.setAttribute('data-theme', themeMode);
-      try { localStorage.setItem('cizel_store_theme', themeMode); } catch (_) {}
-      var tBtn = document.getElementById('drawer-theme-btn');
-      if (tBtn) {
-        var map = {
-          system: currentIsEn ? '◐ System' : '◐ Sistem',
-          light: currentIsEn ? '☀️ Light' : '☀️ Açık',
-          dark: currentIsEn ? '🌙 Dark' : '🌙 Koyu'
-        };
-        tBtn.textContent = map[themeMode];
+    (function () {
+      var html = document.documentElement;
+      var currentLang = 'tr';
+      var themeMode = 'system';
+      var metaThemeColor = document.getElementById('meta-theme-color');
+      var headerThemeBtn = document.getElementById('header-theme-btn');
+      var headerThemeIcon = document.getElementById('header-theme-icon');
+      var themeIcons = {
+        system: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" opacity="0.35"/>',
+        light: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
+        dark: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
+      };
+      function syncThemeMeta() {
+        if (!metaThemeColor) return;
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        metaThemeColor.setAttribute('content', (themeMode === 'dark' || (themeMode === 'system' && prefersDark)) ? '#0D1016' : '#FAF7F0');
       }
-    }
-    try {
-      var st = localStorage.getItem('cizel_store_theme');
-      if (st === 'light' || st === 'dark' || st === 'system') themeMode = st;
-    } catch (_) {}
+      function applyTheme(mode) {
+        themeMode = (mode === 'light' || mode === 'dark') ? mode : 'system';
+        if (themeMode === 'system') html.removeAttribute('data-theme');
+        else html.setAttribute('data-theme', themeMode);
+        try { localStorage.setItem('cizel_store_theme', themeMode); } catch (_) {}
+        var en = currentLang === 'en';
+        var map = { system: en ? 'System' : 'Sistem', light: en ? 'Light' : 'Açık', dark: en ? 'Dark' : 'Koyu' };
+        var dBtn = document.getElementById('drawer-theme-btn');
+        if (dBtn) dBtn.textContent = map[themeMode];
+        if (headerThemeBtn) {
+          var lbl = (en ? 'Theme: ' : 'Tema: ') + map[themeMode];
+          headerThemeBtn.setAttribute('aria-label', lbl);
+          headerThemeBtn.setAttribute('title', lbl);
+        }
+        if (headerThemeIcon) headerThemeIcon.innerHTML = themeIcons[themeMode] || themeIcons.system;
+        syncThemeMeta();
+      }
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener) {
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeMeta);
+      }
+      try {
+        var st = localStorage.getItem('cizel_store_theme');
+        if (st === 'light' || st === 'dark' || st === 'system') themeMode = st;
+      } catch (_) {}
 
-    function setLang(lang) {
-      var isEn = lang === 'en';
-      currentIsEn = isEn;
-      try { localStorage.setItem('cizel_site_lang', isEn ? 'en' : 'tr'); } catch (_) {}
-      document.documentElement.lang = isEn ? 'en' : 'tr';
-      document.getElementById('content-tr').classList.toggle('hidden', isEn);
-      document.getElementById('content-en').classList.toggle('hidden', !isEn);
-      document.getElementById('btn-tr').classList.toggle('active', !isEn);
-      document.getElementById('btn-en').classList.toggle('active', isEn);
-      document.getElementById('page-title').textContent = isEn
-        ? 'Cizel — Privacy Policy'
-        : 'Çizel — Gizlilik Politikası';
-      document.getElementById('dr-pages-lbl').textContent = isEn ? 'Pages' : 'Sayfalar';
-      document.getElementById('dr-quick-lbl').textContent = isEn ? 'Quick Jump' : 'Hızlı Erişim';
-      document.getElementById('dr-home-link').textContent = isEn ? '🏠 Home' : '🏠 Ana Sayfa';
-      document.getElementById('dr-why-link').textContent = isEn ? '✨ Why Cizel?' : '✨ Neden Çizel?';
-      document.getElementById('dr-store-link').textContent = isEn ? '🧩 Sticker Store' : '🧩 Çıkartma Mağazası';
-      document.getElementById('dr-priv-link').textContent = isEn ? '🔒 Privacy Policy' : '🔒 Gizlilik Politikası';
-      document.getElementById('dr-uni-link').textContent = isEn ? '🌌 Knowledge Universe' : '🌌 Bilgi Evreni';
-      document.getElementById('dr-shot-link').textContent = isEn ? '🖼️ Screenshots' : '🖼️ Ekran Görüntüleri';
-      document.getElementById('dr-feat-link').textContent = isEn ? '⭐ Highlights' : '⭐ Öne Çıkan Özellikler';
-      document.getElementById('dr-rel-link').textContent = isEn ? '📦 Releases & APK' : '📦 Sürümler & APK';
-      document.getElementById('dr-theme-lbl').textContent = isEn ? 'Theme' : 'Tema';
-      document.getElementById('ft-home-link').textContent = isEn ? 'Home' : 'Ana Sayfa';
-      document.getElementById('ft-why-link').textContent = isEn ? 'Why Cizel?' : 'Neden Çizel?';
-      document.getElementById('ft-store-link').textContent = isEn ? 'Sticker Store' : 'Çıkartma Mağazası';
-      applyTheme(themeMode);
-    }
+      function setLang(lang) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        var en = currentLang === 'en';
+        html.setAttribute('data-lang', currentLang);
+        html.lang = currentLang;
+        document.title = en ? 'Cizel — Privacy Policy' : 'Çizel — Gizlilik Politikası';
+        document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+          var active = b.getAttribute('data-set-lang') === currentLang;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach(function (el) {
+          el.setAttribute('aria-label', en ? el.getAttribute('data-aria-en') : el.getAttribute('data-aria-tr'));
+        });
+        try {
+          localStorage.setItem('cizel_site_lang', currentLang);
+          localStorage.setItem('cizel_lang', currentLang);
+        } catch (_) {}
+        applyTheme(themeMode);
+      }
+      var initLang = 'tr';
+      try {
+        var sl = localStorage.getItem('cizel_site_lang') || localStorage.getItem('cizel_lang');
+        if (sl === 'en' || sl === 'tr') initLang = sl;
+        else initLang = (navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en';
+      } catch (_) {}
+      setLang(initLang);
 
-    var savedLang = null;
-    try { savedLang = localStorage.getItem('cizel_site_lang'); } catch (_) {}
-    if (savedLang === 'en' || savedLang === 'tr') {
-      setLang(savedLang);
-    } else if ((navigator.language || '').toLowerCase().indexOf('tr') !== 0) {
-      setLang('en');
-    } else {
-      setLang('tr');
-    }
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
+      });
+      function cycleTheme() {
+        var next = { system: 'light', light: 'dark', dark: 'system' };
+        applyTheme(next[themeMode] || 'system');
+      }
+      var dThemeBtn = document.getElementById('drawer-theme-btn');
+      if (dThemeBtn) dThemeBtn.addEventListener('click', cycleTheme);
+      if (headerThemeBtn) headerThemeBtn.addEventListener('click', cycleTheme);
 
-    document.getElementById('btn-tr').addEventListener('click', function () { setLang('tr'); });
-    document.getElementById('btn-en').addEventListener('click', function () { setLang('en'); });
-    document.getElementById('drawer-theme-btn').addEventListener('click', function () {
-      var next = { system: 'light', light: 'dark', dark: 'system' };
-      applyTheme(next[themeMode] || 'system');
-    });
-    var navMenuBtn = document.getElementById('nav-menu-btn');
-    var siteDrawer = document.getElementById('site-drawer');
-    var drawerBackdrop = document.getElementById('site-drawer-backdrop');
-    var drawerCloseBtn = document.getElementById('drawer-close-btn');
-    function setDrawer(open) {
-      siteDrawer.classList.toggle('open', open);
-      drawerBackdrop.classList.toggle('open', open);
-      siteDrawer.setAttribute('aria-hidden', String(!open));
-      navMenuBtn.setAttribute('aria-expanded', String(open));
-    }
-    navMenuBtn.addEventListener('click', function () { setDrawer(true); });
-    drawerCloseBtn.addEventListener('click', function () { setDrawer(false); });
-    drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && siteDrawer.classList.contains('open')) setDrawer(false);
-    });
+      // Accessible Drawer
+      var navMenuBtn = document.getElementById('nav-menu-btn');
+      var siteDrawer = document.getElementById('site-drawer');
+      var drawerBackdrop = document.getElementById('site-drawer-backdrop');
+      var drawerCloseBtn = document.getElementById('drawer-close-btn');
+      var drawerOpener = null;
+      function getFocusable(root) {
+        return Array.prototype.slice.call(root.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+          .filter(function (el) { return el.offsetParent !== null; });
+      }
+      function setDrawer(open) {
+        if (open) drawerOpener = document.activeElement;
+        siteDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        siteDrawer.setAttribute('aria-hidden', String(!open));
+        navMenuBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          siteDrawer.removeAttribute('inert');
+          document.body.style.overflow = 'hidden';
+          setTimeout(function () { drawerCloseBtn.focus(); }, 20);
+        } else {
+          siteDrawer.setAttribute('inert', '');
+          document.body.style.overflow = '';
+          if (drawerOpener && typeof drawerOpener.focus === 'function') {
+            drawerOpener.focus();
+            drawerOpener = null;
+          }
+        }
+      }
+      navMenuBtn.addEventListener('click', function () { setDrawer(true); });
+      drawerCloseBtn.addEventListener('click', function () { setDrawer(false); });
+      drawerBackdrop.addEventListener('click', function () { setDrawer(false); });
+      document.addEventListener('keydown', function (e) {
+        if (!siteDrawer.classList.contains('open')) return;
+        if (e.key === 'Escape') { setDrawer(false); return; }
+        if (e.key === 'Tab') {
+          var items = getFocusable(siteDrawer);
+          if (!items.length) return;
+          if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length - 1].focus(); }
+          else if (!e.shiftKey && document.activeElement === items[items.length - 1]) { e.preventDefault(); items[0].focus(); }
+        }
+      });
+    })();
   </script>
 </body>
 </html>
