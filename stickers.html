@@ -283,6 +283,38 @@
       background: rgba(15, 23, 42, 0.04); border: 1px solid var(--border);
       font-size: 0.82rem; color: var(--muted);
     }
+    .consent-row {
+      display: flex; align-items: flex-start; gap: 8px; margin-top: 12px;
+      font-size: 0.82rem; font-weight: 500; color: var(--text); cursor: pointer;
+    }
+    .consent-row input {
+      margin-top: 3px; flex-shrink: 0; width: 16px; height: 16px;
+    }
+    .store-footer {
+      margin-top: 36px; padding: 18px 20px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 0.8rem; color: var(--muted); line-height: 1.55;
+    }
+    .store-footer h3 {
+      margin: 0 0 8px; font-size: 0.9rem; color: var(--text);
+    }
+    .store-footer ul {
+      margin: 6px 0 10px; padding-left: 18px;
+    }
+    .store-footer li { margin-bottom: 5px; }
+    .store-footer a { color: var(--accent); text-decoration: none; }
+    .store-footer a:hover { text-decoration: underline; }
+    .store-footer details { margin-top: 8px; }
+    .store-footer summary { cursor: pointer; font-weight: 600; color: var(--text); }
+    .store-footer pre {
+      white-space: pre-wrap; font-size: 0.72rem; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin: 8px 0 0;
+      overflow-x: auto; color: var(--muted);
+    }
+    .store-footer-links {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px;
+      border-top: 1px solid var(--border); font-weight: 600;
+    }
     dialog {
       max-width: 540px; width: calc(100% - 24px); border: 1px solid var(--border);
       border-radius: 20px; padding: 20px; background: var(--card); color: var(--text);
@@ -363,6 +395,8 @@
     <div class="cat-bar" id="cat-bar" role="tablist" aria-label="Kategoriler"></div>
 
     <div class="grid" id="pack-grid"></div>
+
+    <footer class="store-footer" id="store-footer"></footer>
   </div>
 
   <dialog id="pack-detail-dialog" style="max-width:680px;">
@@ -481,6 +515,11 @@
     <div class="mod-note" id="mod-note">
       Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.
     </div>
+
+    <label class="consent-row" for="copyright-consent">
+      <input id="copyright-consent" type="checkbox" />
+      <span id="lbl-consent">Bu paketteki çıkartmaların telif haklarına uygun olduğunu ve Çizel Çıkartma Mağazası'nda herkese açık, ücretsiz yayınlanmasını onaylıyorum.</span>
+    </label>
 
     <div id="submit-err" class="err"></div>
     <div id="submit-steps" class="step-box" style="display:none;"></div>
@@ -779,6 +818,18 @@
         };
       }
       return { ok: true, author: trimmed };
+    }
+
+    function validateConsent(accepted, en) {
+      if (!accepted) {
+        return {
+          ok: false,
+          error: en
+            ? 'Please confirm the copyright and public sharing checkbox.'
+            : 'Lütfen telif hakkı ve herkese açık paylaşım onay kutusunu işaretleyin.',
+        };
+      }
+      return { ok: true };
     }
 
     function validatePackJson(rawText, en) {
@@ -1228,6 +1279,70 @@
       document.getElementById('mod-note').textContent = isEn
         ? 'Submitted packs go through a quick review and are published automatically once approved.'
         : 'Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.';
+      document.getElementById('lbl-consent').textContent = isEn
+        ? 'I confirm that these stickers respect copyright rules and may be published publicly and free of charge in the Cizel Sticker Store.'
+        : 'Bu paketteki çıkartmaların telif haklarına uygun olduğunu ve Çizel Çıkartma Mağazası\'nda herkese açık, ücretsiz yayınlanmasını onaylıyorum.';
+      const footerEl = document.getElementById('store-footer');
+      if (footerEl) {
+        const mitText = `MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;
+        footerEl.innerHTML = isEn
+          ? `
+            <h3>Third-Party Licenses &amp; Attributions</h3>
+            <ul>
+              <li><strong>Servier Medical Art:</strong> <a href="https://smart.servier.com/" target="_blank" rel="noopener noreferrer">smart.servier.com</a> — licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Illustrations adapted and resized into transparent PNG stickers.</li>
+              <li><strong>Bioicons &amp; DBCLS:</strong> <a href="https://bioicons.com/" target="_blank" rel="noopener noreferrer">bioicons.com</a> / <a href="https://togotv.dbcls.jp/" target="_blank" rel="noopener noreferrer">togotv.dbcls.jp</a> — licensed under <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Illustrations adapted and resized into transparent PNG stickers.</li>
+              <li><strong>Microsoft Fluent Emoji:</strong> &copy; Microsoft Corporation — <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener noreferrer">github.com/microsoft/fluentui-emoji</a> (MIT License).</li>
+            </ul>
+            <details>
+              <summary>Microsoft Fluent Emoji — Full MIT License Text</summary>
+              <pre>${escapeHtml(mitText)}</pre>
+            </details>
+            <p style="margin:10px 0 0;"><strong>Copyright &amp; Takedown:</strong> Community-submitted packs are reviewed before publication. Rights holders may email <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a> for prompt removal of any infringing content.</p>
+            <div class="store-footer-links">
+              <a href="./index.html">Home</a>
+              <a href="./privacy-policy.html">Privacy Policy</a>
+              <a href="mailto:hmtshnarslan.apps@gmail.com">Contact</a>
+            </div>
+          `
+          : `
+            <h3>Üçüncü Taraf Lisanslar ve Kaynak Bildirimleri</h3>
+            <ul>
+              <li><strong>Servier Medical Art:</strong> <a href="https://smart.servier.com/" target="_blank" rel="noopener noreferrer">smart.servier.com</a> — <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> lisansı. Çizimler şeffaf PNG çıkartma boyutuna uyarlanmıştır.</li>
+              <li><strong>Bioicons &amp; DBCLS:</strong> <a href="https://bioicons.com/" target="_blank" rel="noopener noreferrer">bioicons.com</a> / <a href="https://togotv.dbcls.jp/" target="_blank" rel="noopener noreferrer">togotv.dbcls.jp</a> — <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> / <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> lisansları. Çizimler şeffaf PNG çıkartma boyutuna uyarlanmıştır.</li>
+              <li><strong>Microsoft Fluent Emoji:</strong> &copy; Microsoft Corporation — <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener noreferrer">github.com/microsoft/fluentui-emoji</a> (MIT Lisansı).</li>
+            </ul>
+            <details>
+              <summary>Microsoft Fluent Emoji — Tam MIT Lisans Metni</summary>
+              <pre>${escapeHtml(mitText)}</pre>
+            </details>
+            <p style="margin:10px 0 0;"><strong>Telif Hakkı ve Kaldırma Talepleri:</strong> Topluluk tarafından gönderilen paketler yayınlanmadan önce incelenir. Telif hakkı sahipleri ihlal şüphesi taşıyan içeriklerin hızla kaldırılması için <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a> adresinden bize ulaşabilir.</p>
+            <div class="store-footer-links">
+              <a href="./index.html">Ana Sayfa</a>
+              <a href="./privacy-policy.html">Gizlilik Politikası</a>
+              <a href="mailto:hmtshnarslan.apps@gmail.com">İletişim</a>
+            </div>
+          `;
+      }
       document.getElementById('dlg-cancel').textContent = isEn ? 'Close' : 'Kapat';
       document.getElementById('download-validated-btn').textContent = isEn ? 'Download JSON' : 'JSON İndir';
       document.getElementById('send-mail-btn').textContent = isEn ? 'Send via Email' : 'E-posta ile Gönder';
@@ -1446,6 +1561,14 @@
       const nameCheck = validatePackName(document.getElementById('pack-name').value, isEn);
       if (!nameCheck.ok) {
         err.textContent = nameCheck.error;
+        return null;
+      }
+      const consentCheck = validateConsent(
+        Boolean(document.getElementById('copyright-consent')?.checked),
+        isEn,
+      );
+      if (!consentCheck.ok) {
+        err.textContent = consentCheck.error;
         return null;
       }
       return {

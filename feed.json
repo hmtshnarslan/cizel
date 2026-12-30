@@ -4,15 +4,5 @@
   "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
   "updateSummaryTr": "Bilgi Evreni, Klasör/Etiket/Renk Galaksileri, canlı PDF alıntıları ve özelleştirilebilir okuyucu üst çubuğu.",
   "updateSummaryEn": "Knowledge Universe, Folder/Tag/Color Galaxies, live PDF embeds & customizable reader top bar.",
-  "announcement": {
-    "id": "v1_3_0_knowledge_universe",
-    "targetVersion": "1.3.0",
-    "titleTr": "Yeni Sürümde Bilgi Evreni & Canlı Alıntılar!",
-    "titleEn": "Knowledge Universe & Live PDF Embeds in v1.3.0!",
-    "bodyTr": "v1.3.0 ile belgelerini Yıldız Kümesi ve Klasör/Etiket/Renk Galaksilerinde bağla, canlı PDF alıntıları yap ve okuyucu üst çubuğunu Ayarlar'dan kişiselleştir.",
-    "bodyEn": "Connect docs in Constellation and Folder/Tag/Color Galaxies, paste live-synced PDF embeds, and customize your reader top bar in v1.3.0.",
-    "actionUrl": "https://hmtshnarslan.github.io/cizel/",
-    "actionLabelTr": "v1.3.0'ı İndir",
-    "actionLabelEn": "Get v1.3.0"
-  }
+  "announcement": null
 }

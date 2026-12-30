@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none';">
   <title>Çizel / Cizel — Gizlilik Politikası / Privacy Policy</title>
   <style>
     :root {
@@ -152,10 +153,10 @@
 
     <main id="content-tr">
       <div class="card">
-        <p><strong>Son güncelleme:</strong> 29 Aralık 2026</p>
+        <p><strong>Son güncelleme:</strong> 30 Aralık 2026</p>
         <p>Çizel, tablet ve telefonlarda çevrimdışı PDF okuma ve kalemle not alma deneyimi sunmak için tasarlanmış, gizlilik odaklı bir uygulamadır.</p>
         <div class="badges">
-          <span class="badge">%100 Çevrimdışı</span>
+          <span class="badge">Çevrimdışı Öncelikli</span>
           <span class="badge">Yalnızca Salt-Okunur HTTPS</span>
           <span class="badge">Veri Toplanmaz</span>
           <span class="badge">Reklamsız</span>
@@ -174,12 +175,15 @@
         <p><em>"Yapay Zekaya Sor"</em>, PDF dışa aktarma veya yedek (<code>.mpdfbackup</code> / <code>.json</code>) kaydetme/paylaşma işlemlerini başlattığınızda seçilen içerik yalnızca Android'in sistem paylaşım menüsü (<code>ACTION_SEND</code>) veya dosya kaydedicisi üzerinden seçtiğiniz hedefe aktarılır. Çizel hiçbir sunucuya otomatik veri göndermez.</p>
 
         <h2>4. Üçüncü Taraf SDK'lar ve Açık Kaynak Bileşenler</h2>
-        <p>Çizel reklam, takip, analitik SDK'sı, Google Play Hizmetleri veya Firebase içermez. Belge görüntüleme ve işleme işlemleri cihaz üzerinde yerel açık kaynak bileşenlerle (Flutter ve PDFium) gerçekleştirilir.</p>
+        <p>Çizel reklam, takip, analitik veya üçüncü taraf bulut hizmet SDK'sı içermez. Belge görüntüleme ve dönüştürme işlemleri cihaz üzerinde yerel açık kaynak bileşenlerle (Flutter, PDFium ve çevrimdışı belge dönüştürücüler) gerçekleştirilir.</p>
 
-        <h2>5. Çocukların Gizliliği ve Veri Kontrolü</h2>
+        <h2>5. Web Sitesi ve Topluluk Çıkartma Mağazası</h2>
+        <p>Çizel web sitesi ve Çıkartma Mağazası çerez veya izleme/analitik aracı kullanmaz; yalnızca dil ve tema tercihiniz tarayıcınızın yerel belleğinde saklanır. İsteğe bağlı olarak Çıkartma Mağazası üzerinden paket gönderdiğinizde, paket içeriği, paket adı ve belirttiğiniz takma ad (veya "Anonim") inceleme ve yayınlama amacıyla aracı gönderim servisi üzerinden herkese açık proje deposuna iletilir. Kötüye kullanımı önlemek için gönderim anında IP adresiniz yalnızca saatlik hız sınırı kontrolü amacıyla geçici olarak işlenir ve kalıcı olarak saklanmaz. Yayınlanan paketlerle ilgili kaldırma veya telif taleplerinizi iletişim e-postasına iletebilirsiniz.</p>
+
+        <h2>6. Çocukların Gizliliği ve Veri Kontrolü</h2>
         <p>Hiçbir kişisel veri toplanmadığı için tüm içerikler doğrudan cihazınızda ve sizin kontrolünüzdedir. Belgeleri ve notları uygulama içinden istediğiniz zaman silebilir ya da uygulamayı kaldırarak tüm yerel uygulama verilerini kalıcı olarak temizleyebilirsiniz.</p>
 
-        <h2>6. Değişiklikler ve İletişim</h2>
+        <h2>7. Değişiklikler ve İletişim</h2>
         <p>Bu gizlilik politikası güncellendiğinde en güncel sürüm bu sayfada ve uygulama içinde (<em>Ayarlar → Veri &amp; Uygulama → Gizlilik Politikası ve Hakkında</em>) yayınlanır. Sorularınız için:</p>
         <p><strong>E-posta:</strong> <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a></p>
       </div>
@@ -187,10 +191,10 @@
 
     <main id="content-en" class="hidden">
       <div class="card">
-        <p><strong>Last updated:</strong> December 29, 2026</p>
+        <p><strong>Last updated:</strong> December 30, 2026</p>
         <p>Cizel is a privacy-first offline PDF reader and stylus note-taking app designed for tablets and phones.</p>
         <div class="badges">
-          <span class="badge">100% Offline</span>
+          <span class="badge">Offline-First</span>
           <span class="badge">Read-Only HTTPS Only</span>
           <span class="badge">No Data Collected</span>
           <span class="badge">Ad-Free</span>
@@ -209,12 +213,15 @@
         <p>When you explicitly invoke <em>"Ask AI"</em>, PDF export, or backup saving/sharing (<code>.mpdfbackup</code> / <code>.json</code>), the selected content is handed off solely through Android's system share sheet (<code>ACTION_SEND</code>) or document picker to the destination you choose. Cizel never uploads files automatically.</p>
 
         <h2>4. Third-Party SDKs &amp; Open-Source Components</h2>
-        <p>Cizel contains no advertising, tracking, or analytics SDKs, and has zero Google Play Services or Firebase dependencies. Document rendering and processing run locally on-device using open-source engines (Flutter and PDFium).</p>
+        <p>Cizel contains no advertising, tracking, analytics, or third-party cloud service SDKs. Document rendering and conversion run locally on-device using open-source components (Flutter, PDFium, and offline document engines).</p>
 
-        <h2>5. Children's Privacy &amp; Your Control</h2>
+        <h2>5. Website &amp; Community Sticker Store</h2>
+        <p>The Cizel website and Community Sticker Store use no cookies or analytics trackers; only your language and theme preference is stored locally in your browser. If you voluntarily submit a sticker pack through the Sticker Store, the pack file, pack name, and chosen nickname (or "Anonymous") are forwarded through our submission relay to our public repository for moderation and publishing. To prevent abuse, your IP address is checked temporarily solely for hourly rate limiting and is not permanently stored. For removal or copyright takedown requests regarding published packs, contact us via the support email below.</p>
+
+        <h2>6. Children's Privacy &amp; Your Control</h2>
         <p>Because no personal data is collected, all content remains completely under your control on your device. You can delete documents and notes inside the app at any time, or uninstall the app to permanently remove all local app data.</p>
 
-        <h2>6. Changes &amp; Contact</h2>
+        <h2>7. Changes &amp; Contact</h2>
         <p>Any updates to this privacy policy will be published on this page and inside the app (<em>Settings → Data &amp; App → Privacy Policy &amp; About</em>). For questions, contact:</p>
         <p><strong>Email:</strong> <a href="mailto:hmtshnarslan.apps@gmail.com">hmtshnarslan.apps@gmail.com</a></p>
       </div>
