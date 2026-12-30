@@ -73,7 +73,62 @@
       display: flex; flex-wrap: nowrap; align-items: center; justify-content: space-between;
       gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border);
     }
-    .brand { display: flex; align-items: center; gap: 12px; flex: 1 1 260px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; flex: 1 1 240px; min-width: 0; }
+    .menu-btn {
+      width: 40px; height: 40px; border-radius: 11px; padding: 0;
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; min-height: 40px;
+    }
+    .menu-btn:hover { border-color: var(--accent); }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(7, 9, 13, 0.52); backdrop-filter: blur(4px);
+      opacity: 0; pointer-events: none; transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .site-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+      width: min(300px, 84vw); background: var(--card); border-right: 1px solid var(--border);
+      box-shadow: 12px 0 36px rgba(0, 0, 0, 0.28);
+      transform: translateX(-104%); transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; flex-direction: column; padding: 16px; gap: 14px; overflow-y: auto;
+    }
+    .site-drawer.open { transform: translateX(0); }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    .drawer-close {
+      width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      font-size: 1.2rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .drawer-section-title {
+      font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); padding: 4px 10px 2px;
+    }
+    .drawer-nav { display: flex; flex-direction: column; gap: 4px; }
+    .drawer-nav a {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 12px; text-decoration: none; font-weight: 650; font-size: 0.94rem;
+      color: var(--text); transition: background 0.14s, color 0.14s;
+    }
+    .drawer-nav a:hover { background: var(--surface-alt); }
+    .drawer-nav a.active { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--notice-border); }
+    .drawer-footer {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .drawer-pref-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 0.86rem; font-weight: 650; color: var(--muted);
+    }
+    .drawer-pref-btn {
+      border: 1px solid var(--border); background: var(--surface-alt); color: var(--text);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700;
+      min-height: 34px; cursor: pointer;
+    }
     .logo {
       width: 40px; height: 40px; border-radius: 12px; object-fit: cover;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14); flex-shrink: 0;
@@ -307,6 +362,24 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 20px;
       padding: 18px; display: flex; flex-direction: column; gap: 12px;
       box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08); }
+    @keyframes popTap {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes dialogIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .engage-btn.liked, .engage-btn.favd { animation: popTap 0.24s ease; }
+    dialog[open] { animation: dialogIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .card, .engage-btn, .site-drawer, .drawer-backdrop { transition: none !important; }
+      .engage-btn.liked, .engage-btn.favd, dialog[open] { animation: none !important; }
+      .card:hover { transform: none !important; }
     }
     .preview {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -422,6 +495,9 @@
   <div class="wrap">
     <header>
       <div class="brand">
+        <button type="button" class="menu-btn" id="nav-menu-btn" aria-label="Menü" aria-expanded="false" aria-controls="site-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
         <img class="logo" src="./assets/icon.png" alt="Çizel" />
         <div>
           <h1 id="title">Çizel Çıkartma Mağazası</h1>
@@ -429,13 +505,45 @@
         </div>
       </div>
       <div class="actions">
-        <button id="theme-btn" type="button" title="Tema">◐ Sistem</button>
-        <button id="lang-btn" type="button">English</button>
         <button id="ai-open-btn" type="button">✨ YZ ile Üret</button>
         <button class="btn-primary" id="submit-open-btn" type="button">+ Paketini Paylaş</button>
-        <a class="btn" href="./index.html" id="home-link">Ana Sayfa</a>
       </div>
     </header>
+
+    <div class="drawer-backdrop" id="site-drawer-backdrop"></div>
+    <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" aria-hidden="true">
+      <div class="drawer-head">
+        <a class="brand" href="./index.html" style="text-decoration:none;color:var(--text);font-weight:800;font-size:1.1rem;">
+          <img class="logo" src="./assets/icon.png" alt="Çizel" style="width:32px;height:32px;border-radius:9px;" />
+          <span>Çizel</span>
+        </a>
+        <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat">&times;</button>
+      </div>
+      <div class="drawer-section-title" id="dr-pages-lbl">Sayfalar</div>
+      <nav class="drawer-nav">
+        <a href="./index.html" id="home-link">🏠 Ana Sayfa</a>
+        <a href="./why-cizel.html" id="dr-why-link">✨ Neden Çizel?</a>
+        <a href="./stickers.html" id="dr-store-link" class="active" aria-current="page">🧩 Çıkartma Mağazası</a>
+        <a href="./privacy-policy.html" id="dr-priv-link">🔒 Gizlilik Politikası</a>
+      </nav>
+      <div class="drawer-section-title" id="dr-quick-lbl">Hızlı Erişim</div>
+      <nav class="drawer-nav">
+        <a href="./index.html#universe" id="dr-uni-link">🌌 Bilgi Evreni</a>
+        <a href="./index.html#screenshots" id="dr-shot-link">🖼️ Ekran Görüntüleri</a>
+        <a href="./index.html#features" id="dr-feat-link">⭐ Öne Çıkan Özellikler</a>
+        <a href="./index.html#releases" id="dr-rel-link">📦 Sürümler &amp; APK</a>
+      </nav>
+      <div class="drawer-footer">
+        <div class="drawer-pref-row">
+          <span id="dr-theme-lbl">Tema</span>
+          <button id="theme-btn" class="drawer-pref-btn" type="button" title="Tema">◐ Sistem</button>
+        </div>
+        <div class="drawer-pref-row">
+          <span id="dr-lang-lbl">Dil</span>
+          <button id="lang-btn" class="drawer-pref-btn" type="button">English</button>
+        </div>
+      </div>
+    </aside>
 
     <div id="preview-banner" class="preview-banner" style="display:none;"></div>
 
@@ -1624,7 +1732,18 @@
       document.getElementById('lang-btn').textContent = isEn ? 'Türkçe' : 'English';
       document.getElementById('ai-open-btn').textContent = isEn ? '✨ AI Prompt' : '✨ YZ ile Üret';
       document.getElementById('submit-open-btn').textContent = isEn ? '+ Share Pack' : '+ Paketini Paylaş';
-      document.getElementById('home-link').textContent = isEn ? 'Home' : 'Ana Sayfa';
+      document.getElementById('home-link').textContent = isEn ? '🏠 Home' : '🏠 Ana Sayfa';
+      document.getElementById('dr-why-link').textContent = isEn ? '✨ Why Cizel?' : '✨ Neden Çizel?';
+      document.getElementById('dr-store-link').textContent = isEn ? '🧩 Sticker Store' : '🧩 Çıkartma Mağazası';
+      document.getElementById('dr-priv-link').textContent = isEn ? '🔒 Privacy Policy' : '🔒 Gizlilik Politikası';
+      document.getElementById('dr-pages-lbl').textContent = isEn ? 'Pages' : 'Sayfalar';
+      document.getElementById('dr-quick-lbl').textContent = isEn ? 'Quick Jump' : 'Hızlı Erişim';
+      document.getElementById('dr-uni-link').textContent = isEn ? '🌌 Knowledge Universe' : '🌌 Bilgi Evreni';
+      document.getElementById('dr-shot-link').textContent = isEn ? '🖼️ Screenshots' : '🖼️ Ekran Görüntüleri';
+      document.getElementById('dr-feat-link').textContent = isEn ? '⭐ Highlights' : '⭐ Öne Çıkan Özellikler';
+      document.getElementById('dr-rel-link').textContent = isEn ? '📦 Releases & APK' : '📦 Sürümler & APK';
+      document.getElementById('dr-theme-lbl').textContent = isEn ? 'Theme' : 'Tema';
+      document.getElementById('dr-lang-lbl').textContent = isEn ? 'Language' : 'Dil';
       document.getElementById('paper-lbl').textContent = isEn ? 'Paper:' : 'Kağıt:';
       document.getElementById('paper-light-lbl').textContent = isEn ? 'Light' : 'Açık';
       document.getElementById('paper-warm-lbl').textContent = isEn ? 'Warm' : 'Sıcak';
@@ -2175,7 +2294,27 @@ SOFTWARE.`;
         if (savedTheme === 'light' || savedTheme === 'dark' || savedTheme === 'system') {
           themeMode = savedTheme;
         }
+        const savedLang = localStorage.getItem('cizel_site_lang');
+        if (savedLang === 'en' || savedLang === 'tr') {
+          isEn = savedLang === 'en';
+        }
       } catch {}
+      const navMenuBtn = document.getElementById('nav-menu-btn');
+      const siteDrawer = document.getElementById('site-drawer');
+      const drawerBackdrop = document.getElementById('site-drawer-backdrop');
+      const drawerCloseBtn = document.getElementById('drawer-close-btn');
+      const setDrawer = (open) => {
+        siteDrawer.classList.toggle('open', open);
+        drawerBackdrop.classList.toggle('open', open);
+        siteDrawer.setAttribute('aria-hidden', String(!open));
+        navMenuBtn.setAttribute('aria-expanded', String(open));
+      };
+      navMenuBtn.onclick = () => setDrawer(true);
+      drawerCloseBtn.onclick = () => setDrawer(false);
+      drawerBackdrop.onclick = () => setDrawer(false);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && siteDrawer.classList.contains('open')) setDrawer(false);
+      });
       favoritePackIds = loadIdSet('cizel_store_favorites');
       likedPackIds = loadIdSet('cizel_store_likes');
       document.getElementById('theme-btn').onclick = () => {
@@ -2292,7 +2431,13 @@ SOFTWARE.`;
       document.querySelectorAll('.paper-chip[data-paper]').forEach((btn) => {
         btn.onclick = () => applyPaperPreview(btn.getAttribute('data-paper'));
       });
-      document.getElementById('lang-btn').onclick = () => { isEn = !isEn; render(); syncDetailEngageButtons(); syncSingleStickerBar(); };
+      document.getElementById('lang-btn').onclick = () => {
+        isEn = !isEn;
+        try { localStorage.setItem('cizel_site_lang', isEn ? 'en' : 'tr'); } catch {}
+        render();
+        syncDetailEngageButtons();
+        syncSingleStickerBar();
+      };
       document.getElementById('submit-open-btn').onclick = () => document.getElementById('submit-dialog').showModal();
       document.getElementById('dlg-cancel').onclick = () => document.getElementById('submit-dialog').close();
       document.getElementById('detail-close').onclick = () => {
