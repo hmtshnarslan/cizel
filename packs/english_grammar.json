@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "packName": "English grammar",
+  "description": "12 stickers in Pastel Filled style",
+  "stickers": [
+    {
+      "id": "noun_tag",
+      "label": "Noun",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 72 H178 L220 128 L178 184 H52 Q36 184 36 168 V88 Q36 72 52 72 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><path d=\"M52 72 H178 L220 128 L178 184 H52 Q36 184 36 168 V88 Q36 72 52 72 Z\" fill=\"#C9E8FF\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"190\" cy=\"128\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#3D354B\" stroke-width=\"5\"/><path d=\"M62 88 H162\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\"/><text x=\"108\" y=\"141\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"40\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">NOUN</text><circle cx=\"54\" cy=\"166\" r=\"4\" fill=\"#FFF1B8\"/></g></svg>"
+    },
+    {
+      "id": "verb_badge",
+      "label": "Verb",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"68\" width=\"196\" height=\"120\" rx=\"32\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"30\" y=\"68\" width=\"196\" height=\"120\" rx=\"32\" fill=\"#FFD8BE\" stroke=\"#3D354B\" stroke-width=\"6\"/><polygon points=\"70,96 50,130 68,130 58,162 92,122 72,122\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"4\"/><text x=\"148\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"42\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">VERB</text><path d=\"M48 84 H188\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\"/></g></svg>"
+    },
+    {
+      "id": "adjective_pill",
+      "label": "Adjective",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"32\" y=\"76\" width=\"192\" height=\"104\" rx=\"52\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"32\" y=\"76\" width=\"192\" height=\"104\" rx=\"52\" fill=\"#E0C3FC\" stroke=\"#3D354B\" stroke-width=\"6\"/><polygon points=\"68,54 73,68 88,68 76,77 80,91 68,82 56,91 60,77 48,68 63,68\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"12\"/><polygon points=\"68,54 73,68 88,68 76,77 80,91 68,82 56,91 60,77 48,68 63,68\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"4\"/><text x=\"134\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">ADJ</text><circle cx=\"190\" cy=\"112\" r=\"6\" fill=\"#FFFFFF\"/></g></svg>"
+    },
+    {
+      "id": "adverb_card",
+      "label": "Adverb",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"74\" width=\"188\" height=\"108\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"34\" y=\"74\" width=\"188\" height=\"108\" rx=\"26\" fill=\"#C7F2E3\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"50\" y1=\"108\" x2=\"76\" y2=\"108\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"44\" y1=\"128\" x2=\"72\" y2=\"128\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"54\" y1=\"148\" x2=\"78\" y2=\"148\" stroke=\"#3D354B\" stroke-width=\"6\"/><text x=\"142\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">ADV</text><line x1=\"62\" y1=\"88\" x2=\"192\" y2=\"88\" stroke=\"#FFFFFF\" stroke-width=\"5\"/></g></svg>"
+    },
+    {
+      "id": "comma_mark",
+      "label": "Comma",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"6\"/><path d=\"M128 84 A26 26 0 1 1 102 110 A26 26 0 0 1 128 84 Z\" fill=\"#3D354B\"/><path d=\"M152 114 C156 150 138 176 108 184 L104 166 C122 158 128 144 128 126 Z\" fill=\"#3D354B\"/><path d=\"M80 78 Q128 50 176 78\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\"/></g></svg>"
+    },
+    {
+      "id": "period_dot",
+      "label": "Period",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48\" y=\"48\" width=\"160\" height=\"160\" rx=\"44\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"48\" y=\"48\" width=\"160\" height=\"160\" rx=\"44\" fill=\"#FFD1DC\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"128\" cy=\"132\" r=\"36\" fill=\"#3D354B\"/><circle cx=\"116\" cy=\"120\" r=\"10\" fill=\"#FFFFFF\"/><path d=\"M74 68 H172\" stroke=\"#FFFFFF\" stroke-width=\"6\" fill=\"none\"/></g></svg>"
+    },
+    {
+      "id": "question_mark",
+      "label": "Question",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M64 56 H192 Q216 56 216 80 V152 Q216 176 192 176 H120 L74 214 L82 176 H64 Q40 176 40 152 V80 Q40 56 64 56 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><path d=\"M64 56 H192 Q216 56 216 80 V152 Q216 176 192 176 H120 L74 214 L82 176 H64 Q40 176 40 152 V80 Q40 56 64 56 Z\" fill=\"#C9E8FF\" stroke=\"#3D354B\" stroke-width=\"6\"/><text x=\"128\" y=\"150\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"94\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">?</text><line x1=\"66\" y1=\"72\" x2=\"174\" y2=\"72\" stroke=\"#FFFFFF\" stroke-width=\"5\"/></g></svg>"
+    },
+    {
+      "id": "exclamation_mark",
+      "label": "Exclamation",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><polygon points=\"128,28 156,64 202,52 192,98 228,128 192,158 202,204 156,192 128,228 100,192 54,204 64,158 28,128 64,98 54,52 100,64\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"18\"/><polygon points=\"128,28 156,64 202,52 192,98 228,128 192,158 202,204 156,192 128,228 100,192 54,204 64,158 28,128 64,98 54,52 100,64\" fill=\"#FFADAD\" stroke=\"#3D354B\" stroke-width=\"6\"/><rect x=\"116\" y=\"76\" width=\"24\" height=\"68\" rx=\"12\" fill=\"#3D354B\"/><circle cx=\"128\" cy=\"172\" r=\"13\" fill=\"#3D354B\"/><circle cx=\"122\" cy=\"168\" r=\"4\" fill=\"#FFFFFF\"/></g></svg>"
+    },
+    {
+      "id": "quotation_marks",
+      "label": "Quotes",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"60\" width=\"196\" height=\"136\" rx=\"36\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"30\" y=\"60\" width=\"196\" height=\"136\" rx=\"36\" fill=\"#E0C3FC\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"62\" y1=\"76\" x2=\"194\" y2=\"76\" stroke=\"#FFFFFF\" stroke-width=\"6\"/><circle cx=\"92\" cy=\"118\" r=\"18\" fill=\"#3D354B\"/><path d=\"M74 118 C74 148 88 164 108 168 L112 152 C98 148 92 138 92 124 Z\" fill=\"#3D354B\"/><circle cx=\"164\" cy=\"118\" r=\"18\" fill=\"#3D354B\"/><path d=\"M146 118 C146 148 160 164 180 168 L184 152 C170 148 164 138 164 124 Z\" fill=\"#3D354B\"/></g></svg>"
+    },
+    {
+      "id": "apostrophe_mark",
+      "label": "Apostrophe",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M80 42 H176 Q204 42 204 70 V186 Q204 214 176 214 H80 Q52 214 52 186 V70 Q52 42 80 42 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><path d=\"M80 42 H176 Q204 42 204 70 V186 Q204 214 176 214 H80 Q52 214 52 186 V70 Q52 42 80 42 Z\" fill=\"#FFD8BE\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"128\" cy=\"96\" r=\"24\" fill=\"#3D354B\"/><path d=\"M152 96 C152 130 136 154 108 162 L104 144 C122 138 128 124 128 106 Z\" fill=\"#3D354B\"/><line x1=\"78\" y1=\"184\" x2=\"178\" y2=\"184\" stroke=\"#3D354B\" stroke-width=\"8\"/><line x1=\"76\" y1=\"58\" x2=\"176\" y2=\"58\" stroke=\"#FFFFFF\" stroke-width=\"5\"/></g></svg>"
+    },
+    {
+      "id": "subject_verb",
+      "label": "S + V",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"28\" y=\"76\" width=\"82\" height=\"104\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"18\"/><rect x=\"146\" y=\"76\" width=\"82\" height=\"104\" rx=\"22\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"18\"/><circle cx=\"128\" cy=\"128\" r=\"22\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"16\"/><rect x=\"28\" y=\"76\" width=\"82\" height=\"104\" rx=\"22\" fill=\"#C7F2E3\" stroke=\"#3D354B\" stroke-width=\"6\"/><rect x=\"146\" y=\"76\" width=\"82\" height=\"104\" rx=\"22\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"128\" cy=\"128\" r=\"20\" fill=\"#FFD1DC\" stroke=\"#3D354B\" stroke-width=\"5\"/><text x=\"69\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"48\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">S</text><text x=\"187\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"48\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">V</text><text x=\"128\" y=\"139\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"32\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">+</text></g></svg>"
+    },
+    {
+      "id": "grammar_check",
+      "label": "Correct",
+      "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"128\" cy=\"128\" r=\"82\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><circle cx=\"128\" cy=\"128\" r=\"82\" fill=\"#D8F3DC\" stroke=\"#3D354B\" stroke-width=\"6\"/><path d=\"M80 78 Q128 52 176 78\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\"/><polyline points=\"88,132 116,160 170,98\" fill=\"none\" stroke=\"#3D354B\" stroke-width=\"16\"/><circle cx=\"184\" cy=\"68\" r=\"8\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"4\"/></g></svg>"
+    }
+  ]
+}
