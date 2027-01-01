@@ -58,6 +58,51 @@
   ],
   "packs": [
     {
+      "id": "english_grammar",
+      "category": "study",
+      "nameTr": "English grammar",
+      "nameEn": "English grammar",
+      "author": "notaysea",
+      "descTr": "12 stickers in Pastel Filled style",
+      "descEn": "12 stickers in Pastel Filled style",
+      "stickerCount": 12,
+      "format": "svg",
+      "sizeKb": 10,
+      "file": "./packs/english_grammar.json",
+      "previewStickers": [
+        {
+          "id": "noun_tag",
+          "label": "Noun",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M52 72 H178 L220 128 L178 184 H52 Q36 184 36 168 V88 Q36 72 52 72 Z\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><path d=\"M52 72 H178 L220 128 L178 184 H52 Q36 184 36 168 V88 Q36 72 52 72 Z\" fill=\"#C9E8FF\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"190\" cy=\"128\" r=\"11\" fill=\"#FFFFFF\" stroke=\"#3D354B\" stroke-width=\"5\"/><path d=\"M62 88 H162\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\"/><text x=\"108\" y=\"141\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"40\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">NOUN</text><circle cx=\"54\" cy=\"166\" r=\"4\" fill=\"#FFF1B8\"/></g></svg>"
+        },
+        {
+          "id": "verb_badge",
+          "label": "Verb",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"30\" y=\"68\" width=\"196\" height=\"120\" rx=\"32\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"30\" y=\"68\" width=\"196\" height=\"120\" rx=\"32\" fill=\"#FFD8BE\" stroke=\"#3D354B\" stroke-width=\"6\"/><polygon points=\"70,96 50,130 68,130 58,162 92,122 72,122\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"4\"/><text x=\"148\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"42\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">VERB</text><path d=\"M48 84 H188\" stroke=\"#FFFFFF\" stroke-width=\"5\" fill=\"none\"/></g></svg>"
+        },
+        {
+          "id": "adjective_pill",
+          "label": "Adjective",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"32\" y=\"76\" width=\"192\" height=\"104\" rx=\"52\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"32\" y=\"76\" width=\"192\" height=\"104\" rx=\"52\" fill=\"#E0C3FC\" stroke=\"#3D354B\" stroke-width=\"6\"/><polygon points=\"68,54 73,68 88,68 76,77 80,91 68,82 56,91 60,77 48,68 63,68\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"12\"/><polygon points=\"68,54 73,68 88,68 76,77 80,91 68,82 56,91 60,77 48,68 63,68\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"4\"/><text x=\"134\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">ADJ</text><circle cx=\"190\" cy=\"112\" r=\"6\" fill=\"#FFFFFF\"/></g></svg>"
+        },
+        {
+          "id": "adverb_card",
+          "label": "Adverb",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"34\" y=\"74\" width=\"188\" height=\"108\" rx=\"26\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"34\" y=\"74\" width=\"188\" height=\"108\" rx=\"26\" fill=\"#C7F2E3\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"50\" y1=\"108\" x2=\"76\" y2=\"108\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"44\" y1=\"128\" x2=\"72\" y2=\"128\" stroke=\"#3D354B\" stroke-width=\"6\"/><line x1=\"54\" y1=\"148\" x2=\"78\" y2=\"148\" stroke=\"#3D354B\" stroke-width=\"6\"/><text x=\"142\" y=\"143\" font-family=\"Arial, Helvetica, sans-serif\" font-size=\"44\" font-weight=\"800\" fill=\"#3D354B\" text-anchor=\"middle\">ADV</text><line x1=\"62\" y1=\"88\" x2=\"192\" y2=\"88\" stroke=\"#FFFFFF\" stroke-width=\"5\"/></g></svg>"
+        },
+        {
+          "id": "comma_mark",
+          "label": "Comma",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><circle cx=\"128\" cy=\"128\" r=\"84\" fill=\"#FFF1B8\" stroke=\"#3D354B\" stroke-width=\"6\"/><path d=\"M128 84 A26 26 0 1 1 102 110 A26 26 0 0 1 128 84 Z\" fill=\"#3D354B\"/><path d=\"M152 114 C156 150 138 176 108 184 L104 166 C122 158 128 144 128 126 Z\" fill=\"#3D354B\"/><path d=\"M80 78 Q128 50 176 78\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"7\"/></g></svg>"
+        },
+        {
+          "id": "period_dot",
+          "label": "Period",
+          "svg": "<svg viewBox=\"0 0 256 256\" xmlns=\"http://www.w3.org/2000/svg\"><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"48\" y=\"48\" width=\"160\" height=\"160\" rx=\"44\" fill=\"#FFFFFF\" stroke=\"#FFFFFF\" stroke-width=\"20\"/><rect x=\"48\" y=\"48\" width=\"160\" height=\"160\" rx=\"44\" fill=\"#FFD1DC\" stroke=\"#3D354B\" stroke-width=\"6\"/><circle cx=\"128\" cy=\"132\" r=\"36\" fill=\"#3D354B\"/><circle cx=\"116\" cy=\"120\" r=\"10\" fill=\"#FFFFFF\"/><path d=\"M74 68 H172\" stroke=\"#FFFFFF\" stroke-width=\"6\" fill=\"none\"/></g></svg>"
+        }
+      ]
+    },
+    {
       "id": "microelectronics",
       "category": "engineering",
       "nameTr": "Microelectronics",
