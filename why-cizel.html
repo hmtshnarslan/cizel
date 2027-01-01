@@ -365,11 +365,7 @@
     .uni-drag-hint { font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.78); }
     .uni-legend { font-size: 0.75rem; font-weight: 650; color: rgba(235, 240, 250, 0.84); white-space: nowrap; }
     .why-ink-canvas { width: 100%; max-width: 440px; height: 112px; display: block; }
-    .fn-ref {
-      font-size: 0.72em; vertical-align: super; text-decoration: none;
-      margin-left: 2px; padding: 2px; font-weight: 700; color: var(--gold);
-    }
-    .fn-ref:hover { text-decoration: underline; }
+
     .closing-cta {
       margin-top: 10px; padding: 28px 24px; border-radius: 22px; text-align: center;
       background: var(--card); border: 1px solid var(--gold-border); box-shadow: var(--shadow-sm);
@@ -489,6 +485,26 @@
       .demo-dock, .live-ink-overlay { transition: none !important; }
       html.has-reveal .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     }
+    .study-sample {display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;scroll-margin-top:90px}
+    .study-sample .demo-head {margin:0}
+    .study-page {padding:clamp(16px,3vw,32px);border-radius:14px;background:#fff1d2;color:#22252b;line-height:1.55;color-scheme:light}
+    .study-page.dark {background:#22252b;color:white;color-scheme:dark}
+    .study-page h3 {font-size:1.35rem;margin:0}
+    .study-page p {margin:10px 0}
+    .study-page b,.study-page .study-link {color:#204c99}
+    .study-page.dark b,.study-page.dark .study-link {color:#a9c7ff}
+    .study-page label,.study-page .study-link {cursor:pointer;padding:10px 0}
+    .study-page label {display:flex;align-items:center;gap:10px}
+    .study-page input {width:20px;height:20px;flex:none;margin:0;accent-color:#3159b0}
+    .study-page input:checked~span {text-decoration:line-through}
+    .study-page .study-link {border:0;border-top:1px solid #8888;background:none;font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    #study-document {border:1px solid var(--border);border-radius:18px;background:var(--card);color:var(--text);max-width:min(420px,92vw);padding:24px}
+    #study-document::backdrop {background:rgba(10,16,30,.62)}
+    #study-document h3 {margin:0}
+    @media(max-width:760px){.study-sample{grid-template-columns:1fr;gap:16px;padding:16px}}
+    .trademarks-block p[id] {scroll-margin-block-start:95px}
+    .trademarks-block p:target {outline:2px solid var(--gold);outline-offset:3px}
+    .fn-ref {display:inline-block;min-width:1.25em;text-align:center;font-size:1em;vertical-align:baseline;line-height:1.25;color:var(--accent);text-decoration:underline}
   </style>
 </head>
 <body>
@@ -499,7 +515,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <a class="brand" href="./index.html">
-          <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
+          <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="">
           <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
         </a>
       </div>
@@ -525,7 +541,7 @@
   <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" data-aria-tr="Site Menüsü" data-aria-en="Site Menu" aria-hidden="true" inert>
     <div class="drawer-head">
       <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="Çizel">
+        <img src="./assets/icon.png" width="34" height="34" decoding="async" alt="">
         <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
       </a>
       <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
@@ -586,16 +602,16 @@
   <main class="container">
     <section class="hero">
       <div class="eyebrow">
-        <span class="lang-tr">Dürüst Tasarım &bull; Sıfır Abonelik</span>
+        <span class="lang-tr">Ücretsiz &bull; Reklamsız</span>
         <span class="lang-en">Honest Design &bull; Zero Subscriptions</span>
       </div>
       <h1>
-        <span class="lang-tr">Notlarını ve belgelerini <span class="hl-gold">gerçekten</span> sahiplen.</span>
+        <span class="lang-tr">Notların <span class="hl-gold">kendi cihazında</span> kalsın.</span>
         <span class="lang-en">Truly <span class="hl-gold">own</span> your notes and documents.</span>
       </h1>
       <p class="hero-sub">
-        <span class="lang-tr">Çizel, reklam veya aylık abonelik olmadan PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#trademarks">¹</a> üzerinde kalemle çalışman için üretildi. Aşağıdaki canlı demolarla onu farklı kılan şeyleri kendin dene.</span>
-        <span class="lang-en">Cizel is built for writing smoothly on PDF, Word, PowerPoint, and Excel<a class="fn-ref" href="#trademarks">¹</a> with zero ads or monthly fees. Try the interactive demos below to see what genuinely sets it apart.</span>
+        <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> dosyaların üzerinde çalışmak için hesap açmana ya da internete bağlanmana gerek yok. Aşağıdaki örneklerle Çizel’i indirmeden deneyebilirsin.</span>
+        <span class="lang-en">Cizel is built for writing smoothly on PDF, Word, PowerPoint, and Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> with zero ads or monthly fees. Try the interactive demos below to see what genuinely sets it apart.</span>
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="./index.html#releases">
@@ -610,14 +626,37 @@
     </section>
 
     <div class="demo-section">
+      <article class="demo-card study-sample reveal" id="text-notes">
+        <div class="demo-head">
+          <div>
+            <div class="demo-kicker"><span class="lang-tr">1.4’te yeni • Metin notları</span><span class="lang-en">New in 1.4 • Text notes</span></div>
+            <h2><span class="lang-tr">Ders notlarının arasına görev ekle</span><span class="lang-en">Keep your summary and tasks together</span></h2>
+            <p class="demo-desc"><span class="lang-tr">Ders notlarını yazarken çözmen gereken soruları da araya ekle. Sık başvurduğun bir kitabı da notuna ekleyip tek dokunuşla açabilirsin.</span><span class="lang-en">Add practice questions as you take notes. Add a shortcut to a book you use often and open it with a tap.</span></p>
+            <p class="demo-desc"><span class="lang-tr">Bir belgeyi notuna eklemek için zincir ve artı simgesine dokun. Bu örnekte Fizik.pdf kısayoluna dokunarak belgeyi açabilirsin.</span><span class="lang-en">Tap the link with a plus to insert a document shortcut. Try the Physics.pdf shortcut in this sample note.</span></p>
+          </div>
+          <button type="button" id="study-dark" class="btn-secondary" aria-controls="study-page" aria-pressed="false"><span class="lang-tr">Koyu kâğıt</span><span class="lang-en">Dark paper</span></button>
+        </div>
+        <div class="study-page" id="study-page">
+          <h3><span class="lang-tr">Basit sarkaç</span><span class="lang-en">Simple pendulum</span></h3>
+          <p><span class="lang-tr">İp uzadıkça <b>bir salınımın süresi</b> artıyor.</span><span class="lang-en">A longer string means <b>more time per swing</b>.</span></p>
+          <label><input type="checkbox"><span class="lang-tr">42. sayfadaki soruları çöz</span><span class="lang-en">Solve the problems on page 42</span></label>
+          <p><span class="lang-tr">Peki, ipin uzunluğunu dört katına çıkarırsak ne olur?</span><span class="lang-en">What if we quadruple the length?</span></p>
+          <button class="study-link" type="button" id="study-open" aria-haspopup="dialog" aria-controls="study-document">↗ <span class="lang-tr">Fizik.pdf</span><span class="lang-en">Physics.pdf</span></button>
+          <dialog id="study-document" aria-labelledby="study-heading">
+            <h3 id="study-heading"><span class="lang-tr">Fizik.pdf · Örnek belge</span><span class="lang-en">Physics.pdf · Sample document</span></h3>
+            <p><span class="lang-tr">Küçük salınımlarda periyot, ip uzunluğunun kareköküyle orantılıdır. İp dört katına çıkarsa periyot iki katına çıkar.</span><span class="lang-en">For small swings, the period is proportional to the square root of the length. Quadrupling the length doubles the period.</span></p>
+            <button class="btn-secondary" type="button" id="study-close"><span class="lang-tr">Örneğe dön</span><span class="lang-en">Back to sample</span></button>
+          </dialog>
+        </div>
+      </article>
       <!-- Demo 1: Live PDF Region Embeds -->
       <article class="demo-card reveal">
         <div class="demo-head">
           <div>
             <div class="demo-kicker"><span class="lang-tr">01 &bull; Canlı Alıntı</span><span class="lang-en">01 &bull; Live Embeds</span></div>
-            <h2><span class="lang-tr">Ekran görüntüsü değil, canlı PDF alıntısı</span><span class="lang-en">Live PDF embeds, not dead screenshots</span></h2>
+            <h2><span class="lang-tr">Kitaba eklediğin not, alıntıda da görünsün</span><span class="lang-en">Live PDF embeds, not dead screenshots</span></h2>
             <p class="demo-desc">
-              <span class="lang-tr">Ders kitabından bir formülü özet defterine yapıştırdığında bağlantı kopmaz. Kaynak PDF üzerine sonradan not eklediğinde tüm alıntı pencereleri otomatik yenilenir; çift dokunuş seni doğrudan o satıra götürür.</span>
+              <span class="lang-tr">Kitaptaki formülü defterine alıntı olarak ekle. Sonradan kitapta formülün altını çizersen çizgi defterinde de görünür. Alıntıya iki kez dokunarak kitaba dönebilirsin.</span>
               <span class="lang-en">When you paste a formula from a textbook into your summary notebook, the link stays alive. Annotate the source PDF later and every embed updates automatically; double-tap jumps straight back.</span>
             </p>
           </div>
@@ -702,8 +741,8 @@
             <div class="demo-kicker"><span class="lang-tr">03 &bull; Kağıt &amp; Ergonomi</span><span class="lang-en">03 &bull; Paper &amp; Ergonomics</span></div>
             <h2><span class="lang-tr">Gözü yormayan kağıt ve 4 kenara taşınan araç çubuğu</span><span class="lang-en">Eye-friendly paper &amp; 4-edge dockable toolbar</span></h2>
             <p class="demo-desc">
-              <span class="lang-tr">Sıcak Kağıt ve Akıllı Karanlık modlarını dene; kompakt kalem çubuğunu istediğin kenara sabitle (S-Pen, M-Pencil ve Android<a class="fn-ref" href="#trademarks">²</a> kalemleriyle uyumlu).</span>
-              <span class="lang-en">Try Warm Paper and Smart Dark modes, and dock the compact pen bar on any edge (built for S-Pen, M-Pencil &amp; Android<a class="fn-ref" href="#trademarks">²</a> styluses).</span>
+              <span class="lang-tr">Sıcak Kağıt ve Akıllı Karanlık modlarını dene; kompakt kalem çubuğunu istediğin kenara sabitle (S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> kalemleriyle uyumlu).</span>
+              <span class="lang-en">Try Warm Paper and Smart Dark modes, and dock the compact pen bar on any edge (built for S-Pen, M-Pencil &amp; Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> styluses).</span>
             </p>
           </div>
           <div class="demo-controls">
@@ -852,13 +891,13 @@
       <div><code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull; <span class="lang-tr">Çerez veya takip kodu içermez.</span><span class="lang-en">Zero cookies or trackers.</span></div>
       <div class="trademarks-block" id="trademarks">
         <div class="lang-tr">
-          <p><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
-          <p><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
+          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
+          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
           <p>Çizel bağımsız bir uygulamadır; yukarıda adı geçen şirket ve markalarla resmi bir ortaklığı, sponsorluğu veya bağlantısı yoktur.</p>
         </div>
         <div class="lang-en">
-          <p><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
-          <p><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
+          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
+          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
           <p>Cizel is an independent application and is not officially affiliated with, endorsed by, or sponsored by any of the companies listed above.</p>
         </div>
       </div>
@@ -868,6 +907,13 @@
   <script>
     (function () {
       var html = document.documentElement;
+      var studyDocument = document.getElementById('study-document');
+      document.getElementById('study-open').addEventListener('click', function () { studyDocument.showModal(); });
+      document.getElementById('study-close').addEventListener('click', function () { studyDocument.close(); });
+      document.getElementById('study-dark').addEventListener('click', function () {
+        var dark = document.getElementById('study-page').classList.toggle('dark');
+        this.setAttribute('aria-pressed', String(dark));
+      });
       var themeMode = 'system';
       try {
         var savedTheme = localStorage.getItem('cizel_store_theme');

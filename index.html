@@ -15,15 +15,15 @@
   <!-- Open Graph / WhatsApp / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Çizel">
-  <meta property="og:title" content="Çizel v1.3.1 — Bilgi Evreni, PDF, Word &amp; Not Defteri">
-  <meta property="og:description" content="Bilgi Evreni, keskin vektör alan silgili PDF dışa aktarma, .cizelbackup ilerleme çubuğu ve çevrimdışı YZ Bilgi Mimarı. Reklamsız ve ücretsiz APK.">
+  <meta property="og:title" content="Çizel v1.4.0 — Metin Notları ve PDF Bağlantıları">
+  <meta property="og:description" content="Okuduğun sayfaya not düş, araya yapılacaklarını ekle. Notunu PDF veya TXT olarak paylaş. Reklamsız ve ücretsiz APK.">
   <meta property="og:url" content="https://hmtshnarslan.github.io/cizel/">
   <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Çizel v1.3.1 — Bilgi Evreni, PDF, Word &amp; Not Defteri">
-  <meta name="twitter:description" content="Bilgi Evreni, canlı PDF alıntıları, raptiyeler ve kağıt hissinde çizim. S-Pen, M-Pencil ve Android için.">
+  <meta name="twitter:title" content="Çizel v1.4.0 — Metin Notları ve PDF Bağlantıları">
+  <meta name="twitter:description" content="Metin notlarını PDF sayfalarına bağla, klavyeyle yaz veya kalemle çiz. S-Pen, M-Pencil ve Android için.">
   <meta name="twitter:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
 
   <style>
@@ -659,8 +659,9 @@
     }
     .universe-media img {
       width: 100%;
+      height: auto;
       aspect-ratio: 3 / 2;
-      object-fit: cover;
+      object-fit: contain;
       background: #0A0D14;
     }
     .universe-grid {
@@ -769,6 +770,7 @@
       background: var(--accent);
     }
     .slide-card {
+      min-width: 0;
       flex: 0 0 86%;
       scroll-snap-align: start;
       background: var(--card);
@@ -800,8 +802,9 @@
     }
     .slide-card img {
       width: 100%;
+      height: auto;
       aspect-ratio: 3 / 2;
-      object-fit: cover;
+      object-fit: contain;
       background: #0E1117;
     }
     .slide-cap {
@@ -1714,6 +1717,24 @@
         justify-content: space-between;
       }
     }
+      .hero-sub a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+    #text-notes {scroll-margin-top:88px;padding-block:38px}
+    .note-pair {display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,6vw,80px);align-items:center}
+    .note-pair h2 {font-size:clamp(29px,3.4vw,46px);line-height:1.14;letter-spacing:-.035em;margin:14px 0}
+    .note-pair p {line-height:1.65;color:var(--muted);margin:10px 0}
+    .note-pair strong {color:var(--text)}
+    .note-pair small {font-weight:750;color:var(--gold);letter-spacing:.08em}
+    .paper-example {background:#fff1d2;color:#22252b;border-radius:16px;box-shadow:var(--shadow-md);padding:clamp(20px,3vw,36px);line-height:1.5;font-size:18px}
+    .paper-example h3 {font-size:1.4em;letter-spacing:-.025em;margin:14px 0 6px}
+    .paper-example header {font-size:.83em;color:#654512;font-weight:650;position:static;background:none;border:0}
+    .paper-example label {display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
+    .paper-example input {width:21px;height:21px;flex:none;accent-color:#344da9;cursor:pointer}
+    .paper-example input:checked ~ span {text-decoration:line-through}
+    .paper-example hr {border:0;border-top:1px solid #dac59d;margin:20px 0 8px}
+    @media(max-width:760px){.note-pair{grid-template-columns:1fr}.paper-example{font-size:16px}}
+    .trademarks-block p[id] {scroll-margin-block-start:95px}
+    .trademarks-block p:target {outline:2px solid var(--gold);outline-offset:3px}
+    .fn-ref {display:inline-block;min-width:1.25em;text-align:center;font-size:1em;vertical-align:baseline;line-height:1.25;color:var(--accent);text-decoration:underline}
   </style>
 </head>
 <body>
@@ -1725,7 +1746,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
         </button>
         <a class="brand" href="#top">
-          <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="Çizel">
+          <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="">
           <span class="lang-tr">Çizel</span>
           <span class="lang-en">Cizel</span>
         </a>
@@ -1752,7 +1773,7 @@
   <aside class="site-drawer" id="site-drawer" aria-label="Site Menüsü" data-aria-tr="Site Menüsü" data-aria-en="Site Menu" aria-hidden="true" inert>
     <div class="drawer-head">
       <a class="brand" href="./index.html">
-        <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="Çizel">
+        <img src="./assets/icon.png" width="36" height="36" decoding="async" alt="">
         <span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span>
       </a>
       <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Kapat" data-aria-tr="Kapat" data-aria-en="Close">&times;</button>
@@ -1817,30 +1838,30 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="hero-eyebrow">
-              <span id="hero-version">v1.3.1</span>
+              <span id="hero-version">v1.4.0</span>
               <span>&bull;</span>
               <span class="lang-tr">Android &amp; HarmonyOS</span>
               <span class="lang-en">Android &amp; HarmonyOS</span>
               <span>&bull;</span>
-              <span class="lang-tr">Çevrimdışı Öncelikli</span>
+              <span class="lang-tr">İnternetsiz çalışır</span>
               <span class="lang-en">Offline-First</span>
             </div>
 
             <h1>
-              <span class="lang-tr">Kağıt hissinde, birbirine bağlı <span class="hl-gold">PDF, Word &amp; not</span> defteri.</span>
+              <span class="lang-tr">Okuduğun sayfa ile <span class="hl-gold">aldığın not</span> bir arada.</span>
               <span class="lang-en">Paper-like, connected <span class="hl-gold">PDF, Word &amp; notes</span>.</span>
             </h1>
 
             <p class="hero-sub">
-              <span class="lang-tr">PDF, Word, PowerPoint ve Excel dosyalarını internetsiz aç, canlı alıntılar ve Bilgi Evreni ile bağla. Reklam yok, abonelik yok, hesap yok — S-Pen, M-Pencil ve tüm Android kalemleriyle uyumlu, tamamen ücretsiz.</span>
-              <span class="lang-en">Open PDF, Word, PowerPoint, and Excel files offline, connect them with live embeds and Knowledge Universe. Zero ads, zero subscriptions, zero accounts — built for S-Pen, M-Pencil, and Android styluses, completely free.</span>
+              <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> dosyalarını internetsiz aç. Kalemle sayfanın üzerine yaz ya da klavyeyle <a href="#text-notes">metin notu</a> al. Çizel ücretsiz ve reklamsız. Hesap açman gerekmez. S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> kalemlerini destekler.</span>
+              <span class="lang-en">Read PDF, Word, PowerPoint and Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> files offline. Summarize a page with <a href="#text-notes">new text notes</a> and jump back to the source in one tap. Zero ads, zero subscriptions, zero accounts — built for S-Pen, M-Pencil, and Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> styluses, completely free.</span>
             </p>
 
             <div class="cta-group">
-              <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
+              <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.4.0/Cizel_v1.4.0.apk">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.3.1 &bull; 88.7 MB)</span>
-                <span class="lang-en" id="hero-dl-label-en">Download APK (v1.3.1 &bull; 88.7 MB)</span>
+                <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.4.0 &bull; 89.4 MB)</span>
+                <span class="lang-en" id="hero-dl-label-en">Download APK (v1.4.0 &bull; 89.4 MB)</span>
               </a>
               <a class="btn-secondary" href="#universe">
                 <span class="lang-tr">Canlı demoyu dene</span>
@@ -1855,7 +1876,7 @@
               <span class="lang-tr">HarmonyOS uyumlu &bull; Yakında Huawei AppGallery&#39;de</span>
               <span class="lang-en">HarmonyOS ready &bull; Coming soon to Huawei AppGallery</span>
               <span>&bull;</span>
-              <a href="#sha256-v131"><span class="lang-tr">Doğrulama kodu</span><span class="lang-en">SHA-256</span></a>
+              <a href="#sha256-v140"><span class="lang-tr">Doğrulama kodu</span><span class="lang-en">SHA-256</span></a>
               <span>&bull;</span>
               <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
             </div>
@@ -1907,13 +1928,13 @@
           <div class="install-body">
             <ol class="install-steps lang-tr">
               <li>Yukarıdaki <strong>APK İndir</strong> butonuna dokunup dosyayı cihazına indir.</li>
-              <li>İndirilen <code class="install-apk-name">Cizel_v1.3.1.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
+              <li>İndirilen <code class="install-apk-name">Cizel_v1.4.0.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
               <li>Cihazın <em>&ldquo;Bilinmeyen uygulama&rdquo;</em> veya <em>&ldquo;Güvenlik taraması öneriliyor&rdquo;</em> uyarısı gösterirse endişelenme &mdash; uygulama mağaza dışından doğrudan yüklendiği için Android bu standart ilk-kurulum kontrolünü gösterir. İstersen birkaç saniyede taratabilir veya doğrudan <strong>Yükle</strong> seçeneğiyle devam edebilirsin.</li>
               <li>Kurulumu onayla ve kullanmaya başla.</li>
             </ol>
             <ol class="install-steps lang-en">
               <li>Tap <strong>Download APK</strong> above to save the installer to your device.</li>
-              <li>Open the downloaded <code class="install-apk-name">Cizel_v1.3.1.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
+              <li>Open the downloaded <code class="install-apk-name">Cizel_v1.4.0.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
               <li>If your device displays an <em>&ldquo;Unknown app&rdquo;</em> or <em>&ldquo;Security scan recommended&rdquo;</em> prompt, this is Android&#39;s standard check for apps installed directly outside an app store. You can let it verify in seconds or tap <strong>Install</strong> to proceed.</li>
               <li>Confirm installation and open Cizel.</li>
             </ol>
@@ -1926,6 +1947,27 @@
       </div>
     </section>
 
+    <section id="text-notes" aria-labelledby="notes-heading">
+      <div class="container note-pair">
+        <div>
+          <small><span class="lang-tr">1.4’TE YENİ</span><span class="lang-en">NEW IN 1.4</span></small>
+          <h2 id="notes-heading"><span class="lang-tr">Bu notu nerede almıştım?</span><span class="lang-en">Which page was that on?</span></h2>
+          <p><span class="lang-tr">Ders çalışırken önemli bir yere mi geldin? <strong>Ekle → Metin notu</strong> ile aklındakileri yaz. Çizel, notu açık olan sayfaya bağlar. Sonra notun başındaki bağlantıya dokunup kaldığın yere dönebilirsin.</span><span class="lang-en">Choose <strong>Insert → Text note</strong> in a PDF and type a summary. The link in your note takes you straight back to the page. Find linked notes in the Pages panel.</span></p>
+          <p><span class="lang-tr">Sadece not almak için kütüphanedeki <strong>+</strong> düğmesine basılı tut. Yazının arasına yapılacaklarını ekle, önemli sözcükleri renklendir. Notların otomatik kaydedilir.</span><span class="lang-en">Long-press <strong>+</strong> in the library to start a standalone note. Add tasks between paragraphs and color key words. Notes save automatically.</span></p>
+          <p><strong><span class="lang-tr">Bitirdiğin işlerin yanındaki kutulara dokun.</span><span class="lang-en">Try checking off the sample tasks.</span></strong></p>
+        </div>
+        <div class="paper-example">
+          <header><span class="lang-tr">↖ Fizik.pdf · Sayfa 42</span><span class="lang-en">↖ Physics.pdf · Page 42</span></header>
+          <h3><span class="lang-tr">Sınav öncesi</span><span class="lang-en">Before the exam</span></h3>
+          <span class="lang-tr">İp <u>uzadıkça</u> sarkacın <b>periyodu artar</b>.</span><span class="lang-en">A pendulum’s <b>period</b> depends on its <u>length</u>.</span>
+          <hr>
+          <label><input type="checkbox" checked><span class="lang-tr">Formülü deftere yaz</span><span class="lang-en">Write down the formula</span></label>
+          <label><input type="checkbox"><span class="lang-tr">Üç örnek soru çöz</span><span class="lang-en">Solve three practice problems</span></label>
+          <label><input type="checkbox"><span class="lang-tr">Özeti PDF olarak paylaş</span><span class="lang-en">Share the summary as a PDF</span></label>
+        </div>
+      </div>
+    </section>
+
     <!-- Flagship Bilgi Evreni Showcase -->
     <section class="section" id="universe">
       <div class="container">
@@ -1935,7 +1977,7 @@
             <span class="lang-en">Signature Experience</span>
           </div>
           <h2>
-            <span class="lang-tr">Bilgi Evreni: Belgelerin canlı bir harita</span>
+            <span class="lang-tr">Bilgi Evreni: Belgelerinin canlı haritası</span>
             <span class="lang-en">Knowledge Universe: Your library as a living map</span>
           </h2>
           <p class="universe-intro">
@@ -2143,7 +2185,7 @@
                 </div>
                 <canvas class="home-ink-canvas" id="home-ink-canvas" aria-label="Basınç hassasiyetli kalem önizleme alanı" data-aria-tr="Basınç hassasiyetli kalem önizleme alanı" data-aria-en="Pressure-sensitive ink drawing preview"></canvas>
                 <span class="ink-draw-cue" id="ink-draw-cue"><span class="lang-tr">Çizerek dene</span><span class="lang-en">Draw here</span></span>
-                <button type="button" class="ruler-overlay" id="demo-ruler-btn" aria-label="Sanal cetveli döndür" data-aria-tr="Sanal cetveli döndür" data-aria-en="Rotate virtual ruler">
+                <button type="button" class="ruler-overlay" id="demo-ruler-btn" aria-labelledby="demo-ruler-btn demo-ruler-angle" aria-label="Sanal cetveli döndür" data-aria-tr="Sanal cetveli döndür" data-aria-en="Rotate virtual ruler">
                   <svg class="ruler-ticks" viewBox="0 0 148 9" preserveAspectRatio="none" aria-hidden="true">
                     <line x1="8" y1="0" x2="8" y2="7" stroke="currentColor" stroke-width="1.2"/>
                     <line x1="18" y1="0" x2="18" y2="4" stroke="currentColor" stroke-width="0.9"/>
@@ -2315,11 +2357,59 @@
         </div>
 
         <div class="release-list" id="release-list">
-          <article class="release-card latest" data-tag="v1.3.1">
+          <article class="release-card latest" data-tag="v1.4.0">
+            <div class="release-top">
+              <div class="release-title-wrap">
+                <span class="ver-pill">v1.4.0</span>
+                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
+                <h3><span class="lang-tr">Metin Notları ve Bağlantılar</span><span class="lang-en">Text Notes and Links</span></h3>
+              </div>
+              <div class="release-date">
+                <span class="lang-tr">1 Ocak 2027</span>
+                <span class="lang-en">January 1, 2027</span>
+              </div>
+            </div>
+
+            <ul class="release-highlights lang-tr">
+              <li><strong>Metin notları</strong> · Notunun istediğin yerine belge kısayolu veya görev ekle. Düzenlemelerini geri alıp yineleyebilirsin.</li>
+              <li><strong>Kaynağa dönüş</strong> · Notun başındaki bağlantıya dokununca not aldığın sayfa açılır. Bilgi Evreni simgesinden ilgili diğer belgelere de ulaşabilirsin.</li>
+              <li><strong>Dosyalar</strong> · TXT dosyalarını aslına dokunmadan düzenleyebilir, notlarını PDF veya TXT olarak kaydedip paylaşabilirsin.</li>
+              <li><strong>Bilgi Evreni</strong> · Belge adları artık haritada görünüyor. Filtre uyguladığında arama da yalnızca o belgeleri kapsıyor.</li>
+              <li><strong>Çalışma alanı</strong> · Sık kullandığın belgeleri, defterleri ve klasörleri üste sabitle. Telefonunu yatay çevirip iki belgeyi yan yana okuyabilirsin.</li>
+            </ul>
+            <ul class="release-highlights lang-en">
+              <li><strong>Text notes</strong> · Insert document shortcuts or tasks anywhere in a note. Undo and redo your edits.</li>
+              <li><strong>Source links</strong> · Return to the page from the link at the top of a note. Tap Knowledge Universe to explore related documents.</li>
+              <li><strong>Files</strong> · Edit a copy of a TXT file. Save or share notes as PDF or TXT.</li>
+              <li><strong>Knowledge Universe</strong> · See document names and search the filtered map.</li>
+              <li><strong>Workspace</strong> · Pin documents, notebooks and folders to the top. Read side by side on a phone in landscape.</li>
+            </ul>
+
+            <div class="release-footer">
+              <div class="checksum-box">
+                <span><span class="lang-tr">SHA-256 (Dosya bütünlük kodu):</span><span class="lang-en">SHA-256 (Integrity hash):</span></span>
+                <code id="sha256-v140">3dd833256a988c92b30131df861b94923baf05bd491b5f859e96f0dd1a440779</code>
+                <button type="button" class="copy-btn" data-copy="3dd833256a988c92b30131df861b94923baf05bd491b5f859e96f0dd1a440779">
+                  <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
+                </button>
+              </div>
+              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.4.0/Cizel_v1.4.0.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Cizel_v1.4.0.apk (89.4 MB)</span>
+              </a>
+            </div>
+          </article>
+
+          <details class="older-releases" id="older-releases">
+            <summary>
+              <span class="lang-tr">Önceki sürümleri göster (6 sürüm)</span>
+              <span class="lang-en">Show earlier releases (6 versions)</span>
+            </summary>
+            <div class="older-releases-inner">
+          <article class="release-card" data-tag="v1.3.1">
             <div class="release-top">
               <div class="release-title-wrap">
                 <span class="ver-pill">v1.3.1</span>
-                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
                 <h3><span class="lang-tr">Kararlılık ve Keskin PDF</span><span class="lang-en">Stability &amp; Sharp PDF Export</span></h3>
               </div>
               <div class="release-date">
@@ -2352,19 +2442,13 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.3.1/Cizel_v1.3.1.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.3.1.apk (88.7 MB)</span>
               </a>
             </div>
           </article>
 
-          <details class="older-releases" id="older-releases">
-            <summary>
-              <span class="lang-tr">Önceki sürümleri göster (5 sürüm)</span>
-              <span class="lang-en">Show earlier releases (5 versions)</span>
-            </summary>
-            <div class="older-releases-inner">
           <article class="release-card" data-tag="v1.3.0">
             <div class="release-top">
               <div class="release-title-wrap">
@@ -2596,20 +2680,20 @@
       </div>
       <div class="footer-meta">
         <code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull;
-        <span class="lang-tr">Çerez veya analiz kodu içermez; en güncel sürümü göstermek için salt-okunur GitHub API kontrolü yapılır.</span>
-        <span class="lang-en">Zero cookies or analytics; performs a read-only GitHub API check to display the latest release.</span>
+        <span class="lang-tr">Çerez veya analiz kodu içermez; en güncel sürümü göstermek için salt-okunur GitHub<a class="fn-ref" href="#tm-tr-3" aria-label="Marka açıklaması 3">³</a> API kontrolü yapılır.</span>
+        <span class="lang-en">Zero cookies or analytics; performs a read-only GitHub<a class="fn-ref" href="#tm-en-3" aria-label="Trademark notice 3">³</a> API check to display the latest release.</span>
       </div>
       <div class="trademarks-block" id="trademarks">
         <div class="lang-tr">
-          <p><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
-          <p><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
-          <p><strong>³</strong> GitHub, GitHub, Inc.&#39;in tescilli ticari markasıdır.</p>
+          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
+          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
+          <p id="tm-tr-3" tabindex="-1"><strong>³</strong> GitHub, GitHub, Inc.&#39;in tescilli ticari markasıdır.</p>
           <p>Çizel bağımsız bir uygulamadır; yukarıda adı geçen şirket ve markalarla resmi bir ortaklığı, sponsorluğu veya bağlantısı yoktur. Marka adları yalnızca dosya biçimi ve cihaz uyumluluğunu belirtmek amacıyla kullanılmıştır.</p>
         </div>
         <div class="lang-en">
-          <p><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
-          <p><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
-          <p><strong>³</strong> GitHub is a registered trademark of GitHub, Inc.</p>
+          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
+          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
+          <p id="tm-en-3" tabindex="-1"><strong>³</strong> GitHub is a registered trademark of GitHub, Inc.</p>
           <p>Cizel is an independent application and is not officially affiliated with, endorsed by, or sponsored by any of the companies listed above. All brand names are used solely to describe file format and device compatibility.</p>
         </div>
       </div>
@@ -2857,6 +2941,7 @@
             var dist = Math.abs(card.getBoundingClientRect().left - gLeft);
             if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
           });
+          if (maxScroll > 0 && gallery.scrollLeft >= maxScroll - 4) bestIdx = slideCards.length - 1;
           dotButtons.forEach(function (d, idx) {
             var active = idx === bestIdx;
             d.classList.toggle('active', active);
@@ -2871,7 +2956,7 @@
           dot.className = 'carousel-dot' + (idx === 0 ? ' active' : '');
           dot.setAttribute('aria-label', (idx + 1) + ' / ' + slideCards.length);
           dot.addEventListener('click', function () {
-            gallery.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
+            gallery.scrollTo({ left: card.offsetLeft - slideCards[0].offsetLeft, behavior: 'smooth' });
           });
           galleryDots.appendChild(dot);
           dotButtons.push(dot);
@@ -3680,6 +3765,8 @@
         var latestApk = (latest.assets || []).find(function (a) {
           return a && a.name && a.name.toLowerCase().endsWith('.apk');
         });
+        var current = list.querySelector('.release-card.latest');
+        if (current && list.querySelector('[data-tag="' + CSS.escape(latest.tag_name) + '"]') && current.dataset.tag !== latest.tag_name) return;
         if (latestApk && latest.tag_name) {
           var mb = (latestApk.size / (1024 * 1024)).toFixed(1);
           var heroBtn = document.getElementById('hero-download-btn');

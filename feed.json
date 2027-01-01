@@ -1,8 +1,15 @@
 {
-  "latestVersion": "1.3.1",
+  "latestVersion": "1.4.0",
   "releasePageUrl": "https://hmtshnarslan.github.io/cizel/",
   "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
-  "updateSummaryTr": "Keskin vektör alan silgili PDF dışa aktarma, .cizelbackup ilerleme çubuğu, daha akıcı yazım ve bölünmüş ekran kararlılığı.",
-  "updateSummaryEn": "Sharp vector area-erased PDF export, .cizelbackup progress bar, smoother writing, and split-view stability.",
-  "announcement": null
+  "updateSummaryTr": "Klavyeyle not alın, satır aralarına görev ekleyin. Notunuzdan ilgili PDF sayfasına tek dokunuşla dönün. Notlarınızı PDF veya TXT olarak paylaşın.",
+  "updateSummaryEn": "Type notes, create checklists and jump back to the source PDF page. Open TXT files and save or share notes as PDF or TXT.",
+  "announcement": {
+    "id": "cizel_1_4_0_text_notes",
+    "targetVersion": "1.4.0",
+    "titleTr": "Çizel 1.4 çıktı",
+    "titleEn": "Cizel 1.4 is here",
+    "bodyTr": "Artık klavyeyle not alabilir, satır aralarına görev ve belge kısayolu ekleyebilirsiniz.",
+    "bodyEn": "Type notes and insert tasks and document shortcuts between paragraphs."
+  }
 }
