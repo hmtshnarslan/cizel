@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none';">
-  <title>Çizel — Bilgi Evreni, Çevrimdışı PDF, Word &amp; Not Defteri</title>
-  <meta name="description" content="Belgelerini etkileşimli yörüngelerde bağla, canlı PDF alıntıları yap ve çevrimdışı çalış. Reklamsız, aboneliksiz PDF, Word, Sunum ve not defteri. S-Pen, M-Pencil ve Android için.">
+  <title>Çizel v1.5.1 — Daha Akıcı Kalem ve Okuyucu</title>
+  <meta name="description" content="Şifreli PDF, kesintisiz çizim, kısa not çubuğu ve Bilgi Evreni. Reklamsız, çevrimdışı PDF, Word, Sunum ve not defteri. S-Pen, M-Pencil ve Android için.">
   <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0D1016" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" id="meta-theme-color" content="#0D1016">
@@ -15,15 +15,15 @@
   <!-- Open Graph / WhatsApp / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Çizel">
-  <meta property="og:title" content="Çizel v1.4.0 — Metin Notları ve PDF Bağlantıları">
-  <meta property="og:description" content="Okuduğun sayfaya not düş, araya yapılacaklarını ekle. Notunu PDF veya TXT olarak paylaş. Reklamsız ve ücretsiz APK.">
+  <meta property="og:title" content="Çizel v1.5.1 — Daha Akıcı Kalem ve Okuyucu">
+  <meta property="og:description" content="Şifreli PDF, sayfa sınırlarını aşan çizim, açılı fosforlu, kısa not çubuğu ve sıcak kâğıt geçişi. Ücretsiz ve reklamsız.">
   <meta property="og:url" content="https://hmtshnarslan.github.io/cizel/">
   <meta property="og:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Çizel v1.4.0 — Metin Notları ve PDF Bağlantıları">
-  <meta name="twitter:description" content="Metin notlarını PDF sayfalarına bağla, klavyeyle yaz veya kalemle çiz. S-Pen, M-Pencil ve Android için.">
+  <meta name="twitter:title" content="Çizel v1.5.1 — Daha Akıcı Kalem ve Okuyucu">
+  <meta name="twitter:description" content="Şifreli PDF, kesintisiz çizim, kısa not çubuğu ve sıcak kâğıt. S-Pen, M-Pencil ve Android için.">
   <meta name="twitter:image" content="https://hmtshnarslan.github.io/cizel/assets/og-preview.png">
 
   <style>
@@ -1206,10 +1206,17 @@
       from { stroke-dashoffset: 180; }
       to { stroke-dashoffset: 0; }
     }
-    .hero-eyebrow { animation: fadeUp 0.45s ease both; }
-    .hero h1 { animation: fadeUp 0.5s 0.06s ease both; }
-    .hero-sub { animation: fadeUp 0.5s 0.12s ease both; }
-    .cta-group { animation: fadeUp 0.5s 0.18s ease both; }
+    .hero-eyebrow,
+    .hero h1,
+    .hero-sub,
+    .cta-group { opacity: 1; transform: none; }
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .header-inner { gap: 8px; }
+      .btn-primary { padding: 14px 20px; font-size: 0.96rem; }
+      .studio-shell { padding: 16px; border-radius: 20px; }
+      .tb-sim { max-width: 100%; flex-wrap: wrap; justify-content: center; }
+    }
     .universe-showcase::before {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background: radial-gradient(520px 280px at 78% 18%, rgba(116, 143, 252, 0.18), transparent 65%);
@@ -1634,7 +1641,6 @@
     .older-releases-inner { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-eyebrow, .hero h1, .hero-sub, .cta-group,
       .universe-showcase::before {
         animation: none !important;
       }
@@ -1717,21 +1723,173 @@
         justify-content: space-between;
       }
     }
-      .hero-sub a {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-    #text-notes {scroll-margin-top:88px;padding-block:38px}
-    .note-pair {display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,6vw,80px);align-items:center}
-    .note-pair h2 {font-size:clamp(29px,3.4vw,46px);line-height:1.14;letter-spacing:-.035em;margin:14px 0}
-    .note-pair p {line-height:1.65;color:var(--muted);margin:10px 0}
-    .note-pair strong {color:var(--text)}
-    .note-pair small {font-weight:750;color:var(--gold);letter-spacing:.08em}
-    .paper-example {background:#fff1d2;color:#22252b;border-radius:16px;box-shadow:var(--shadow-md);padding:clamp(20px,3vw,36px);line-height:1.5;font-size:18px}
-    .paper-example h3 {font-size:1.4em;letter-spacing:-.025em;margin:14px 0 6px}
-    .paper-example header {font-size:.83em;color:#654512;font-weight:650;position:static;background:none;border:0}
-    .paper-example label {display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}
-    .paper-example input {width:21px;height:21px;flex:none;accent-color:#344da9;cursor:pointer}
-    .paper-example input:checked ~ span {text-decoration:line-through}
-    .paper-example hr {border:0;border-top:1px solid #dac59d;margin:20px 0 8px}
-    @media(max-width:760px){.note-pair{grid-template-columns:1fr}.paper-example{font-size:16px}}
+    /* Interactive 1.5 Studio */
+    #new-15 { scroll-margin-top: 84px; }
+    .studio-shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: clamp(20px, 3vw, 32px);
+      box-shadow: var(--shadow-md);
+    }
+    .studio-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px 20px; margin-bottom: 18px;
+    }
+    .studio-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+    .studio-title-row h2 { margin: 0; font-size: clamp(1.35rem, 2.8vw, 1.9rem); letter-spacing: -0.025em; }
+    .studio-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--gold-border);
+      color: var(--gold); font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em;
+    }
+    .studio-note-link {
+      font-size: 0.85rem; font-weight: 700; color: var(--accent);
+      text-decoration: none; padding: 6px 12px; border-radius: 999px;
+      background: var(--pill-bg); border: 1px solid var(--border);
+    }
+    .studio-note-link:hover { border-color: var(--accent); }
+    .studio-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;
+    }
+    .studio-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid var(--border); background: var(--card-soft); color: var(--text);
+      border-radius: 999px; min-height: 40px; padding: 8px 14px;
+      font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      transition: background 0.16s, border-color 0.16s, color 0.16s;
+    }
+    .studio-tab:hover { border-color: var(--accent); }
+    .studio-tab.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+    .studio-tab svg { flex-shrink: 0; }
+    .studio-panel[hidden] { display: none !important; }
+    .studio-stage {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: 20px; align-items: center;
+      padding: 18px; border-radius: 18px;
+      background: var(--card-soft); border: 1px solid var(--border);
+    }
+    @media (max-width: 760px) {
+      .studio-stage { grid-template-columns: 1fr; padding: 14px; }
+    }
+    .studio-copy h3 { margin: 0 0 8px; font-size: 1.15rem; letter-spacing: -0.015em; }
+    .studio-copy p { margin: 0 0 14px; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+    .studio-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .s-pill {
+      border: 1px solid var(--border); background: var(--card); color: var(--text);
+      border-radius: 999px; min-height: 36px; padding: 6px 13px;
+      font-size: 0.8rem; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .s-pill:hover { border-color: var(--accent); }
+    .s-pill.active { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-fg); }
+    .studio-canvas {
+      position: relative; min-height: 196px; border-radius: 14px;
+      background: var(--card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; overflow: hidden;
+      transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, color 0.45s ease;
+    }
+    /* Panel 1: Compact Toolbar */
+    .tb-sim {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border-radius: 999px; background: #1E2636; color: #F6F2EA;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tb-sim[data-orient="vertical"] { flex-direction: column; padding: 14px 10px; border-radius: 999px; }
+    .tb-sim[data-compact="true"] { gap: 6px; padding: 8px 10px; }
+    .tb-sim[data-compact="true"][data-orient="vertical"] { padding: 10px 8px; }
+    .tb-tool {
+      width: 34px; height: 34px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; transition: all 0.28s ease;
+    }
+    .tb-tool.sel { background: #4263EB; color: #fff; }
+    .tb-swatches { display: flex; align-items: center; gap: 6px; transition: opacity 0.24s ease, max-width 0.28s ease; }
+    .tb-sim[data-orient="vertical"] .tb-swatches { flex-direction: column; }
+    .tb-sim[data-swatches="false"] .tb-swatches { display: none; }
+    .tb-dot { width: 16px; height: 16px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.55); }
+    .tb-lbl { font-size: 0.74rem; font-weight: 700; opacity: 0.86; }
+    .tb-sim[data-compact="true"] .tb-lbl,
+    .tb-sim[data-compact="true"] .tb-extra { display: none; }
+    /* Panel 2: Seamless Page Divider */
+    .gap-sim {
+      width: 100%; max-width: 360px; display: flex; flex-direction: column;
+      position: relative; transition: gap 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      gap: 0px;
+    }
+    .gap-sim[data-gap="normal"] { gap: 14px; }
+    .gap-sim[data-gap="wide"] { gap: 30px; }
+    .gap-page {
+      height: 70px; border-radius: 8px; background: #FFFDF7; color: #16181F;
+      border: 1px solid #DFD7C4; padding: 12px 16px;
+      display: flex; flex-direction: column; justify-content: center; gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .gap-sim[data-gap="seamless"] .gap-page:first-child { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-style: dashed; border-bottom-color: #C9BFA8; }
+    .gap-sim[data-gap="seamless"] .gap-page:last-child { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 0; }
+    .gap-line { height: 6px; border-radius: 4px; background: #E7E0CE; width: 78%; }
+    .gap-line.s { width: 48%; }
+    .gap-ink-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    /* Panel 3: Warm Paper Fade */
+    .warm-stage { width: 100%; height: 100%; min-height: 164px; border-radius: 10px; padding: 18px 22px; background: #FFFFFF; color: #16181F; border: 1px solid #E5DEC9; display: flex; flex-direction: column; justify-content: center; gap: 8px; transition: background 0.6s cubic-bezier(0.22, 1, 0.36, 1), color 0.6s ease, border-color 0.6s ease; }
+    .warm-stage[data-warm="true"] { background: #F4E6C4; color: #3A2E1A; border-color: #D5BE8F; }
+    .warm-stage strong { font-size: 1.05rem; letter-spacing: -0.015em; }
+    .warm-bar { height: 8px; border-radius: 999px; background: currentColor; opacity: 0.14; }
+    .warm-bar.w1 { width: 88%; }
+    .warm-bar.w2 { width: 64%; }
+    .warm-bar.w3 { width: 74%; }
+    .warm-chip { align-self: flex-start; margin-top: 4px; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(43, 75, 200, 0.1); color: #2B4BC8; transition: background 0.5s ease, color 0.5s ease; }
+    .warm-stage[data-warm="true"] .warm-chip { background: rgba(124, 83, 18, 0.15); color: #7C5312; }
+    /* Panel 4: Angled Highlighter */
+    .hl-paper {
+      width: 100%; max-width: 380px; background: #FFFDF7; color: #16181F;
+      border: 1px solid #DFD7C4; border-radius: 12px; padding: 18px 20px;
+      position: relative;
+    }
+    .hl-text-line { position: relative; font-size: 1.02rem; font-weight: 650; z-index: 2; padding: 8px 4px; }
+    .hl-stroke {
+      position: absolute; left: 14px; right: 20px; top: 20px; height: 26px;
+      background: rgba(250, 204, 21, 0.52); border-radius: 3px; z-index: 1;
+      clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%);
+      transition: transform 0.28s ease, border-radius 0.28s ease, background 0.28s ease;
+    }
+    .hl-paper[data-lock="false"] .hl-stroke {
+      transform: rotate(-1.8deg) skewX(-2deg); border-radius: 12px; height: 28px; top: 19px;
+      background: rgba(250, 204, 21, 0.42);
+    }
+    .hl-layer2 {
+      position: absolute; left: 132px; right: 64px; top: 20px; height: 26px;
+      background: rgba(250, 204, 21, 0.45); border-radius: 3px; z-index: 1;
+      clip-path: polygon(5% 0, 100% 0, 95% 100%, 0 100%);
+      opacity: 0; transition: opacity 0.24s ease;
+    }
+    .hl-paper[data-layer="true"] .hl-layer2 { opacity: 1; background: rgba(234, 179, 8, 0.62); }
+    .hl-angle-badge {
+      display: inline-block; margin-top: 10px; font-size: 0.74rem; font-weight: 700; color: #7C5312;
+      background: rgba(250, 204, 21, 0.22); padding: 3px 9px; border-radius: 999px;
+    }
+    /* Panel 5: Encrypted PDF */
+    .lock-card {
+      width: 100%; max-width: 310px; border-radius: 14px; padding: 18px;
+      background: var(--card-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px;
+      transition: border-color 0.28s ease, background 0.28s ease;
+    }
+    .lock-card[data-unlocked="true"] { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+    .lock-icon-wrap {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: var(--gold-soft); color: var(--gold);
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: background 0.28s ease, color 0.28s ease;
+    }
+    .lock-card[data-unlocked="true"] .lock-icon-wrap { background: var(--card); color: var(--ok-text); }
+    .lock-state { font-weight: 800; font-size: 0.95rem; }
+    .lock-sub { font-size: 0.78rem; color: var(--muted); }
+    .lock-card[data-unlocked="true"] .lock-sub { color: var(--ok-text); }
     .trademarks-block p[id] {scroll-margin-block-start:95px}
     .trademarks-block p:target {outline:2px solid var(--gold);outline-offset:3px}
     .fn-ref {display:inline-block;min-width:1.25em;text-align:center;font-size:1em;vertical-align:baseline;line-height:1.25;color:var(--accent);text-decoration:underline}
@@ -1838,45 +1996,44 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="hero-eyebrow">
-              <span id="hero-version">v1.4.0</span>
+              <span id="hero-version">v1.5.1</span>
               <span>&bull;</span>
-              <span class="lang-tr">Android &amp; HarmonyOS</span>
-              <span class="lang-en">Android &amp; HarmonyOS</span>
+              <span class="lang-tr">Çevrimdışı</span>
+              <span class="lang-en">Offline</span>
               <span>&bull;</span>
-              <span class="lang-tr">İnternetsiz çalışır</span>
-              <span class="lang-en">Offline-First</span>
+              <span class="lang-tr">Ücretsiz</span>
+              <span class="lang-en">Free</span>
             </div>
 
             <h1>
-              <span class="lang-tr">Okuduğun sayfa ile <span class="hl-gold">aldığın not</span> bir arada.</span>
-              <span class="lang-en">Paper-like, connected <span class="hl-gold">PDF, Word &amp; notes</span>.</span>
+              <span class="lang-tr">Daha akıcı <span class="hl-gold">kalem ve okuyucu</span>.</span>
+              <span class="lang-en">Smoother <span class="hl-gold">pen &amp; reader</span>.</span>
             </h1>
 
             <p class="hero-sub">
-              <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> dosyalarını internetsiz aç. Kalemle sayfanın üzerine yaz ya da klavyeyle <a href="#text-notes">metin notu</a> al. Çizel ücretsiz ve reklamsız. Hesap açman gerekmez. S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> kalemlerini destekler.</span>
-              <span class="lang-en">Read PDF, Word, PowerPoint and Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> files offline. Summarize a page with <a href="#text-notes">new text notes</a> and jump back to the source in one tap. Zero ads, zero subscriptions, zero accounts — built for S-Pen, M-Pencil, and Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> styluses, completely free.</span>
+              <span class="lang-tr">PDF, Word, PPTX ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> — reklamsız, hesapsız. S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> kalemleriyle uyumlu.</span>
+              <span class="lang-en">PDF, Word, PPTX &amp; Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> — zero ads or accounts. Built for S-Pen, M-Pencil &amp; Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> styluses.</span>
             </p>
 
             <div class="cta-group">
-              <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.4.0/Cizel_v1.4.0.apk">
+              <a id="hero-download-btn" class="btn-primary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.5.1/Cizel_v1.5.1.apk">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.4.0 &bull; 89.4 MB)</span>
-                <span class="lang-en" id="hero-dl-label-en">Download APK (v1.4.0 &bull; 89.4 MB)</span>
+                <span class="lang-tr" id="hero-dl-label-tr">APK İndir (v1.5.1 &bull; 89.6 MB)</span>
+                <span class="lang-en" id="hero-dl-label-en">Download APK (v1.5.1 &bull; 89.6 MB)</span>
               </a>
-              <a class="btn-secondary" href="#universe">
-                <span class="lang-tr">Canlı demoyu dene</span>
-                <span class="lang-en">Try live demo</span>
+              <a class="btn-secondary" href="#new-15">
+                <span class="lang-tr">1.5’te Yeni</span>
+                <span class="lang-en">New in 1.5</span>
               </a>
             </div>
 
             <div class="hero-meta-line">
-              <span class="lang-tr">Android 7+ (64-bit)</span>
-              <span class="lang-en">Android 7+ (64-bit)</span>
+              <span>Android 7+</span>
               <span>&bull;</span>
-              <span class="lang-tr">HarmonyOS uyumlu &bull; Yakında Huawei AppGallery&#39;de</span>
-              <span class="lang-en">HarmonyOS ready &bull; Coming soon to Huawei AppGallery</span>
+              <span class="lang-tr">Yakında Huawei AppGallery&#39;de</span>
+              <span class="lang-en">Coming soon to Huawei AppGallery</span>
               <span>&bull;</span>
-              <a href="#sha256-v140"><span class="lang-tr">Doğrulama kodu</span><span class="lang-en">SHA-256</span></a>
+              <a href="#sha256-v151">SHA-256</a>
               <span>&bull;</span>
               <a href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
             </div>
@@ -1884,19 +2041,17 @@
             <div class="trust-row">
               <span class="trust-pill">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span class="lang-tr">0 Veri Toplama &amp; Takip</span><span class="lang-en">0 Data Collection &amp; Tracking</span>
+                <span class="lang-tr">0 Takip</span><span class="lang-en">0 Trackers</span>
               </span>
               <span class="trust-pill">
-                <span class="lang-tr">0 Reklam &amp; Hesap</span><span class="lang-en">0 Ads &amp; Accounts</span>
+                <span class="lang-tr">0 Reklam</span><span class="lang-en">0 Ads</span>
               </span>
-              <span class="trust-pill">
-                <span class="lang-tr">S-Pen, M-Pencil &amp; Android</span><span class="lang-en">S-Pen, M-Pencil &amp; Android</span>
-              </span>
+              <span class="trust-pill">S-Pen &middot; M-Pencil &middot; Android</span>
             </div>
 
             <p class="download-toast" id="download-toast" role="status" aria-live="polite" hidden>
-              <span class="lang-tr">İndirme başlatıldı — aşağıdaki kurulum adımlarını takip ederek kolayca yükleyebilirsin.</span>
-              <span class="lang-en">Download started — follow the quick install steps below to finish setup.</span>
+              <span class="lang-tr">İndirme başladı — kurulum adımları aşağıda.</span>
+              <span class="lang-en">Download started — install steps below.</span>
             </p>
           </div>
 
@@ -1904,16 +2059,12 @@
             <button type="button" class="hero-shot-card slide-trigger" data-full="./assets/shot_01.webp" data-cap-tr="Dolma kalem, fosforlu &amp; sanal cetvel" data-cap-en="Fountain pen, highlighter &amp; virtual ruler" aria-label="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-tr="Dolma kalem ve sanal cetvel ekran görüntüsünü büyüt" data-aria-en="Enlarge fountain pen and virtual ruler screenshot">
               <img src="./assets/shot_01.webp" width="1200" height="800" decoding="async" fetchpriority="high" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-tr="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-en="Paper-like fluid pen, virtual ruler and stickers">
             </button>
-            <p class="hero-shot-cap">
-              <span class="lang-tr">Çizel gerçek tablet görünümü — büyütmek için dokun</span>
-              <span class="lang-en">Real Cizel tablet view — tap to enlarge</span>
-            </p>
             <div class="hero-store-note" id="store-banner" role="region" aria-label="Çıkartma Mağazası Duyurusu" data-aria-tr="Çıkartma Mağazası Duyurusu" data-aria-en="Sticker Store Notice">
-              <span class="lang-tr">36+ ücretsiz çıkartma paketi:</span>
-              <span class="lang-en">36+ free sticker packs:</span>
+              <span class="lang-tr">36+ ücretsiz paket:</span>
+              <span class="lang-en">36+ free packs:</span>
               <a href="./stickers.html">
-                <span class="lang-tr">Çıkartma Mağazası &rarr;</span>
-                <span class="lang-en">Sticker Store &rarr;</span>
+                <span class="lang-tr">Çıkartmalar &rarr;</span>
+                <span class="lang-en">Stickers &rarr;</span>
               </a>
               <button type="button" class="store-banner-close" id="dismiss-store-banner" aria-label="Duyuruyu kapat" data-aria-tr="Duyuruyu kapat" data-aria-en="Dismiss notice">&times;</button>
             </div>
@@ -1922,48 +2073,180 @@
 
         <details class="install-details" id="install-details">
           <summary>
-            <span class="lang-tr">APK kurulumu nasıl yapılır? (güvenlik uyarısı dahil)</span>
-            <span class="lang-en">How to install the APK? (including security prompt)</span>
+            <span class="lang-tr">APK kurulum rehberi</span>
+            <span class="lang-en">APK install guide</span>
           </summary>
           <div class="install-body">
             <ol class="install-steps lang-tr">
-              <li>Yukarıdaki <strong>APK İndir</strong> butonuna dokunup dosyayı cihazına indir.</li>
-              <li>İndirilen <code class="install-apk-name">Cizel_v1.4.0.apk</code> dosyasına dokun; tarayıcın veya dosya yöneticin isterse <em>&ldquo;Bu kaynaktan yüklemeye izin ver&rdquo;</em> seçeneğini aç.</li>
-              <li>Cihazın <em>&ldquo;Bilinmeyen uygulama&rdquo;</em> veya <em>&ldquo;Güvenlik taraması öneriliyor&rdquo;</em> uyarısı gösterirse endişelenme &mdash; uygulama mağaza dışından doğrudan yüklendiği için Android bu standart ilk-kurulum kontrolünü gösterir. İstersen birkaç saniyede taratabilir veya doğrudan <strong>Yükle</strong> seçeneğiyle devam edebilirsin.</li>
-              <li>Kurulumu onayla ve kullanmaya başla.</li>
+              <li><code class="install-apk-name">Cizel_v1.5.1.apk</code> dosyasını indir ve aç.</li>
+              <li>İstenirse <em>“Bu kaynaktan yüklemeye izin ver”</em> seçeneğini aç.</li>
+              <li>Android’in mağaza dışı güvenlik kontrolünü onayla ve <strong>Yükle</strong>.</li>
             </ol>
             <ol class="install-steps lang-en">
-              <li>Tap <strong>Download APK</strong> above to save the installer to your device.</li>
-              <li>Open the downloaded <code class="install-apk-name">Cizel_v1.4.0.apk</code>; if prompted, allow <em>&ldquo;Install unknown apps&rdquo;</em> for your browser or file manager.</li>
-              <li>If your device displays an <em>&ldquo;Unknown app&rdquo;</em> or <em>&ldquo;Security scan recommended&rdquo;</em> prompt, this is Android&#39;s standard check for apps installed directly outside an app store. You can let it verify in seconds or tap <strong>Install</strong> to proceed.</li>
-              <li>Confirm installation and open Cizel.</li>
+              <li>Download and open <code class="install-apk-name">Cizel_v1.5.1.apk</code>.</li>
+              <li>If prompted, allow <em>“Install unknown apps”</em>.</li>
+              <li>Confirm Android’s sideload prompt and tap <strong>Install</strong>.</li>
             </ol>
-            <p class="install-note">
-              <span class="lang-tr">Hiçbir kişisel verin cihazından dışarı çıkmaz; isteğe bağlı güncelleme kontrolü yalnızca salt-okunur sürüm bilgisini kontrol eder ve Ayarlar&#39;dan tamamen kapatılabilir.</span>
-              <span class="lang-en">No personal data ever leaves your device; the optional update check only reads version info over HTTPS and can be turned off completely in Settings.</span>
-            </p>
           </div>
         </details>
       </div>
     </section>
 
-    <section id="text-notes" aria-labelledby="notes-heading">
-      <div class="container note-pair">
-        <div>
-          <small><span class="lang-tr">1.4’TE YENİ</span><span class="lang-en">NEW IN 1.4</span></small>
-          <h2 id="notes-heading"><span class="lang-tr">Bu notu nerede almıştım?</span><span class="lang-en">Which page was that on?</span></h2>
-          <p><span class="lang-tr">Ders çalışırken önemli bir yere mi geldin? <strong>Ekle → Metin notu</strong> ile aklındakileri yaz. Çizel, notu açık olan sayfaya bağlar. Sonra notun başındaki bağlantıya dokunup kaldığın yere dönebilirsin.</span><span class="lang-en">Choose <strong>Insert → Text note</strong> in a PDF and type a summary. The link in your note takes you straight back to the page. Find linked notes in the Pages panel.</span></p>
-          <p><span class="lang-tr">Sadece not almak için kütüphanedeki <strong>+</strong> düğmesine basılı tut. Yazının arasına yapılacaklarını ekle, önemli sözcükleri renklendir. Notların otomatik kaydedilir.</span><span class="lang-en">Long-press <strong>+</strong> in the library to start a standalone note. Add tasks between paragraphs and color key words. Notes save automatically.</span></p>
-          <p><strong><span class="lang-tr">Bitirdiğin işlerin yanındaki kutulara dokun.</span><span class="lang-en">Try checking off the sample tasks.</span></strong></p>
-        </div>
-        <div class="paper-example">
-          <header><span class="lang-tr">↖ Fizik.pdf · Sayfa 42</span><span class="lang-en">↖ Physics.pdf · Page 42</span></header>
-          <h3><span class="lang-tr">Sınav öncesi</span><span class="lang-en">Before the exam</span></h3>
-          <span class="lang-tr">İp <u>uzadıkça</u> sarkacın <b>periyodu artar</b>.</span><span class="lang-en">A pendulum’s <b>period</b> depends on its <u>length</u>.</span>
-          <hr>
-          <label><input type="checkbox" checked><span class="lang-tr">Formülü deftere yaz</span><span class="lang-en">Write down the formula</span></label>
-          <label><input type="checkbox"><span class="lang-tr">Üç örnek soru çöz</span><span class="lang-en">Solve three practice problems</span></label>
-          <label><input type="checkbox"><span class="lang-tr">Özeti PDF olarak paylaş</span><span class="lang-en">Share the summary as a PDF</span></label>
+    <!-- Interactive 1.5 Studio -->
+    <section class="section" id="new-15" aria-labelledby="new15-heading">
+      <div class="container">
+        <div class="studio-shell reveal">
+          <div class="studio-head">
+            <div class="studio-title-row">
+              <span class="studio-badge"><span class="lang-tr">1.5’TE YENİ</span><span class="lang-en">NEW IN 1.5</span></span>
+              <h2 id="new15-heading"><span class="lang-tr">Etkileşimli Yenilik Stüdyosu</span><span class="lang-en">Interactive Release Studio</span></h2>
+            </div>
+            <a class="studio-note-link" href="./why-cizel.html#text-notes">
+              <span class="lang-tr">Metin notları &rarr;</span><span class="lang-en">Text notes &rarr;</span>
+            </a>
+          </div>
+
+          <div class="studio-tabs" role="tablist" aria-label="1.5 yenilikleri" data-aria-tr="1.5 yenilikleri" data-aria-en="What's new in 1.5">
+            <button type="button" class="studio-tab active" role="tab" aria-selected="true" aria-controls="st-panel-toolbar" data-studio-tab="toolbar">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="8" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="16" cy="12" r="1.5"/></svg>
+              <span class="lang-tr">Kısa Çubuk</span><span class="lang-en">Compact Bar</span>
+            </button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="st-panel-gap" data-studio-tab="gap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="8" rx="1.5"/><rect x="4" y="13" width="16" height="8" rx="1.5"/></svg>
+              <span class="lang-tr">Bitişik Sayfa</span><span class="lang-en">Seamless Pages</span>
+            </button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="st-panel-warm" data-studio-tab="warm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              <span class="lang-tr">Sıcak Kâğıt</span><span class="lang-en">Warm Paper</span>
+            </button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="st-panel-hl" data-studio-tab="hl">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              <span class="lang-tr">Açılı Fosforlu</span><span class="lang-en">Highlighter</span>
+            </button>
+            <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="st-panel-lock" data-studio-tab="lock">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              <span class="lang-tr">Şifreli PDF</span><span class="lang-en">Encrypted PDF</span>
+            </button>
+          </div>
+
+          <div class="studio-panel" id="st-panel-toolbar" role="tabpanel">
+            <div class="studio-stage">
+              <div class="studio-copy">
+                <h3><span class="lang-tr">Kısa Not Çubuğu</span><span class="lang-en">Compact Note Bar</span></h3>
+                <p><span class="lang-tr">Düzeni, renkleri ve yönü dene.</span><span class="lang-en">Toggle layout, swatches and orientation.</span></p>
+                <div class="studio-ctrl-row">
+                  <button type="button" class="s-pill active" id="st-tb-compact" aria-pressed="true"><span class="lang-tr">Kısa</span><span class="lang-en">Compact</span></button>
+                  <button type="button" class="s-pill active" id="st-tb-swatches" aria-pressed="true"><span class="lang-tr">Renkler</span><span class="lang-en">Swatches</span></button>
+                  <button type="button" class="s-pill" id="st-tb-orient" aria-pressed="false"><span class="lang-tr">Yatay / Dikey</span><span class="lang-en">Rotate</span></button>
+                </div>
+              </div>
+              <div class="studio-canvas" style="background-image:radial-gradient(rgba(124,143,172,0.22) 1px, transparent 1px);background-size:18px 18px;">
+                <div class="tb-sim" id="st-tb-sim" data-compact="true" data-swatches="true" data-orient="horizontal">
+                  <span class="tb-tool sel" title="Kalem" aria-label="Kalem">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                  </span>
+                  <span class="tb-tool" title="Fosforlu" aria-label="Fosforlu">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+                  </span>
+                  <span class="tb-tool tb-extra" title="Silgi" aria-label="Silgi">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/></svg>
+                  </span>
+                  <span class="tb-lbl"><span class="lang-tr">Çubuk</span><span class="lang-en">Bar</span></span>
+                  <div class="tb-swatches" aria-hidden="true">
+                    <span class="tb-dot" style="background:#748FFC;"></span>
+                    <span class="tb-dot" style="background:#FACC15;"></span>
+                    <span class="tb-dot" style="background:#FB7185;"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel" id="st-panel-gap" role="tabpanel" hidden>
+            <div class="studio-stage">
+              <div class="studio-copy">
+                <h3><span class="lang-tr">Bitişik Sayfa</span><span class="lang-en">Seamless Divider</span></h3>
+                <p><span class="lang-tr">Sayfa sınırında kesintisiz yaz ve sil.</span><span class="lang-en">Write and erase cleanly across page gaps.</span></p>
+                <div class="studio-ctrl-row" role="group" aria-label="Sayfa aralığı">
+                  <button type="button" class="s-pill active" data-gap-btn="seamless" aria-pressed="true"><span class="lang-tr">Bitişik</span><span class="lang-en">Seamless</span></button>
+                  <button type="button" class="s-pill" data-gap-btn="normal" aria-pressed="false">Normal</button>
+                  <button type="button" class="s-pill" data-gap-btn="wide" aria-pressed="false"><span class="lang-tr">Geniş</span><span class="lang-en">Wide</span></button>
+                </div>
+              </div>
+              <div class="studio-canvas">
+                <div class="gap-sim" id="st-gap-sim" data-gap="seamless">
+                  <div class="gap-page"><span class="gap-line"></span><span class="gap-line s"></span></div>
+                  <div class="gap-page"><span class="gap-line s"></span><span class="gap-line"></span></div>
+                  <svg class="gap-ink-svg" viewBox="0 0 360 170" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M90 36 C135 58, 155 82, 180 96 C205 110, 232 126, 268 140" fill="none" stroke="#2B4BC8" stroke-width="4" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel" id="st-panel-warm" role="tabpanel" hidden>
+            <div class="studio-stage">
+              <div class="studio-copy">
+                <h3><span class="lang-tr">Sıcak Kâğıt Geçişi</span><span class="lang-en">Warm Paper Fade</span></h3>
+                <p><span class="lang-tr">Gözü yormayan yumuşak ton geçişi.</span><span class="lang-en">Gentle tone fade for long reading.</span></p>
+                <div class="studio-ctrl-row">
+                  <button type="button" class="s-pill active" id="st-warm-toggle" aria-pressed="true"><span class="lang-tr">Sıcak ↔ Normal</span><span class="lang-en">Warm ↔ Normal</span></button>
+                </div>
+              </div>
+              <div class="studio-canvas" style="padding:10px;">
+                <div class="warm-stage" id="st-warm-stage" data-warm="true">
+                  <strong><span class="lang-tr">Optik &amp; Dalgalar</span><span class="lang-en">Optics &amp; Waves</span></strong>
+                  <span class="warm-bar w1"></span>
+                  <span class="warm-bar w2"></span>
+                  <span class="warm-bar w3"></span>
+                  <span class="warm-chip" id="st-warm-label"><span class="lang-tr">Sıcak Kâğıt</span><span class="lang-en">Warm Paper</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel" id="st-panel-hl" role="tabpanel" hidden>
+            <div class="studio-stage">
+              <div class="studio-copy">
+                <h3><span class="lang-tr">Açılı Fosforlu</span><span class="lang-en">Angled Highlighter</span></h3>
+                <p><span class="lang-tr">Düz çizgi kilidi ve katman koyulaşması.</span><span class="lang-en">Straight-line lock &amp; layer darkening.</span></p>
+                <div class="studio-ctrl-row">
+                  <button type="button" class="s-pill active" id="st-hl-lock" aria-pressed="true"><span class="lang-tr">Düz kilit</span><span class="lang-en">Line lock</span></button>
+                  <button type="button" class="s-pill" id="st-hl-layer" aria-pressed="false"><span class="lang-tr">2. katman</span><span class="lang-en">2nd layer</span></button>
+                </div>
+              </div>
+              <div class="studio-canvas">
+                <div class="hl-paper" id="st-hl-paper" data-lock="true" data-layer="false">
+                  <span class="hl-stroke" aria-hidden="true"></span>
+                  <span class="hl-layer2" aria-hidden="true"></span>
+                  <div class="hl-text-line"><span class="lang-tr">E² = (mc²)² + (pc)²</span><span class="lang-en">E² = (mc²)² + (pc)²</span></div>
+                  <span class="hl-angle-badge" id="st-hl-badge"><span class="lang-tr">Açılı uç · Kilitli</span><span class="lang-en">Chisel · Locked</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-panel" id="st-panel-lock" role="tabpanel" hidden>
+            <div class="studio-stage">
+              <div class="studio-copy">
+                <h3><span class="lang-tr">Şifreli PDF</span><span class="lang-en">Encrypted PDFs</span></h3>
+                <p><span class="lang-tr">Parolan asla cihazda saklanmaz.</span><span class="lang-en">Passwords are never stored on device.</span></p>
+                <div class="studio-ctrl-row">
+                  <button type="button" class="s-pill" id="st-lock-toggle" aria-pressed="false"><span class="lang-tr">Kilidi Aç / Kapat</span><span class="lang-en">Toggle Lock</span></button>
+                </div>
+              </div>
+              <div class="studio-canvas">
+                <div class="lock-card" id="st-lock-card" data-unlocked="false">
+                  <span class="lock-icon-wrap" aria-hidden="true">
+                    <svg id="st-lock-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  </span>
+                  <div class="lock-state" id="st-lock-state"><span class="lang-tr">Parola Korumalı PDF</span><span class="lang-en">Password-Protected PDF</span></div>
+                  <div class="lock-sub" id="st-lock-sub"><span class="lang-tr">Yalnızca oturum boyunca açık</span><span class="lang-en">Open for session only</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1973,16 +2256,16 @@
       <div class="container">
         <div class="universe-showcase reveal">
           <div class="universe-kicker">
-            <span class="lang-tr">Öne Çıkan Deneyim</span>
-            <span class="lang-en">Signature Experience</span>
+            <span class="lang-tr">Bilgi Evreni</span>
+            <span class="lang-en">Knowledge Universe</span>
           </div>
           <h2>
-            <span class="lang-tr">Bilgi Evreni: Belgelerinin canlı haritası</span>
-            <span class="lang-en">Knowledge Universe: Your library as a living map</span>
+            <span class="lang-tr">Belgelerinin canlı haritası</span>
+            <span class="lang-en">Your library as a living map</span>
           </h2>
           <p class="universe-intro">
-            <span class="lang-tr">PDF, defter, etiket ve raptiyelerini etkileşimli bir evrende bağla; kaynak formülleri özetlerine canlı pencere olarak yapıştır.</span>
-            <span class="lang-en">Connect PDFs, notebooks, tags, and pins in an interactive map, and embed live formulas inside your summaries.</span>
+            <span class="lang-tr">PDF, defter ve etiketlerini etkileşimli yörüngelerde bağla.</span>
+            <span class="lang-en">Connect PDFs, notebooks and tags on one interactive map.</span>
           </p>
 
           <div class="uni-tabs-row">
@@ -2020,24 +2303,24 @@
           <div class="universe-grid">
             <div class="universe-item">
               <h3><span class="universe-dot" style="background:#748FFC"></span><span class="lang-tr">Yörünge &amp; Galaksiler</span><span class="lang-en">Orbit &amp; Galaxies</span></h3>
-              <p><span class="lang-tr">Belgelerini klasör, etiket veya renge göre grupla; sürükleyerek anında bağlantı kur.</span><span class="lang-en">Group documents by folder, tag, or color, and drag to link them instantly.</span></p>
+              <p><span class="lang-tr">Klasör, etiket veya renkle grupla.</span><span class="lang-en">Group by folder, tag or color.</span></p>
             </div>
             <div class="universe-item">
               <h3><span class="universe-dot" style="background:#38D9A9"></span><span class="lang-tr">Canlı PDF Alıntısı</span><span class="lang-en">Live PDF Embeds</span></h3>
-              <p><span class="lang-tr">Kaynak PDF&#39;e not eklediğinde özet defterindeki alıntılar otomatik güncellenir.</span><span class="lang-en">Annotate the source PDF and every summary embed refreshes automatically.</span></p>
+              <p><span class="lang-tr">Kaynak güncellenince alıntı da yenilenir.</span><span class="lang-en">Updates automatically with the source.</span></p>
             </div>
             <div class="universe-item">
-              <h3><span class="universe-dot" style="background:#FCC419"></span><span class="lang-tr">Raptiye &amp; Geçit Çıkartmalar</span><span class="lang-en">Pins &amp; Portal Stickers</span></h3>
-              <p><span class="lang-tr">Sayfalara etiketli raptiyeler bırak; çıkartmaları başka belgelere açılan geçitlere çevir.</span><span class="lang-en">Drop tagged pins on any page or turn stickers into portals jumping to another file.</span></p>
+              <h3><span class="universe-dot" style="background:#FCC419"></span><span class="lang-tr">Raptiye &amp; Geçitler</span><span class="lang-en">Pins &amp; Portals</span></h3>
+              <p><span class="lang-tr">Sayfalar arası tek dokunuşla atla.</span><span class="lang-en">Jump across files in one tap.</span></p>
             </div>
             <div class="universe-item">
-              <h3><span class="universe-dot" style="background:#B197FC"></span><span class="lang-tr">Çevrimdışı YZ Bilgi Mimarı</span><span class="lang-en">Offline AI Architect</span></h3>
-              <p><span class="lang-tr">Buluta dosya yüklemeden hazır istemle kendi yapay zekândan etiket ve bağ önerileri al.</span><span class="lang-en">Use ready prompts with your own AI to organize tags and links with zero uploads.</span></p>
+              <h3><span class="universe-dot" style="background:#B197FC"></span><span class="lang-tr">Çevrimdışı YZ</span><span class="lang-en">Offline AI</span></h3>
+              <p><span class="lang-tr">Hazır istem, sıfır bulut yükleme.</span><span class="lang-en">Ready prompts, zero cloud uploads.</span></p>
             </div>
           </div>
           <a class="universe-cta" href="./why-cizel.html">
-            <span class="lang-tr">Neden Çizel? Tüm farkları gör &rarr;</span>
-            <span class="lang-en">Why Cizel? See all differences &rarr;</span>
+            <span class="lang-tr">Neden Çizel? &rarr;</span>
+            <span class="lang-en">Why Cizel? &rarr;</span>
           </a>
         </div>
       </div>
@@ -2048,18 +2331,10 @@
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="section-kicker">
-              <span class="lang-tr">Gerçek Ekran Görüntüleri</span>
-              <span class="lang-en">Real Screenshots</span>
-            </div>
             <h2>
-              <span class="lang-tr">Uygulama içinden kareler</span>
+              <span class="lang-tr">Uygulama içinden</span>
               <span class="lang-en">Inside the app</span>
             </h2>
-            <p class="section-desc">
-              <span class="lang-tr">Büyütmek için herhangi bir görsele dokunabilirsin.</span>
-              <span class="lang-en">Tap any screenshot to view it larger.</span>
-            </p>
           </div>
           <div class="carousel-controls">
             <button type="button" class="icon-btn" id="prev-slide" aria-label="Önceki" data-aria-tr="Önceki ekran görüntüsü" data-aria-en="Previous screenshot">&lsaquo;</button>
@@ -2074,8 +2349,8 @@
                 <img src="./assets/shot_01.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-tr="Kağıt hissinde akıcı kalem, sanal cetvel ve çıkartmalar" data-alt-en="Paper-like fluid pen, virtual ruler and stickers">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Dolma kalem, fosforlu &amp; sanal cetvel</span>
-                <span class="lang-en">Fountain pen, highlighter &amp; virtual ruler</span>
+                <span class="lang-tr">Kalem &amp; cetvel</span>
+                <span class="lang-en">Pen &amp; ruler</span>
                 <span class="num">1 / 8</span>
               </figcaption>
             </figure>
@@ -2084,8 +2359,8 @@
                 <img src="./assets/shot_02.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sıcak kağıt modu ve çift sayfa görünümü" data-alt-tr="Sıcak kağıt modu ve çift sayfa görünümü" data-alt-en="Warm Paper mode and two-page spread">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Sıcak Kağıt &amp; çift sayfa görünümü</span>
-                <span class="lang-en">Warm Paper &amp; two-page spread</span>
+                <span class="lang-tr">Sıcak Kâğıt</span>
+                <span class="lang-en">Warm Paper</span>
                 <span class="num">2 / 8</span>
               </figcaption>
             </figure>
@@ -2094,8 +2369,8 @@
                 <img src="./assets/shot_03.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kapatma şeridi, YZ çıkartmaları ve renk seçici" data-alt-tr="Kapatma şeridi, YZ çıkartmaları ve renk seçici" data-alt-en="Masking tape, AI stickers and color picker">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Kapatma şeridi, YZ çıkartmaları &amp; renkler</span>
-                <span class="lang-en">Masking tape, AI stickers &amp; colors</span>
+                <span class="lang-tr">Şerit &amp; çıkartma</span>
+                <span class="lang-en">Tape &amp; stickers</span>
                 <span class="num">3 / 8</span>
               </figcaption>
             </figure>
@@ -2104,8 +2379,8 @@
                 <img src="./assets/shot_04.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Sayfa yönetimi ve renkli yer işaretleri" data-alt-tr="Sayfa yönetimi ve renkli yer işaretleri" data-alt-en="Page management and color bookmarks">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Sayfa yönetimi &amp; renkli ayraçlar</span>
-                <span class="lang-en">Page management &amp; color bookmarks</span>
+                <span class="lang-tr">Sayfa &amp; ayraçlar</span>
+                <span class="lang-en">Pages &amp; marks</span>
                 <span class="num">4 / 8</span>
               </figcaption>
             </figure>
@@ -2114,8 +2389,8 @@
                 <img src="./assets/shot_05.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Klasörler, PDF, Word, PPTX, XLSX ve vektör defterler" data-alt-tr="Klasörler, PDF, Word, PPTX, XLSX ve vektör defterler" data-alt-en="Folders, PDF, Word, PPTX, XLSX and vector notebooks">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Klasörler, PDF, Word, PPTX, XLSX &amp; defterler</span>
-                <span class="lang-en">Folders, PDF, Word, PPTX, XLSX &amp; notebooks</span>
+                <span class="lang-tr">Klasörler &amp; Ofis</span>
+                <span class="lang-en">Folders &amp; Office</span>
                 <span class="num">5 / 8</span>
               </figcaption>
             </figure>
@@ -2124,8 +2399,8 @@
                 <img src="./assets/shot_06.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Kişiselleştirme ve çalışma profilleri" data-alt-tr="Kişiselleştirme ve çalışma profilleri" data-alt-en="Personalization and workspace profiles">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Çalışma profilleri &amp; canlı önizleme</span>
-                <span class="lang-en">Workspace profiles &amp; live preview</span>
+                <span class="lang-tr">Profiller</span>
+                <span class="lang-en">Profiles</span>
                 <span class="num">6 / 8</span>
               </figcaption>
             </figure>
@@ -2134,8 +2409,8 @@
                 <img src="./assets/shot_07.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Gizlilik politikası ve yüzde yüz çevrimdışı yapı" data-alt-tr="Gizlilik politikası ve yüzde yüz çevrimdışı yapı" data-alt-en="Privacy policy and offline-first architecture">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Çevrimdışı öncelikli &amp; reklamsız yapı</span>
-                <span class="lang-en">Offline-first &amp; ad-free privacy</span>
+                <span class="lang-tr">Gizlilik</span>
+                <span class="lang-en">Privacy</span>
                 <span class="num">7 / 8</span>
               </figcaption>
             </figure>
@@ -2144,8 +2419,8 @@
                 <img src="./assets/shot_08_universe.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri" data-alt-tr="Bilgi Evreni, Yörünge ve Klasör/Etiket/Renk Galaksileri" data-alt-en="Knowledge Universe, Orbit and Folder/Tag/Color Galaxies">
               </button>
               <figcaption class="slide-cap">
-                <span class="lang-tr">Bilgi Evreni, Yörünge &amp; Galaksiler</span>
-                <span class="lang-en">Knowledge Universe, Orbit &amp; Galaxies</span>
+                <span class="lang-tr">Bilgi Evreni</span>
+                <span class="lang-en">Universe</span>
                 <span class="num">8 / 8</span>
               </figcaption>
             </figure>
@@ -2160,13 +2435,9 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">
-              <span class="lang-tr">Öne Çıkan Özellikler</span>
-              <span class="lang-en">Highlights</span>
-            </div>
             <h2>
-              <span class="lang-tr">Derse ve okumaya odaklanman için tasarlandı</span>
-              <span class="lang-en">Built for focused reading &amp; studying</span>
+              <span class="lang-tr">Deneyerek keşfet</span>
+              <span class="lang-en">Try it live</span>
             </h2>
           </div>
         </div>
@@ -2206,8 +2477,8 @@
                 </button>
               </div>
             </div>
-            <h3><span class="lang-tr">Akıcı Kalem &amp; Sanal Cetvel</span><span class="lang-en">Fluid Ink &amp; Virtual Ruler</span></h3>
-            <p><span class="lang-tr">Basınca duyarlı dolma ve tükenmez kalemle doğal yaz; otomatik şekiller ve sanal cetvelle temiz çizimler yap.</span><span class="lang-en">Write naturally with pressure-sensitive pens, hold-to-snap shapes, and a rotatable virtual ruler.</span></p>
+            <h3><span class="lang-tr">Kalem &amp; Cetvel</span><span class="lang-en">Pen &amp; Ruler</span></h3>
+            <p><span class="lang-tr">Basınca duyarlı mürekkep, şekil algılama.</span><span class="lang-en">Pressure ink &amp; auto shapes.</span></p>
           </article>
 
           <article class="feat-card">
@@ -2237,8 +2508,8 @@
                 </div>
               </div>
             </div>
-            <h3><span class="lang-tr">Kapatma Şeridi &amp; Çıkartmalar</span><span class="lang-en">Masking Tape &amp; Stickers</span></h3>
-            <p><span class="lang-tr">Kapatma şeridiyle aktif tekrar yap, önemli formülleri sabitle ve ücretsiz YZ çıkartma paketlerini kullan.</span><span class="lang-en">Test yourself with masking tape, pin key formulas across tabs, and add free AI sticker packs.</span></p>
+            <h3><span class="lang-tr">Şerit &amp; Çıkartmalar</span><span class="lang-en">Tape &amp; Stickers</span></h3>
+            <p><span class="lang-tr">Aktif tekrar, sabitli formüller, YZ paketleri.</span><span class="lang-en">Active recall, pins &amp; AI packs.</span></p>
           </article>
 
           <article class="feat-card">
@@ -2267,8 +2538,8 @@
                 <button type="button" class="mini-theme-btn" data-mini-theme-btn="bento" aria-pressed="false">Bento</button>
               </div>
             </div>
-            <h3><span class="lang-tr">4 Tema &amp; Özel Çalışma Alanı</span><span class="lang-en">4 Themes &amp; Custom Workspace</span></h3>
-            <p><span class="lang-tr">Arayüz temasını seç, not çubuğunu 4 kenardan birine sabitle ve üst çubuk kısayollarını istediğin gibi sırala.</span><span class="lang-en">Choose from 4 themes, dock the pen bar to any edge, and reorder top-bar shortcuts freely.</span></p>
+            <h3><span class="lang-tr">4 Tema &amp; Düzen</span><span class="lang-en">4 Themes</span></h3>
+            <p><span class="lang-tr">4 kenara taşınan özelleştirilebilir çubuk.</span><span class="lang-en">4-edge dockable custom toolbar.</span></p>
           </article>
 
           <article class="feat-card">
@@ -2294,8 +2565,8 @@
                 <button type="button" class="split-paper-pill" data-split-paper="dark" aria-pressed="false"><span class="lang-tr">Koyu</span><span class="lang-en">Dark</span></button>
               </div>
             </div>
-            <h3><span class="lang-tr">10 Sekme &amp; Bölünmüş Ekran</span><span class="lang-en">10 Tabs &amp; Split View</span></h3>
-            <p><span class="lang-tr">İki belgeyi yan yana çalış; Sıcak Kağıt ve Akıllı Karanlık modlarıyla gözün yorulmadan uzun süre oku.</span><span class="lang-en">Study two documents side by side with eye-friendly Warm Paper and Smart Dark reading modes.</span></p>
+            <h3><span class="lang-tr">10 Sekme &amp; Bölünmüş</span><span class="lang-en">10 Tabs &amp; Split</span></h3>
+            <p><span class="lang-tr">Yan yana çalışma, sıcak ve koyu kâğıt.</span><span class="lang-en">Side-by-side view, warm &amp; dark paper.</span></p>
           </article>
 
           <article class="feat-card">
@@ -2308,8 +2579,8 @@
               </div>
               <div class="fmt-caption" id="demo-fmt-caption">PDF — Doğrudan yerel okuma ve vektör not</div>
             </div>
-            <h3><span class="lang-tr">Çevrimdışı Ofis &amp; Genel Arama</span><span class="lang-en">Offline Office &amp; Search</span></h3>
-            <p><span class="lang-tr">Word ve Sunum dosyalarını cihazında PDF&#39;e çevir, Excel&#39;i doğrudan aç ve tüm belgelerde internetsiz ara.</span><span class="lang-en">Convert Word and Slides on-device, view Excel sheets directly, and search everything offline.</span></p>
+            <h3><span class="lang-tr">Çevrimdışı Ofis</span><span class="lang-en">Offline Office</span></h3>
+            <p><span class="lang-tr">PDF, DOCX, PPTX, XLSX — internetsiz.</span><span class="lang-en">PDF, DOCX, PPTX &amp; XLSX offline.</span></p>
           </article>
 
           <article class="feat-card">
@@ -2329,8 +2600,8 @@
                 </div>
               </div>
             </div>
-            <h3><span class="lang-tr">Kalem Kısayolları &amp; Yerel Yedek</span><span class="lang-en">Stylus Shortcuts &amp; Backup</span></h3>
-            <p><span class="lang-tr">S-Pen ve M-Pencil tuşlarına araç ata; tüm not ve belgelerini tek <code>.cizelbackup</code> dosyasıyla taşı.</span><span class="lang-en">Map S-Pen and M-Pencil shortcuts to tools and move everything in one <code>.cizelbackup</code> file.</span></p>
+            <h3><span class="lang-tr">Kalem &amp; Yerel Yedek</span><span class="lang-en">Stylus &amp; Backup</span></h3>
+            <p><span class="lang-tr">Tuş kısayolları ve tek <code>.cizelbackup</code> dosyası.</span><span class="lang-en">Shortcuts &amp; one <code>.cizelbackup</code> file.</span></p>
           </article>
         </div>
       </div>
@@ -2357,11 +2628,59 @@
         </div>
 
         <div class="release-list" id="release-list">
-          <article class="release-card latest" data-tag="v1.4.0">
+          <article class="release-card latest" data-tag="v1.5.1">
+            <div class="release-top">
+              <div class="release-title-wrap">
+                <span class="ver-pill">v1.5.1</span>
+                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
+                <h3><span class="lang-tr">Daha Akıcı Kalem ve Okuyucu</span><span class="lang-en">Smoother Pen and Reader</span></h3>
+              </div>
+              <div class="release-date">
+                <span class="lang-tr">2 Ocak 2027</span>
+                <span class="lang-en">January 2, 2027</span>
+              </div>
+            </div>
+
+            <ul class="release-highlights lang-tr">
+              <li><strong>Şifreli PDF</strong> · Parola korumalı belgeleri parolayı saklamadan açın, arayın ve güvenle dışa aktarın.</li>
+              <li><strong>Kesintisiz Çizim</strong> · Sayfa sınırlarında yazıp silin; açılı fosforlu, katman koyulaşması ve basınç silgisi.</li>
+              <li><strong>Görsel ve Alıntı</strong> · Görseller çizim altında kalır; sayfalar arası sürükleyin, uzun basarak seçip büyütün.</li>
+              <li><strong>Kısa Not Çubuğu</strong> · Düzeni özelleştirin, ince ayar yapın; renk büyüteciyle sayfadan keskin renk seçin.</li>
+              <li><strong>Okuyucu ve Kütüphane</strong> · Bitişik sayfa, sıcak kâğıt geçişi, kilitli tam ekran, yeni klasörler ve Devam Et.</li>
+            </ul>
+            <ul class="release-highlights lang-en">
+              <li><strong>Encrypted PDFs</strong> · Open and export password-protected files without ever saving your password.</li>
+              <li><strong>Seamless Ink</strong> · Draw and erase across page gaps with angled highlighters, layer darkening and pressure eraser.</li>
+              <li><strong>Images &amp; Quotes</strong> · Images stay under ink; drag them across pages and long-press to select or resize.</li>
+              <li><strong>Compact Toolbar</strong> · Customize your layout, fine-tune strokes and sample crisp colors with the loupe.</li>
+              <li><strong>Reader &amp; Library</strong> · Seamless pages, gentle warm paper, lockable fullscreen, new folders and Resume.</li>
+            </ul>
+
+            <div class="release-footer">
+              <div class="checksum-box">
+                <span>SHA-256:</span>
+                <code id="sha256-v151">88ae3e96fe805f1f0b32b1116370ff1f0b055655ec9e195f64cf01447419fe1a</code>
+                <button type="button" class="copy-btn" data-copy="88ae3e96fe805f1f0b32b1116370ff1f0b055655ec9e195f64cf01447419fe1a">
+                  <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
+                </button>
+              </div>
+              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.5.1/Cizel_v1.5.1.apk">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span>Cizel_v1.5.1.apk (89.6 MB)</span>
+              </a>
+            </div>
+          </article>
+
+          <details class="older-releases" id="older-releases">
+            <summary>
+              <span class="lang-tr">Önceki sürümleri göster (7 sürüm)</span>
+              <span class="lang-en">Show earlier releases (7 versions)</span>
+            </summary>
+            <div class="older-releases-inner">
+          <article class="release-card" data-tag="v1.4.0">
             <div class="release-top">
               <div class="release-title-wrap">
                 <span class="ver-pill">v1.4.0</span>
-                <span class="latest-pill"><span class="lang-tr">Son Sürüm</span><span class="lang-en">Latest</span></span>
                 <h3><span class="lang-tr">Metin Notları ve Bağlantılar</span><span class="lang-en">Text Notes and Links</span></h3>
               </div>
               <div class="release-date">
@@ -2393,19 +2712,12 @@
                   <span class="lang-tr">Kopyala</span><span class="lang-en">Copy</span>
                 </button>
               </div>
-              <a class="rel-dl" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.4.0/Cizel_v1.4.0.apk">
+              <a class="rel-dl secondary" href="https://github.com/hmtshnarslan/cizel/releases/download/v1.4.0/Cizel_v1.4.0.apk">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 <span>Cizel_v1.4.0.apk (89.4 MB)</span>
               </a>
             </div>
           </article>
-
-          <details class="older-releases" id="older-releases">
-            <summary>
-              <span class="lang-tr">Önceki sürümleri göster (6 sürüm)</span>
-              <span class="lang-en">Show earlier releases (6 versions)</span>
-            </summary>
-            <div class="older-releases-inner">
           <article class="release-card" data-tag="v1.3.1">
             <div class="release-top">
               <div class="release-title-wrap">
@@ -2680,21 +2992,19 @@
       </div>
       <div class="footer-meta">
         <code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull;
-        <span class="lang-tr">Çerez veya analiz kodu içermez; en güncel sürümü göstermek için salt-okunur GitHub<a class="fn-ref" href="#tm-tr-3" aria-label="Marka açıklaması 3">³</a> API kontrolü yapılır.</span>
-        <span class="lang-en">Zero cookies or analytics; performs a read-only GitHub<a class="fn-ref" href="#tm-en-3" aria-label="Trademark notice 3">³</a> API check to display the latest release.</span>
+        <span class="lang-tr">Çerez veya analiz yok; sürüm kontrolü için salt-okunur GitHub<a class="fn-ref" href="#tm-tr-3" aria-label="Marka açıklaması 3">³</a> API.</span>
+        <span class="lang-en">No cookies or analytics; read-only GitHub<a class="fn-ref" href="#tm-en-3" aria-label="Trademark notice 3">³</a> API check.</span>
       </div>
       <div class="trademarks-block" id="trademarks">
         <div class="lang-tr">
-          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
-          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
-          <p id="tm-tr-3" tabindex="-1"><strong>³</strong> GitHub, GitHub, Inc.&#39;in tescilli ticari markasıdır.</p>
-          <p>Çizel bağımsız bir uygulamadır; yukarıda adı geçen şirket ve markalarla resmi bir ortaklığı, sponsorluğu veya bağlantısı yoktur. Marka adları yalnızca dosya biçimi ve cihaz uyumluluğunu belirtmek amacıyla kullanılmıştır.</p>
+          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF: Adobe Inc.; Word, PowerPoint, Excel: Microsoft Corp.</p>
+          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android: Google LLC; S-Pen: Samsung; M-Pencil, AppGallery: Huawei.</p>
+          <p id="tm-tr-3" tabindex="-1"><strong>³</strong> GitHub: GitHub, Inc. Çizel bağımsızdır.</p>
         </div>
         <div class="lang-en">
-          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
-          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
-          <p id="tm-en-3" tabindex="-1"><strong>³</strong> GitHub is a registered trademark of GitHub, Inc.</p>
-          <p>Cizel is an independent application and is not officially affiliated with, endorsed by, or sponsored by any of the companies listed above. All brand names are used solely to describe file format and device compatibility.</p>
+          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF: Adobe Inc.; Word, PowerPoint, Excel: Microsoft Corp.</p>
+          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android: Google LLC; S-Pen: Samsung; M-Pencil, AppGallery: Huawei.</p>
+          <p id="tm-en-3" tabindex="-1"><strong>³</strong> GitHub: GitHub, Inc. Cizel is independent.</p>
         </div>
       </div>
     </div>
@@ -3711,6 +4021,145 @@
           syncInteractiveLabels();
         });
       }
+
+      // Interactive 1.5 Studio
+      (function initStudio15() {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-studio-tab]'));
+        tabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            var targetId = tab.getAttribute('aria-controls');
+            tabs.forEach(function (t) {
+              var on = t === tab;
+              t.classList.toggle('active', on);
+              t.setAttribute('aria-selected', String(on));
+              var p = document.getElementById(t.getAttribute('aria-controls'));
+              if (p) p.hidden = !on;
+            });
+            var panel = document.getElementById(targetId);
+            if (panel) panel.hidden = false;
+          });
+        });
+
+        var tbSim = document.getElementById('st-tb-sim');
+        var tbCompact = document.getElementById('st-tb-compact');
+        var tbSwatches = document.getElementById('st-tb-swatches');
+        var tbOrient = document.getElementById('st-tb-orient');
+        if (tbSim && tbCompact) {
+          tbCompact.addEventListener('click', function () {
+            var on = tbSim.getAttribute('data-compact') !== 'true';
+            tbSim.setAttribute('data-compact', String(on));
+            tbCompact.classList.toggle('active', on);
+            tbCompact.setAttribute('aria-pressed', String(on));
+          });
+        }
+        if (tbSim && tbSwatches) {
+          tbSwatches.addEventListener('click', function () {
+            var on = tbSim.getAttribute('data-swatches') !== 'true';
+            tbSim.setAttribute('data-swatches', String(on));
+            tbSwatches.classList.toggle('active', on);
+            tbSwatches.setAttribute('aria-pressed', String(on));
+          });
+        }
+        if (tbSim && tbOrient) {
+          tbOrient.addEventListener('click', function () {
+            var vert = tbSim.getAttribute('data-orient') !== 'vertical';
+            tbSim.setAttribute('data-orient', vert ? 'vertical' : 'horizontal');
+            tbOrient.classList.toggle('active', vert);
+            tbOrient.setAttribute('aria-pressed', String(vert));
+          });
+        }
+
+        var gapSim = document.getElementById('st-gap-sim');
+        var gapBtns = document.querySelectorAll('[data-gap-btn]');
+        gapBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var mode = btn.getAttribute('data-gap-btn') || 'seamless';
+            if (gapSim) gapSim.setAttribute('data-gap', mode);
+            gapBtns.forEach(function (b) {
+              var on = b === btn;
+              b.classList.toggle('active', on);
+              b.setAttribute('aria-pressed', String(on));
+            });
+          });
+        });
+
+        var warmStage = document.getElementById('st-warm-stage');
+        var warmToggle = document.getElementById('st-warm-toggle');
+        var warmLabel = document.getElementById('st-warm-label');
+        if (warmStage && warmToggle) {
+          warmToggle.addEventListener('click', function () {
+            var on = warmStage.getAttribute('data-warm') !== 'true';
+            warmStage.setAttribute('data-warm', String(on));
+            warmToggle.classList.toggle('active', on);
+            warmToggle.setAttribute('aria-pressed', String(on));
+            if (warmLabel) {
+              warmLabel.innerHTML = on
+                ? '<span class="lang-tr">Sıcak Kâğıt</span><span class="lang-en">Warm Paper</span>'
+                : '<span class="lang-tr">Normal Kâğıt</span><span class="lang-en">Normal Paper</span>';
+            }
+          });
+        }
+
+        var hlPaper = document.getElementById('st-hl-paper');
+        var hlLock = document.getElementById('st-hl-lock');
+        var hlLayer = document.getElementById('st-hl-layer');
+        var hlBadge = document.getElementById('st-hl-badge');
+        function syncHlBadge() {
+          if (!hlPaper || !hlBadge) return;
+          var locked = hlPaper.getAttribute('data-lock') === 'true';
+          var layered = hlPaper.getAttribute('data-layer') === 'true';
+          var tr = (locked ? 'Açılı uç · Kilitli' : 'Serbest çizim') + (layered ? ' · 2× koyu' : '');
+          var en = (locked ? 'Chisel · Locked' : 'Freehand') + (layered ? ' · 2× dark' : '');
+          hlBadge.innerHTML = '<span class="lang-tr">' + tr + '</span><span class="lang-en">' + en + '</span>';
+        }
+        if (hlPaper && hlLock) {
+          hlLock.addEventListener('click', function () {
+            var on = hlPaper.getAttribute('data-lock') !== 'true';
+            hlPaper.setAttribute('data-lock', String(on));
+            hlLock.classList.toggle('active', on);
+            hlLock.setAttribute('aria-pressed', String(on));
+            syncHlBadge();
+          });
+        }
+        if (hlPaper && hlLayer) {
+          hlLayer.addEventListener('click', function () {
+            var on = hlPaper.getAttribute('data-layer') !== 'true';
+            hlPaper.setAttribute('data-layer', String(on));
+            hlLayer.classList.toggle('active', on);
+            hlLayer.setAttribute('aria-pressed', String(on));
+            syncHlBadge();
+          });
+        }
+
+        var lockCard = document.getElementById('st-lock-card');
+        var lockToggle = document.getElementById('st-lock-toggle');
+        var lockState = document.getElementById('st-lock-state');
+        var lockSub = document.getElementById('st-lock-sub');
+        var lockSvg = document.getElementById('st-lock-svg');
+        if (lockCard && lockToggle) {
+          lockToggle.addEventListener('click', function () {
+            var open = lockCard.getAttribute('data-unlocked') !== 'true';
+            lockCard.setAttribute('data-unlocked', String(open));
+            lockToggle.classList.toggle('active', open);
+            lockToggle.setAttribute('aria-pressed', String(open));
+            if (lockSvg) {
+              lockSvg.innerHTML = open
+                ? '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>'
+                : '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>';
+            }
+            if (lockState) {
+              lockState.innerHTML = open
+                ? '<span class="lang-tr">Kilit Açıldı</span><span class="lang-en">Unlocked</span>'
+                : '<span class="lang-tr">Parola Korumalı PDF</span><span class="lang-en">Password-Protected PDF</span>';
+            }
+            if (lockSub) {
+              lockSub.innerHTML = open
+                ? '<span class="lang-tr">Parola saklanmadı</span><span class="lang-en">Password not saved</span>'
+                : '<span class="lang-tr">Yalnızca oturum boyunca açık</span><span class="lang-en">Open for session only</span>';
+            }
+          });
+        }
+      })();
 
       // Optional progressive enhancement: sync newer GitHub Releases automatically
       function safeGhUrl(u) {

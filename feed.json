@@ -1,15 +1,15 @@
 {
-  "latestVersion": "1.4.0",
+  "latestVersion": "1.5.1",
   "releasePageUrl": "https://hmtshnarslan.github.io/cizel/",
   "stickerStoreUrl": "https://hmtshnarslan.github.io/cizel/stickers.html",
-  "updateSummaryTr": "Klavyeyle not alın, satır aralarına görev ekleyin. Notunuzdan ilgili PDF sayfasına tek dokunuşla dönün. Notlarınızı PDF veya TXT olarak paylaşın.",
-  "updateSummaryEn": "Type notes, create checklists and jump back to the source PDF page. Open TXT files and save or share notes as PDF or TXT.",
+  "updateSummaryTr": "Şifreli PDF desteği, sayfa sınırlarını aşan kesintisiz çizim, açılı fosforlu, kısa not çubuğu, bitişik sayfa ve yumuşak sıcak kâğıt geçişi.",
+  "updateSummaryEn": "Encrypted PDFs, seamless ink across page gaps, angled highlighters, compact toolbar, seamless pages and gentle warm paper.",
   "announcement": {
-    "id": "cizel_1_4_0_text_notes",
-    "targetVersion": "1.4.0",
-    "titleTr": "Çizel 1.4 çıktı",
-    "titleEn": "Cizel 1.4 is here",
-    "bodyTr": "Artık klavyeyle not alabilir, satır aralarına görev ve belge kısayolu ekleyebilirsiniz.",
-    "bodyEn": "Type notes and insert tasks and document shortcuts between paragraphs."
+    "id": "cizel_1_5_1_pen_reader",
+    "targetVersion": "1.5.1",
+    "titleTr": "Çizel 1.5 çıktı",
+    "titleEn": "Cizel 1.5 is here",
+    "bodyTr": "Şifreli PDF’leri güvenle açın, sayfa sınırlarında kesintisiz çizin ve kısa not çubuğuyla çalışın.",
+    "bodyEn": "Open encrypted PDFs safely, ink across page gaps and work faster with the compact toolbar."
   }
 }

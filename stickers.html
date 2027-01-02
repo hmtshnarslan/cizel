@@ -724,7 +724,7 @@
 
     <div class="notice-row" id="howto-wrap">
       <div id="howto">
-        <strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel&#39;de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.
+        <strong>Kullanım:</strong> <em>Kodu Kopyala</em> veya <em>JSON İndir</em> → <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong>.
       </div>
       <button type="button" class="notice-close" id="dismiss-howto-btn" aria-label="Rehberi gizle">&times;</button>
     </div>
@@ -796,7 +796,7 @@
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;">
       <div>
         <h2 id="ai-title" style="margin:0;font-size:1.18rem;">Yapay Zeka ile Çıkartma Üret</h2>
-        <p id="ai-sub" class="sub" style="margin-top:4px;">Konunu seç, istemi kopyala ve kullandığın yapay zekaya yapıştır; çıkan JSON dosyasını Çizel'e ekle veya mağazada paylaş.</p>
+        <p id="ai-sub" class="sub" style="margin-top:4px;">Konuyu seç, istemi kopyala, JSON’u Çizel’e ekle.</p>
       </div>
       <button type="button" id="ai-close">Kapat</button>
     </div>
@@ -808,7 +808,7 @@
     <div id="ai-target-wrap" style="display:none;">
       <label id="ai-lbl-target" for="ai-target-pack">Hedef Paket Adı (isteğe bağlı) <span id="ai-target-counter" class="char-counter">0/20</span></label>
       <input id="ai-target-pack" type="text" maxlength="20" placeholder="ör. Fizyolojik Psikoloji" />
-      <div id="ai-target-note" class="meta" style="margin-top:4px;">Bu format bugünkü Çizel'de tek çıkartmalık paket olarak çalışır; sonraki güncellemede doğrudan mevcut pakete ekleme desteği hazır olur.</div>
+      <div id="ai-target-note" class="meta" style="margin-top:4px;">Mevcut sürümde tek çıkartmalık paket olarak içe aktarılır.</div>
     </div>
     <label id="ai-lbl-topic" for="ai-topic">Konu</label>
     <input id="ai-topic" type="text" maxlength="80" placeholder="ör. Klinik psikoloji ve terapi notları" />
@@ -853,7 +853,7 @@
 
   <dialog id="submit-dialog" aria-labelledby="dlg-title">
     <h2 id="dlg-title" style="margin:0 0 4px;font-size:1.15rem;">Çıkartma Paketi Paylaş</h2>
-    <p class="sub" id="dlg-note">Dosyanı seç veya yapıştır; önizleme otomatik oluşur. Paket kodu hiçbir zaman adres çubuğuna konmaz.</p>
+    <p class="sub" id="dlg-note">Dosyanı seç veya yapıştır; önizleme otomatik açılır.</p>
 
     <input id="hp-website" type="text" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;" />
 
@@ -894,12 +894,12 @@
     <select id="pack-category"></select>
 
     <div class="mod-note" id="mod-note">
-      Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.
+      Paketler kısa kontrol sonrası otomatik yayınlanır.
     </div>
 
     <label class="consent-row" for="copyright-consent">
       <input id="copyright-consent" type="checkbox" />
-      <span id="lbl-consent">Bu paketteki çıkartmaların telif haklarına uygun olduğunu ve Çizel Çıkartma Mağazası'nda herkese açık, ücretsiz yayınlanmasını onaylıyorum.</span>
+      <span id="lbl-consent">Telif haklarına uygun ve herkese açık ücretsiz yayını onaylıyorum.</span>
     </label>
 
     <div id="submit-err" class="err" role="alert" aria-live="assertive"></div>
@@ -2027,8 +2027,8 @@
         if (styleLabels[opt.value]) opt.textContent = styleLabels[opt.value];
       });
       document.getElementById('ai-sub').textContent = isEn
-        ? 'Pick a topic, copy the prompt, paste it into your AI chat, and import or share the JSON.'
-        : 'Konunu seç, istemi kopyala ve kullandığın yapay zekaya yapıştır; çıkan JSON dosyasını Çizel\'e ekle veya mağazada paylaş.';
+        ? 'Pick a topic, copy the prompt, import the JSON into Cizel.'
+        : 'Konuyu seç, istemi kopyala, JSON’u Çizel’e ekle.';
       document.getElementById('ai-close').textContent = isEn ? 'Close' : 'Kapat';
       document.getElementById('ai-lbl-mode').textContent = isEn ? 'Output Mode' : 'Çıktı Türü';
       document.getElementById('ai-opt-new').textContent = isEn ? 'Create New Pack' : 'Yeni Paket Oluştur';
@@ -2036,8 +2036,8 @@
       document.getElementById('ai-lbl-target').textContent = isEn ? 'Target Pack Name (optional)' : 'Hedef Paket Adı (isteğe bağlı)';
       document.getElementById('ai-target-pack').placeholder = isEn ? 'e.g. Physiological Psychology' : 'ör. Fizyolojik Psikoloji';
       document.getElementById('ai-target-note').textContent = isEn
-        ? 'Works as a single-sticker pack in Cizel today; ready for direct append in a future app update.'
-        : 'Bu format bugünkü Çizel\'de tek çıkartmalık paket olarak çalışır; sonraki güncellemede doğrudan mevcut pakete ekleme desteği hazır olur.';
+        ? 'Imported as a single-sticker pack in this version.'
+        : 'Mevcut sürümde tek çıkartmalık paket olarak içe aktarılır.';
       document.getElementById('ai-lbl-topic').textContent = isEn ? 'Topic' : 'Konu';
       document.getElementById('ai-topic').placeholder = isEn ? 'e.g. Clinical psychology notes' : 'ör. Klinik psikoloji ve terapi notları';
       document.getElementById('ai-lbl-style').textContent = isEn ? 'Style' : 'Görsel Stil';
@@ -2054,8 +2054,8 @@
         .join('');
       updateAiPromptPreview();
       document.getElementById('howto').innerHTML = isEn
-        ? '<strong>How to use:</strong> Tap <em>Copy Code</em> or <em>Download JSON</em> → open Cizel <strong>Settings → Stylus &amp; Notes → Stickers</strong> to import.'
-        : '<strong>Nasıl kullanılır?</strong> Beğendiğin paketin <em>Kodu Kopyala</em> veya <em>JSON İndir</em> butonuna dokun → Çizel\'de <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong> içinden içe aktar.';
+        ? '<strong>How to use:</strong> <em>Copy Code</em> or <em>Download JSON</em> → <strong>Settings → Stylus &amp; Notes → Stickers</strong>.'
+        : '<strong>Kullanım:</strong> <em>Kodu Kopyala</em> veya <em>JSON İndir</em> → <strong>Ayarlar → Kalem &amp; Not → Çıkartmalar</strong>.';
       document.getElementById('pack-search').placeholder = isEn
         ? 'Search packs or stickers...'
         : 'Paket veya çıkartma ara...';
@@ -2072,8 +2072,8 @@
       document.getElementById('detail-download-btn').textContent = isEn ? 'Download JSON' : 'JSON İndir';
       document.getElementById('dlg-title').textContent = isEn ? 'Share Sticker Pack' : 'Çıkartma Paketi Paylaş';
       document.getElementById('dlg-note').textContent = isEn
-        ? 'Pick a file or paste code for an instant preview. Pack data is never put inside the URL.'
-        : 'Dosyanı seç veya yapıştır; önizleme otomatik oluşur. Paket kodu hiçbir zaman adres çubuğuna konmaz.';
+        ? 'Pick a file or paste code for an instant preview.'
+        : 'Dosyanı seç veya yapıştır; önizleme otomatik açılır.';
       document.getElementById('dz-title').textContent = isEn
         ? 'Choose .json File or Drag & Drop Here'
         : 'Dosya Seç (.json) veya Buraya Sürükle';
@@ -2097,11 +2097,11 @@
         .join('');
       catSelect.value = VALID_CATEGORY_IDS.has(prevCatVal) ? prevCatVal : 'other';
       document.getElementById('mod-note').textContent = isEn
-        ? 'Submitted packs go through a quick review and are published automatically once approved.'
-        : 'Gönderilen paketler kısa bir uygunluk kontrolünden geçer; onaylandığında mağazada otomatik olarak yayınlanır.';
+        ? 'Packs publish automatically after a quick review.'
+        : 'Paketler kısa kontrol sonrası otomatik yayınlanır.';
       document.getElementById('lbl-consent').textContent = isEn
-        ? 'I confirm that these stickers respect copyright rules and may be published publicly and free of charge in the Cizel Sticker Store.'
-        : 'Bu paketteki çıkartmaların telif haklarına uygun olduğunu ve Çizel Çıkartma Mağazası\'nda herkese açık, ücretsiz yayınlanmasını onaylıyorum.';
+        ? 'I confirm these stickers respect copyright and may be published free.'
+        : 'Telif haklarına uygun ve herkese açık ücretsiz yayını onaylıyorum.';
       const footerEl = document.getElementById('store-footer');
       if (footerEl) {
         const mitText = `MIT License

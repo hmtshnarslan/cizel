@@ -397,7 +397,7 @@
       50% { box-shadow: 0 0 0 4px rgba(56, 217, 169, 0.14); }
     }
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 1; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .hero .eyebrow { animation: fadeUp 0.45s ease both; }
@@ -603,24 +603,24 @@
     <section class="hero">
       <div class="eyebrow">
         <span class="lang-tr">Ücretsiz &bull; Reklamsız</span>
-        <span class="lang-en">Honest Design &bull; Zero Subscriptions</span>
+        <span class="lang-en">Free &bull; Ad-Free</span>
       </div>
       <h1>
-        <span class="lang-tr">Notların <span class="hl-gold">kendi cihazında</span> kalsın.</span>
-        <span class="lang-en">Truly <span class="hl-gold">own</span> your notes and documents.</span>
+        <span class="lang-tr">Notların <span class="hl-gold">cihazında</span> kalsın.</span>
+        <span class="lang-en">Own your <span class="hl-gold">notes</span>.</span>
       </h1>
       <p class="hero-sub">
-        <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> dosyaların üzerinde çalışmak için hesap açmana ya da internete bağlanmana gerek yok. Aşağıdaki örneklerle Çizel’i indirmeden deneyebilirsin.</span>
-        <span class="lang-en">Cizel is built for writing smoothly on PDF, Word, PowerPoint, and Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> with zero ads or monthly fees. Try the interactive demos below to see what genuinely sets it apart.</span>
+        <span class="lang-tr">PDF, Word, PowerPoint ve Excel<a class="fn-ref" href="#tm-tr-1" aria-label="Marka açıklaması 1">¹</a> — hesapsız ve çevrimdışı.</span>
+        <span class="lang-en">PDF, Word, PowerPoint &amp; Excel<a class="fn-ref" href="#tm-en-1" aria-label="Trademark notice 1">¹</a> — offline, no account.</span>
       </p>
       <div class="cta-row">
         <a class="btn-primary" href="./index.html#releases">
-          <span class="lang-tr">Ücretsiz APK İndir</span>
-          <span class="lang-en">Download Free APK</span>
+          <span class="lang-tr">APK İndir (v1.5.1)</span>
+          <span class="lang-en">Download APK (v1.5.1)</span>
         </a>
         <a class="btn-secondary" href="./stickers.html">
-          <span class="lang-tr">Çıkartma Mağazasını Aç</span>
-          <span class="lang-en">Open Sticker Store</span>
+          <span class="lang-tr">Çıkartma Mağazası</span>
+          <span class="lang-en">Sticker Store</span>
         </a>
       </div>
     </section>
@@ -629,23 +629,20 @@
       <article class="demo-card study-sample reveal" id="text-notes">
         <div class="demo-head">
           <div>
-            <div class="demo-kicker"><span class="lang-tr">1.4’te yeni • Metin notları</span><span class="lang-en">New in 1.4 • Text notes</span></div>
-            <h2><span class="lang-tr">Ders notlarının arasına görev ekle</span><span class="lang-en">Keep your summary and tasks together</span></h2>
-            <p class="demo-desc"><span class="lang-tr">Ders notlarını yazarken çözmen gereken soruları da araya ekle. Sık başvurduğun bir kitabı da notuna ekleyip tek dokunuşla açabilirsin.</span><span class="lang-en">Add practice questions as you take notes. Add a shortcut to a book you use often and open it with a tap.</span></p>
-            <p class="demo-desc"><span class="lang-tr">Bir belgeyi notuna eklemek için zincir ve artı simgesine dokun. Bu örnekte Fizik.pdf kısayoluna dokunarak belgeyi açabilirsin.</span><span class="lang-en">Tap the link with a plus to insert a document shortcut. Try the Physics.pdf shortcut in this sample note.</span></p>
+            <h2><span class="lang-tr">Metin notları ve görevler</span><span class="lang-en">Text notes &amp; tasks</span></h2>
+            <p class="demo-desc"><span class="lang-tr">Görev ve belge kısayollarını doğrudan notuna ekle.</span><span class="lang-en">Insert tasks and document links right inside your note.</span></p>
           </div>
           <button type="button" id="study-dark" class="btn-secondary" aria-controls="study-page" aria-pressed="false"><span class="lang-tr">Koyu kâğıt</span><span class="lang-en">Dark paper</span></button>
         </div>
         <div class="study-page" id="study-page">
           <h3><span class="lang-tr">Basit sarkaç</span><span class="lang-en">Simple pendulum</span></h3>
-          <p><span class="lang-tr">İp uzadıkça <b>bir salınımın süresi</b> artıyor.</span><span class="lang-en">A longer string means <b>more time per swing</b>.</span></p>
-          <label><input type="checkbox"><span class="lang-tr">42. sayfadaki soruları çöz</span><span class="lang-en">Solve the problems on page 42</span></label>
-          <p><span class="lang-tr">Peki, ipin uzunluğunu dört katına çıkarırsak ne olur?</span><span class="lang-en">What if we quadruple the length?</span></p>
+          <p><span class="lang-tr">İp uzadıkça <b>periyot</b> artar.</span><span class="lang-en">Longer string, longer <b>period</b>.</span></p>
+          <label><input type="checkbox"><span class="lang-tr">Sf. 42 soruları</span><span class="lang-en">Page 42 problems</span></label>
           <button class="study-link" type="button" id="study-open" aria-haspopup="dialog" aria-controls="study-document">↗ <span class="lang-tr">Fizik.pdf</span><span class="lang-en">Physics.pdf</span></button>
           <dialog id="study-document" aria-labelledby="study-heading">
-            <h3 id="study-heading"><span class="lang-tr">Fizik.pdf · Örnek belge</span><span class="lang-en">Physics.pdf · Sample document</span></h3>
-            <p><span class="lang-tr">Küçük salınımlarda periyot, ip uzunluğunun kareköküyle orantılıdır. İp dört katına çıkarsa periyot iki katına çıkar.</span><span class="lang-en">For small swings, the period is proportional to the square root of the length. Quadrupling the length doubles the period.</span></p>
-            <button class="btn-secondary" type="button" id="study-close"><span class="lang-tr">Örneğe dön</span><span class="lang-en">Back to sample</span></button>
+            <h3 id="study-heading"><span class="lang-tr">Fizik.pdf · Örnek</span><span class="lang-en">Physics.pdf · Sample</span></h3>
+            <p><span class="lang-tr">İp 4× uzarsa periyot 2× artar.</span><span class="lang-en">4× length doubles the period.</span></p>
+            <button class="btn-secondary" type="button" id="study-close"><span class="lang-tr">Kapat</span><span class="lang-en">Close</span></button>
           </dialog>
         </div>
       </article>
@@ -653,11 +650,10 @@
       <article class="demo-card reveal">
         <div class="demo-head">
           <div>
-            <div class="demo-kicker"><span class="lang-tr">01 &bull; Canlı Alıntı</span><span class="lang-en">01 &bull; Live Embeds</span></div>
-            <h2><span class="lang-tr">Kitaba eklediğin not, alıntıda da görünsün</span><span class="lang-en">Live PDF embeds, not dead screenshots</span></h2>
+            <h2><span class="lang-tr">Canlı PDF alıntısı</span><span class="lang-en">Live PDF embeds</span></h2>
             <p class="demo-desc">
-              <span class="lang-tr">Kitaptaki formülü defterine alıntı olarak ekle. Sonradan kitapta formülün altını çizersen çizgi defterinde de görünür. Alıntıya iki kez dokunarak kitaba dönebilirsin.</span>
-              <span class="lang-en">When you paste a formula from a textbook into your summary notebook, the link stays alive. Annotate the source PDF later and every embed updates automatically; double-tap jumps straight back.</span>
+              <span class="lang-tr">Kaynak güncellenince defterdeki alıntı da yenilenir.</span>
+              <span class="lang-en">Annotate the source PDF; embeds refresh live.</span>
             </p>
           </div>
           <button type="button" class="btn-secondary" id="demo-live-toggle" aria-pressed="false">
@@ -674,9 +670,9 @@
               <svg viewBox="0 0 240 62" width="100%" aria-hidden="true">
                 <text x="14" y="34" fill="currentColor" font-family="Georgia, serif" font-size="18" font-weight="700">E² = (mc²)² + (pc)²</text>
                 <g class="live-ink-overlay">
-                  <rect x="8" y="16" width="174" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
-                  <path d="M12 48 Q74 58 168 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-                  <text x="188" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
+                  <rect x="8" y="16" width="184" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
+                  <path d="M12 48 Q74 58 176 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+                  <text x="206" y="30" fill="#e11d48" font-family="sans-serif" font-size="13" font-weight="800">★</text>
                 </g>
               </svg>
             </div>
@@ -697,9 +693,9 @@
               <svg viewBox="0 0 240 62" width="100%" aria-hidden="true">
                 <text x="14" y="34" fill="currentColor" font-family="Georgia, serif" font-size="18" font-weight="700">E² = (mc²)² + (pc)²</text>
                 <g class="live-ink-overlay">
-                  <rect x="8" y="16" width="174" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
-                  <path d="M12 48 Q74 58 168 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
-                  <text x="188" y="28" fill="#e11d48" font-family="sans-serif" font-size="11" font-weight="800">★</text>
+                  <rect x="8" y="16" width="184" height="26" rx="6" fill="rgba(250, 204, 21, 0.35)"/>
+                  <path d="M12 48 Q74 58 176 44" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+                  <text x="206" y="30" fill="#e11d48" font-family="sans-serif" font-size="13" font-weight="800">★</text>
                 </g>
               </svg>
             </div>
@@ -711,11 +707,10 @@
       <article class="demo-card reveal">
         <div class="demo-head">
           <div>
-            <div class="demo-kicker"><span class="lang-tr">02 &bull; Bilgi Evreni</span><span class="lang-en">02 &bull; Knowledge Universe</span></div>
-            <h2><span class="lang-tr">Belgelerin arasındaki bağı tek bakışta gör</span><span class="lang-en">See how every document connects</span></h2>
+            <h2><span class="lang-tr">Bilgi Evreni</span><span class="lang-en">Knowledge Universe</span></h2>
             <p class="demo-desc">
-              <span class="lang-tr">Klasör listelerinde kaybolmak yerine PDF, defter, etiket ve raptiyelerini Yıldız Kümesi, Yörünge veya Galaksi modlarında incele.</span>
-              <span class="lang-en">Instead of getting lost in deep folder trees, view your PDFs, notebooks, tags, and pins in Constellation, Orbit, or Galaxy views.</span>
+              <span class="lang-tr">Belgelerini, etiketlerini ve raptiyelerini tek haritada gör.</span>
+              <span class="lang-en">View documents, tags and pins on one map.</span>
             </p>
           </div>
           <div class="demo-controls" role="group" aria-label="Görünüm modu" data-aria-tr="Görünüm modu" data-aria-en="Layout mode">
@@ -738,11 +733,10 @@
       <article class="demo-card reveal">
         <div class="demo-head">
           <div>
-            <div class="demo-kicker"><span class="lang-tr">03 &bull; Kağıt &amp; Ergonomi</span><span class="lang-en">03 &bull; Paper &amp; Ergonomics</span></div>
-            <h2><span class="lang-tr">Gözü yormayan kağıt ve 4 kenara taşınan araç çubuğu</span><span class="lang-en">Eye-friendly paper &amp; 4-edge dockable toolbar</span></h2>
+            <h2><span class="lang-tr">Kâğıt &amp; 4 kenar çubuk</span><span class="lang-en">Paper &amp; 4-edge bar</span></h2>
             <p class="demo-desc">
-              <span class="lang-tr">Sıcak Kağıt ve Akıllı Karanlık modlarını dene; kompakt kalem çubuğunu istediğin kenara sabitle (S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> kalemleriyle uyumlu).</span>
-              <span class="lang-en">Try Warm Paper and Smart Dark modes, and dock the compact pen bar on any edge (built for S-Pen, M-Pencil &amp; Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> styluses).</span>
+              <span class="lang-tr">Sıcak/koyu kâğıt, her kenara taşınan çubuk. S-Pen, M-Pencil ve Android<a class="fn-ref" href="#tm-tr-2" aria-label="Marka açıklaması 2">²</a> uyumlu.</span>
+              <span class="lang-en">Warm/dark paper, any-edge toolbar. S-Pen, M-Pencil &amp; Android<a class="fn-ref" href="#tm-en-2" aria-label="Trademark notice 2">²</a> ready.</span>
             </p>
           </div>
           <div class="demo-controls">
@@ -775,11 +769,10 @@
       <!-- Dual Flow Cards -->
       <div class="dual-grid">
         <article class="demo-card reveal">
-          <div class="demo-kicker"><span class="lang-tr">04 &bull; Çevrimdışı Ofis &amp; Gizlilik</span><span class="lang-en">04 &bull; Offline Office &amp; Privacy</span></div>
-          <h2 style="margin:0 0 6px;font-size:1.25rem;"><span class="lang-tr">Tüm ders dosyaların tek yerde</span><span class="lang-en">Every study format in one place</span></h2>
+          <h2 style="margin:0 0 6px;font-size:1.2rem;"><span class="lang-tr">Çevrimdışı Ofis</span><span class="lang-en">Offline Office</span></h2>
           <p class="demo-desc">
-            <span class="lang-tr">Word ve PowerPoint dosyaları cihazında internetsiz PDF&#39;e dönüşür; Excel tabloları doğrudan açılır. Reklam, takip veya zorunlu hesap yoktur.</span>
-            <span class="lang-en">Word and PowerPoint convert to PDF offline on-device; Excel opens directly. Zero ads, trackers, or mandatory accounts.</span>
+            <span class="lang-tr">Cihazda dönüştür, sıfır reklam ve takip.</span>
+            <span class="lang-en">On-device conversion, zero ads or trackers.</span>
           </p>
           <div class="flow-chips">
             <span class="f-chip">PDF</span>
@@ -787,23 +780,22 @@
             <span class="f-chip">PPTX</span>
             <span class="f-chip">XLSX</span>
             <span class="f-arrow">→</span>
-            <span class="f-chip ok"><span class="lang-tr">Cihazında Güvende</span><span class="lang-en">On Your Device</span></span>
+            <span class="f-chip ok"><span class="lang-tr">Cihazında</span><span class="lang-en">Local</span></span>
           </div>
         </article>
 
         <article class="demo-card reveal">
-          <div class="demo-kicker"><span class="lang-tr">05 &bull; Kendi Yapay Zekânla</span><span class="lang-en">05 &bull; Bring Your Own AI</span></div>
-          <h2 style="margin:0 0 6px;font-size:1.25rem;"><span class="lang-tr">Ekstra abonelik ödemeden çıkartma üret</span><span class="lang-en">Create stickers with no extra fee</span></h2>
+          <h2 style="margin:0 0 6px;font-size:1.2rem;"><span class="lang-tr">Kendi Yapay Zekân</span><span class="lang-en">Your Own AI</span></h2>
           <p class="demo-desc">
-            <span class="lang-tr">Çizel sana hazır istem üretir; kullandığın yapay zekaya yapıştırıp çıkan dosyayı tek dokunuşla içe aktarabilir veya mağazada paylaşabilirsin.</span>
-            <span class="lang-en">Cizel builds a ready prompt; paste it into any AI you already use and import or share the result in one tap.</span>
+            <span class="lang-tr">Hazır istemle aboneliksiz çıkartma üret.</span>
+            <span class="lang-en">Generate sticker packs with ready prompts.</span>
           </p>
           <div class="flow-chips">
-            <span class="f-chip"><span class="lang-tr">1. İstem</span><span class="lang-en">1. Prompt</span></span>
+            <span class="f-chip"><span class="lang-tr">İstem</span><span class="lang-en">Prompt</span></span>
             <span class="f-arrow">→</span>
-            <span class="f-chip"><span class="lang-tr">2. YZ</span><span class="lang-en">2. AI</span></span>
+            <span class="f-chip"><span class="lang-tr">YZ</span><span class="lang-en">AI</span></span>
             <span class="f-arrow">→</span>
-            <span class="f-chip ok"><span class="lang-tr">3. Çizel&#39;e Ekle</span><span class="lang-en">3. Import</span></span>
+            <span class="f-chip ok"><span class="lang-tr">İçe Aktar</span><span class="lang-en">Import</span></span>
           </div>
         </article>
       </div>
@@ -812,68 +804,67 @@
       <article class="demo-card reveal">
         <div class="demo-head" style="margin-bottom:14px;">
           <div>
-            <div class="demo-kicker"><span class="lang-tr">06 &bull; Dürüst Karşılaştırma</span><span class="lang-en">06 &bull; Honest Comparison</span></div>
-            <h2><span class="lang-tr">Çizel kimler için doğru tercih?</span><span class="lang-en">Who is Cizel right for?</span></h2>
+            <h2><span class="lang-tr">Dürüst karşılaştırma</span><span class="lang-en">Honest comparison</span></h2>
           </div>
         </div>
         <div class="compare-wrap">
           <table class="compare">
-            <caption class="sr-only"><span class="lang-tr">Çizel ile abonelikli not uygulamalarının karşılaştırması</span><span class="lang-en">Comparison of Cizel vs subscription note apps</span></caption>
+            <caption class="sr-only"><span class="lang-tr">Çizel karşılaştırması</span><span class="lang-en">Cizel comparison</span></caption>
             <thead>
               <tr>
                 <th scope="col"><span class="lang-tr">Özellik</span><span class="lang-en">Feature</span></th>
                 <th scope="col"><span class="lang-tr">Çizel</span><span class="lang-en">Cizel</span></th>
-                <th scope="col"><span class="lang-tr">Tipik Abonelikli Not Uygulamaları</span><span class="lang-en">Typical Subscription Note Apps</span></th>
+                <th scope="col"><span class="lang-tr">Abonelikli Not Uygulamaları</span><span class="lang-en">Subscription Apps</span></th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row"><strong><span class="lang-tr">Ücret &amp; Reklam</span><span class="lang-en">Pricing &amp; Ads</span></strong></th>
-                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Ücretsiz, reklamsız, aboneliksiz</span><span class="lang-en">Free, no ads, no subscription</span></td>
-                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Aylık / yıllık ücret veya kilitli özellikler</span><span class="lang-en">Recurring fee or locked features</span></td>
+                <th scope="row"><strong><span class="lang-tr">Ücret</span><span class="lang-en">Pricing</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Ücretsiz · reklamsız</span><span class="lang-en">Free · ad-free</span></td>
+                <td data-label-tr="Diğer" data-label-en="Others"><span class="lang-tr">Aylık / yıllık ücret</span><span class="lang-en">Recurring fee</span></td>
               </tr>
               <tr>
-                <th scope="row"><strong><span class="lang-tr">Hesap &amp; Gizlilik</span><span class="lang-en">Account &amp; Privacy</span></strong></th>
-                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Hesap gerekmez, veri toplanmaz</span><span class="lang-en">No account, zero data collection</span></td>
-                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Çoğunlukla hesap ve kullanım analitiği</span><span class="lang-en">Often requires sign-in &amp; analytics</span></td>
+                <th scope="row"><strong><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Hesapsız · 0 takip</span><span class="lang-en">No account · 0 trackers</span></td>
+                <td data-label-tr="Diğer" data-label-en="Others"><span class="lang-tr">Hesap &amp; analitik</span><span class="lang-en">Account &amp; analytics</span></td>
               </tr>
               <tr>
-                <th scope="row"><strong><span class="lang-tr">Ofis Belgeleri</span><span class="lang-en">Office Files</span></strong></th>
-                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Çevrimdışı PDF, DOCX, PPTX, XLSX</span><span class="lang-en">Offline PDF, DOCX, PPTX, XLSX</span></td>
-                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Genellikle PDF ağırlıklı veya bulut dönüşümlü</span><span class="lang-en">Often PDF-only or cloud-converted</span></td>
+                <th scope="row"><strong><span class="lang-tr">Ofis</span><span class="lang-en">Office</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Çevrimdışı PDF/DOCX/PPTX/XLSX</span><span class="lang-en">Offline PDF/DOCX/PPTX/XLSX</span></td>
+                <td data-label-tr="Diğer" data-label-en="Others"><span class="lang-tr">Bulut dönüşümü</span><span class="lang-en">Cloud conversion</span></td>
               </tr>
               <tr>
-                <th scope="row"><strong><span class="lang-tr">Canlı Alıntı &amp; Bilgi Haritası</span><span class="lang-en">Live Embeds &amp; Map</span></strong></th>
-                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Kaynakla eşitlenen alıntılar ve etkileşimli harita</span><span class="lang-en">Auto-refreshing embeds &amp; interactive map</span></td>
-                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Çoğunlukla statik kopyala-yapıştır</span><span class="lang-en">Mostly static copy-paste</span></td>
+                <th scope="row"><strong><span class="lang-tr">Alıntı</span><span class="lang-en">Embeds</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Canlı &amp; haritalı</span><span class="lang-en">Live &amp; mapped</span></td>
+                <td data-label-tr="Diğer" data-label-en="Others"><span class="lang-tr">Statik görüntü</span><span class="lang-en">Static image</span></td>
               </tr>
               <tr>
-                <th scope="row"><strong><span class="lang-tr">Yedekleme</span><span class="lang-en">Backups</span></strong></th>
-                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Tek dosyalık çevrimdışı <code>.cizelbackup</code></span><span class="lang-en">Single offline <code>.cizelbackup</code> archive</span></td>
-                <td data-label-tr="Tipik" data-label-en="Typical"><span class="lang-tr">Kendi bulutuna bağımlı olabiliyor</span><span class="lang-en">Can lock data in proprietary cloud</span></td>
+                <th scope="row"><strong><span class="lang-tr">Yedek</span><span class="lang-en">Backup</span></strong></th>
+                <td data-label-tr="Çizel" data-label-en="Cizel"><span class="lang-tr">Tek <code>.cizelbackup</code></span><span class="lang-en">Single <code>.cizelbackup</code></span></td>
+                <td data-label-tr="Diğer" data-label-en="Others"><span class="lang-tr">Buluta bağımlı</span><span class="lang-en">Cloud-locked</span></td>
               </tr>
             </tbody>
           </table>
         </div>
         <div class="honest-box">
-          <h3><span class="lang-tr">Dürüst Not: Neyi Bilinçli Olarak Yapmıyoruz?</span><span class="lang-en">Honest Note: What We Intentionally Don&#39;t Do</span></h3>
+          <h3><span class="lang-tr">Neyi yapmıyoruz?</span><span class="lang-en">What we skip</span></h3>
           <ul class="lang-tr">
-            <li><strong>Otomatik bulut senkronizasyonu yok:</strong> Belgelerini ve notlarını hiçbir sunucuya yüklemediğimiz için cihazlar arası otomatik eşitleme sunmuyoruz. Bunun yerine her şeyini tek <code>.cizelbackup</code> dosyasıyla güvenle taşıyabilirsin.</li>
-            <li><strong>Yerleşik ücretli yapay zekâ sunucusu yok:</strong> Abonelik gerektirmemek için kendi sunucumuzdan ücretli YZ çalıştırmıyoruz; hazır istemle istediğin yapay zekayı ücretsiz veya kendi hesabınla kullanmanı sağlıyoruz.</li>
+            <li><strong>Bulut eşitleme yok:</strong> <code>.cizelbackup</code> ile cihazlar arası taşı.</li>
+            <li><strong>Ücretli YZ sunucusu yok:</strong> Hazır istemle kendi YZ’ni kullan.</li>
           </ul>
           <ul class="lang-en">
-            <li><strong>No automatic cloud sync:</strong> Because we never upload your documents or notes to any server, there is no automatic cross-device sync. Instead, move everything freely via a single <code>.cizelbackup</code> archive.</li>
-            <li><strong>No built-in paid AI server:</strong> To avoid subscriptions, we do not run paid AI on our servers; ready prompts let you use any AI you already prefer.</li>
+            <li><strong>No cloud sync:</strong> Move data via <code>.cizelbackup</code>.</li>
+            <li><strong>No paid AI server:</strong> Bring your own AI with ready prompts.</li>
           </ul>
         </div>
       </article>
 
       <section class="closing-cta">
-        <h2><span class="lang-tr">Hazırsan Çizel&#39;i ücretsiz dene</span><span class="lang-en">Ready to try Cizel free?</span></h2>
-        <p><span class="lang-tr">Hesap açmadan indir, ilk PDF&#39;ini saniyeler içinde aç ve reklamsız çalışmaya başla.</span><span class="lang-en">Download with no account, open your first PDF in seconds, and study distraction-free.</span></p>
+        <h2><span class="lang-tr">Ücretsiz dene</span><span class="lang-en">Try Cizel free</span></h2>
+        <p><span class="lang-tr">Hesap açmadan indir, reklamsız çalış.</span><span class="lang-en">Download with no account, study ad-free.</span></p>
         <div class="cta-row">
-          <a class="btn-primary" href="./index.html#releases"><span class="lang-tr">Sürümler &amp; Ücretsiz APK</span><span class="lang-en">Releases &amp; Free APK</span></a>
-          <a class="btn-secondary" href="./privacy-policy.html"><span class="lang-tr">Gizlilik Politikası</span><span class="lang-en">Privacy Policy</span></a>
+          <a class="btn-primary" href="./index.html#releases"><span class="lang-tr">APK İndir (v1.5.1)</span><span class="lang-en">Download APK (v1.5.1)</span></a>
+          <a class="btn-secondary" href="./privacy-policy.html"><span class="lang-tr">Gizlilik</span><span class="lang-en">Privacy</span></a>
         </div>
       </section>
     </div>
@@ -891,14 +882,12 @@
       <div><code>com.hmtshnarslan.cizel</code> &bull; @hmtshnarslan &bull; <span class="lang-tr">Çerez veya takip kodu içermez.</span><span class="lang-en">Zero cookies or trackers.</span></div>
       <div class="trademarks-block" id="trademarks">
         <div class="lang-tr">
-          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF, Adobe Inc.&#39;in; Word, PowerPoint ve Excel, Microsoft Corporation&#39;ın tescilli ticari markalarıdır.</p>
-          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android, Google LLC&#39;nin; S-Pen, Samsung Electronics Co., Ltd.&#39;nin; M-Pencil ve Huawei AppGallery, Huawei Technologies Co., Ltd.&#39;nin ticari markalarıdır.</p>
-          <p>Çizel bağımsız bir uygulamadır; yukarıda adı geçen şirket ve markalarla resmi bir ortaklığı, sponsorluğu veya bağlantısı yoktur.</p>
+          <p id="tm-tr-1" tabindex="-1"><strong>¹</strong> PDF: Adobe Inc.; Word, PowerPoint, Excel: Microsoft Corp.</p>
+          <p id="tm-tr-2" tabindex="-1"><strong>²</strong> Android: Google LLC; S-Pen: Samsung; M-Pencil, AppGallery: Huawei. Çizel bağımsızdır.</p>
         </div>
         <div class="lang-en">
-          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF is a registered trademark of Adobe Inc.; Word, PowerPoint, and Excel are registered trademarks of Microsoft Corporation.</p>
-          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android is a trademark of Google LLC; S-Pen is a trademark of Samsung Electronics Co., Ltd.; M-Pencil and Huawei AppGallery are trademarks of Huawei Technologies Co., Ltd.</p>
-          <p>Cizel is an independent application and is not officially affiliated with, endorsed by, or sponsored by any of the companies listed above.</p>
+          <p id="tm-en-1" tabindex="-1"><strong>¹</strong> PDF: Adobe Inc.; Word, PowerPoint, Excel: Microsoft Corp.</p>
+          <p id="tm-en-2" tabindex="-1"><strong>²</strong> Android: Google LLC; S-Pen: Samsung; M-Pencil, AppGallery: Huawei. Cizel is independent.</p>
         </div>
       </div>
     </div>
